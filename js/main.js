@@ -132,6 +132,174 @@ if (servicesMock) {
   }
 }
 
+// ---- Ventana de contacto (WhatsApp con mensaje listo / correo sin app) ----
+const contactModal = document.getElementById("contactModal");
+
+if (contactModal && typeof contactModal.showModal === "function") {
+  const CONTACT_WHATSAPP = "527774524946";
+  const CONTACT_EMAIL = "albertprztrrs@gmail.com";
+
+  const form = document.getElementById("contactForm");
+  const F = form.elements;
+  const formView = document.getElementById("contactModalForm");
+  const doneView = document.getElementById("contactModalDone");
+  const doneTitle = document.getElementById("contactDoneTitle");
+  const doneText = document.getElementById("contactDoneText");
+  const errorBox = document.getElementById("contactFormError");
+  const submitBtn = document.getElementById("contactSubmit");
+  const submitLabel = submitBtn.querySelector(".contact-submit-label");
+  const channelBtns = contactModal.querySelectorAll("[data-channel]");
+  const emailOnly = contactModal.querySelectorAll("[data-email-only]");
+  const topicChips = contactModal.querySelectorAll("[data-topic]");
+  let channel = "whatsapp";
+
+  const setChannel = (value) => {
+    channel = value;
+    const isEmail = value === "email";
+    contactModal.classList.toggle("is-email", isEmail);
+    channelBtns.forEach((btn) => btn.setAttribute("aria-selected", String(btn.dataset.channel === value)));
+    emailOnly.forEach((el) => (el.hidden = !isEmail));
+    F.email.required = isEmail;
+    submitLabel.textContent = isEmail ? "Enviar correo" : "Abrir WhatsApp con mi mensaje";
+    hideError();
+  };
+
+  const showError = (html) => {
+    errorBox.innerHTML = html;
+    errorBox.hidden = false;
+  };
+
+  const hideError = () => {
+    errorBox.hidden = true;
+    form.querySelectorAll(".is-invalid").forEach((el) => el.classList.remove("is-invalid"));
+  };
+
+  const openContact = (value) => {
+    setChannel(value);
+    formView.hidden = false;
+    doneView.hidden = true;
+    contactModal.showModal();
+    setTimeout(() => F.name.focus(), 50);
+  };
+
+  const closeContact = () => contactModal.close();
+
+  // Los enlaces de WhatsApp y correo de la página abren la ventana
+  // (si el JS no carga, siguen funcionando como enlaces normales).
+  document.querySelectorAll("[data-contact]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      openContact(link.dataset.contact);
+    });
+  });
+
+  channelBtns.forEach((btn) => btn.addEventListener("click", () => setChannel(btn.dataset.channel)));
+
+  contactModal.querySelectorAll("[data-modal-close]").forEach((btn) => btn.addEventListener("click", closeContact));
+
+  // Clic fuera de la caja cierra la ventana
+  contactModal.addEventListener("click", (event) => {
+    if (event.target === contactModal) closeContact();
+  });
+
+  topicChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const selected = !chip.classList.contains("is-selected");
+      topicChips.forEach((c) => c.classList.remove("is-selected"));
+      chip.classList.toggle("is-selected", selected);
+      const msg = F.message;
+      const topics = [...topicChips].map((c) => c.dataset.topic);
+      // Reemplaza el tema anterior si el mensaje todavía empieza con uno
+      const current = topics.find((t) => msg.value.startsWith(t));
+      const rest = current ? msg.value.slice(current.length).trimStart() : msg.value;
+      msg.value = selected ? `${chip.dataset.topic}${rest ? ` ${rest}` : " "}` : rest;
+      msg.focus();
+      msg.setSelectionRange(msg.value.length, msg.value.length);
+    });
+  });
+
+  const validate = () => {
+    hideError();
+    const missing = [];
+    const name = F.name.value.trim();
+    const message = F.message.value.trim();
+    const email = F.email.value.trim();
+    if (!name) missing.push(F.name);
+    if (!message) missing.push(F.message);
+    if (channel === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) missing.push(F.email);
+    if (missing.length) {
+      missing.forEach((el) => el.classList.add("is-invalid"));
+      missing[0].focus();
+      showError(
+        missing.includes(F.email) && missing.length === 1
+          ? "Escribe un correo válido para poder responderte."
+          : "Completa los campos marcados para continuar."
+      );
+      return null;
+    }
+    return { name, message, email };
+  };
+
+  const showDone = (title, text) => {
+    doneTitle.textContent = title;
+    doneText.textContent = text;
+    formView.hidden = true;
+    doneView.hidden = false;
+  };
+
+  const emailFallbackLinks = ({ name, message, email }) => {
+    const subject = encodeURIComponent(`Contacto desde tu portafolio — ${name}`);
+    const body = encodeURIComponent(`${message}\n\n${name}${email ? ` (${email})` : ""}`);
+    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}&su=${subject}&body=${body}`;
+    const mailto = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    return `No se pudo enviar en este momento. Puedes enviarlo <a href="${gmail}" target="_blank" rel="noopener">desde Gmail</a>, <a href="${mailto}">con tu app de correo</a> o escribirme por WhatsApp.`;
+  };
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (F._honey.value) return; // bot
+    const data = validate();
+    if (!data) return;
+
+    if (channel === "whatsapp") {
+      const text = `Hola Alberto, soy ${data.name}. ${data.message}`;
+      window.open(`https://wa.me/${CONTACT_WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      showDone("¡Listo! Se abrió WhatsApp", "Tu mensaje ya está escrito en el chat. Solo presiona enviar en WhatsApp.");
+      form.reset();
+      topicChips.forEach((c) => c.classList.remove("is-selected"));
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitLabel.textContent = "Enviando…";
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: data.name,
+          email: data.email,
+          message: data.message,
+          _subject: `Nuevo mensaje desde tu portafolio — ${data.name}`,
+          _replyto: data.email,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || String(result.success) !== "true") throw new Error(result.message || "error");
+      showDone("¡Mensaje enviado!", "Gracias por escribirme. Te responderé a tu correo lo antes posible.");
+      form.reset();
+      topicChips.forEach((c) => c.classList.remove("is-selected"));
+    } catch (error) {
+      showError(emailFallbackLinks(data));
+    } finally {
+      submitBtn.disabled = false;
+      submitLabel.textContent = "Enviar correo";
+    }
+  });
+}
+
 const chatbot = document.getElementById("chatbot");
 
 if (chatbot) {
