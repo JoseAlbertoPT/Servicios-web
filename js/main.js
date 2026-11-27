@@ -145,12 +145,14 @@ if (contactModal && typeof contactModal.showModal === "function") {
   const doneView = document.getElementById("contactModalDone");
   const doneTitle = document.getElementById("contactDoneTitle");
   const doneText = document.getElementById("contactDoneText");
+  const doneAlt = document.getElementById("contactDoneAlt");
+  const doneMailto = document.getElementById("contactDoneMailto");
   const errorBox = document.getElementById("contactFormError");
   const submitBtn = document.getElementById("contactSubmit");
   const submitLabel = submitBtn.querySelector(".contact-submit-label");
   const channelBtns = contactModal.querySelectorAll("[data-channel]");
-  const emailOnly = contactModal.querySelectorAll("[data-email-only]");
   const topicChips = contactModal.querySelectorAll("[data-topic]");
+  const emailOnly = contactModal.querySelectorAll("[data-email-only]");
   let channel = "whatsapp";
 
   const setChannel = (value) => {
@@ -202,8 +204,11 @@ if (contactModal && typeof contactModal.showModal === "function") {
     if (event.target === contactModal) closeContact();
   });
 
+  const topicGroup = contactModal.querySelector(".topic-chips");
+
   topicChips.forEach((chip) => {
     chip.addEventListener("click", () => {
+      topicGroup.classList.remove("is-invalid");
       const selected = !chip.classList.contains("is-selected");
       topicChips.forEach((c) => c.classList.remove("is-selected"));
       chip.classList.toggle("is-selected", selected);
@@ -223,35 +228,98 @@ if (contactModal && typeof contactModal.showModal === "function") {
     const missing = [];
     const name = F.name.value.trim();
     const message = F.message.value.trim();
-    const email = F.email.value.trim();
-    if (!name) missing.push(F.name);
-    if (!message) missing.push(F.message);
-    if (channel === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) missing.push(F.email);
+    const chip = contactModal.querySelector(".topic-chip.is-selected");
+    // Lo que escribió además de la frase del tema (debe explicar qué necesita)
+    const detail = chip && message.startsWith(chip.dataset.topic) ? message.slice(chip.dataset.topic.length).trim() : message;
+    const problems = [];
+    if (!name) {
+      missing.push(F.name);
+      problems.push("tu nombre");
+    }
+    if (channel === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(F.email.value.trim())) {
+      missing.push(F.email);
+      problems.push("un correo válido para poder responderte");
+    }
+    if (!chip) {
+      missing.push(topicGroup);
+      problems.push("qué necesitas (elige una opción)");
+    }
+    if (detail.length < 15) {
+      missing.push(F.message);
+      problems.push("en el mensaje, cuéntame con más detalle lo que necesitas");
+    }
     if (missing.length) {
       missing.forEach((el) => el.classList.add("is-invalid"));
-      missing[0].focus();
-      showError(
-        missing.includes(F.email) && missing.length === 1
-          ? "Escribe un correo válido para poder responderte."
-          : "Completa los campos marcados para continuar."
-      );
+      (missing[0] === topicGroup ? topicChips[0] : missing[0]).focus();
+      showError(`Falta: ${problems.join("; ")}.`);
       return null;
     }
-    return { name, message, email };
+    return { name, message, email: F.email.value.trim(), subject: `${chip.dataset.subject} — ${name}` };
   };
 
-  const showDone = (title, text) => {
+  const showDone = (title, text, mailto) => {
     doneTitle.textContent = title;
     doneText.textContent = text;
+    doneAlt.hidden = !mailto;
+    if (mailto) doneMailto.href = mailto;
     formView.hidden = true;
     doneView.hidden = false;
   };
 
-  const emailFallbackLinks = ({ name, message, email }) => {
-    const subject = encodeURIComponent(`Contacto desde tu portafolio — ${name}`);
-    const body = encodeURIComponent(`${message}\n\n${name}${email ? ` (${email})` : ""}`);
-    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}&su=${subject}&body=${body}`;
-    const mailto = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  const resetForm = () => {
+    form.reset();
+    topicChips.forEach((c) => c.classList.remove("is-selected"));
+  };
+
+  // ---- Envío directo del correo ----
+  // EmailJS: te llega como un correo normal (remitente = nombre del visitante,
+  // "Responder" le contesta a él). Llena estos 3 datos de tu cuenta de EmailJS.
+  // Mientras estén vacíos se usa FormSubmit, que también envía directo.
+  const EMAILJS = {
+    publicKey: "",
+    serviceId: "",
+    templateId: "",
+  };
+  const emailJsReady = Boolean(EMAILJS.publicKey && EMAILJS.serviceId && EMAILJS.templateId);
+
+  const sendWithEmailJs = async (data) => {
+    const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        service_id: EMAILJS.serviceId,
+        template_id: EMAILJS.templateId,
+        user_id: EMAILJS.publicKey,
+        template_params: { name: data.name, email: data.email, message: data.message, subject: data.subject },
+      }),
+    });
+    if (!response.ok) throw new Error(await response.text());
+  };
+
+  const sendWithFormSubmit = async (data) => {
+    const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        Nombre: data.name,
+        Correo: data.email,
+        Mensaje: data.message,
+        _subject: data.subject,
+        _replyto: data.email,
+        _template: "basic",
+        _captcha: "false",
+      }),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || String(result.success) !== "true") throw new Error(result.message || "error");
+  };
+
+  // Si el envío falla, se ofrece abrir el correo con el mensaje ya escrito
+  const emailFallback = ({ name, message, subject }) => {
+    const su = encodeURIComponent(subject);
+    const body = encodeURIComponent(`Hola Alberto:\n\n${message}\n\n${name}`);
+    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}&su=${su}&body=${body}`;
+    const mailto = `mailto:${CONTACT_EMAIL}?subject=${su}&body=${body}`;
     return `No se pudo enviar en este momento. Puedes enviarlo <a href="${gmail}" target="_blank" rel="noopener">desde Gmail</a>, <a href="${mailto}">con tu app de correo</a> o escribirme por WhatsApp.`;
   };
 
@@ -265,34 +333,19 @@ if (contactModal && typeof contactModal.showModal === "function") {
       const text = `Hola Alberto, soy ${data.name}. ${data.message}`;
       window.open(`https://wa.me/${CONTACT_WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
       showDone("¡Listo! Se abrió WhatsApp", "Tu mensaje ya está escrito en el chat. Solo presiona enviar en WhatsApp.");
-      form.reset();
-      topicChips.forEach((c) => c.classList.remove("is-selected"));
+      resetForm();
       return;
     }
 
     submitBtn.disabled = true;
     submitLabel.textContent = "Enviando…";
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: data.name,
-          email: data.email,
-          message: data.message,
-          _subject: `Nuevo mensaje desde tu portafolio — ${data.name}`,
-          _replyto: data.email,
-          _template: "table",
-          _captcha: "false",
-        }),
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || String(result.success) !== "true") throw new Error(result.message || "error");
-      showDone("¡Mensaje enviado!", "Gracias por escribirme. Te responderé a tu correo lo antes posible.");
-      form.reset();
-      topicChips.forEach((c) => c.classList.remove("is-selected"));
+      if (emailJsReady) await sendWithEmailJs(data);
+      else await sendWithFormSubmit(data);
+      showDone("¡Correo enviado!", "Gracias por escribirme. Te responderé a tu correo lo antes posible.");
+      resetForm();
     } catch (error) {
-      showError(emailFallbackLinks(data));
+      showError(emailFallback(data));
     } finally {
       submitBtn.disabled = false;
       submitLabel.textContent = "Enviar correo";

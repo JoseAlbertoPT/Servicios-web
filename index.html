@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=7" />
+  <link rel="stylesheet" href="css/styles.css?v=12" />
 </head>
 <body>
 
@@ -832,28 +832,28 @@
         <form class="contact-form" id="contactForm" novalidate>
           <div class="form-row">
             <label class="field">
-              <span>Nombre</span>
+              <span>Nombre <em class="req">*</em></span>
               <input type="text" name="name" autocomplete="name" placeholder="¿Cómo te llamas?" required maxlength="80" />
             </label>
             <label class="field" data-email-only hidden>
-              <span>Tu correo</span>
+              <span>Tu correo <em class="req">*</em></span>
               <input type="email" name="email" autocomplete="email" placeholder="para poder responderte" maxlength="120" />
             </label>
           </div>
 
           <div class="field">
-            <span id="topicLabel">¿Qué necesitas?</span>
+            <span id="topicLabel">¿Qué necesitas? <em class="req">*</em></span>
             <div class="topic-chips" role="group" aria-labelledby="topicLabel">
-              <button type="button" class="topic-chip" data-topic="Quiero cotizar un sitio web.">Sitio web</button>
-              <button type="button" class="topic-chip" data-topic="Necesito un sistema administrativo.">Sistema administrativo</button>
-              <button type="button" class="topic-chip" data-topic="Necesito mantenimiento para mi sitio o sistema.">Mantenimiento</button>
-              <button type="button" class="topic-chip" data-topic="Tengo una consulta.">Otra consulta</button>
+              <button type="button" class="topic-chip" data-topic="Quiero cotizar un sitio web." data-subject="Cotización de sitio web">Sitio web</button>
+              <button type="button" class="topic-chip" data-topic="Necesito un sistema administrativo." data-subject="Sistema administrativo">Sistema administrativo</button>
+              <button type="button" class="topic-chip" data-topic="Necesito mantenimiento para mi sitio o sistema." data-subject="Mantenimiento de sitio o sistema">Mantenimiento</button>
+              <button type="button" class="topic-chip" data-topic="Tengo una consulta." data-subject="Consulta">Otra consulta</button>
             </div>
           </div>
 
           <label class="field">
-            <span>Mensaje</span>
-            <textarea name="message" rows="4" placeholder="Cuéntame qué necesitas, para cuándo y cualquier detalle útil." required maxlength="1500"></textarea>
+            <span>Mensaje <em class="req">*</em></span>
+            <textarea name="message" rows="4" placeholder="Cuéntame con detalle qué necesitas, para cuándo y cualquier dato útil." required maxlength="1500"></textarea>
           </label>
 
           <!-- Trampa para bots: los humanos no ven este campo -->
@@ -873,7 +873,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
         </span>
         <h2 class="contact-modal-title" id="contactDoneTitle">¡Mensaje enviado!</h2>
-        <p class="contact-modal-text" id="contactDoneText">Gracias por escribirme. Te responderé a tu correo lo antes posible.</p>
+        <p class="contact-modal-text" id="contactDoneText"></p>
+        <p class="contact-done-alt" id="contactDoneAlt" hidden>¿No usas Gmail? <a id="contactDoneMailto" href="#">Ábrelo con tu app de correo</a></p>
         <button type="button" class="btn btn-ghost" data-modal-close>Cerrar</button>
       </div>
     </div>
@@ -985,6 +986,6 @@
     </button>
   </div>
 
-  <script src="js/main.js?v=7"></script>
+  <script src="js/main.js?v=12"></script>
 </body>
 </html>

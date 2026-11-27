@@ -2109,6 +2109,12 @@ ol {
   grid-template-columns: 1fr 1fr;
 }
 
+@media (max-width: 560px) {
+  .contact-modal.is-email .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 .field {
   display: flex;
   flex-direction: column;
@@ -2185,6 +2191,15 @@ ol {
   border-color: rgba(255, 255, 255, 0.28);
 }
 
+.topic-chips.is-invalid .topic-chip {
+  border-color: rgba(239, 68, 68, 0.6);
+}
+
+.field .req {
+  font-style: normal;
+  color: #f87171;
+}
+
 .topic-chip.is-selected {
   color: #fff;
   border-color: rgba(139, 92, 246, 0.7);
@@ -2239,6 +2254,17 @@ ol {
   margin: 10px auto 24px;
 }
 
+.contact-done-alt {
+  margin: -10px 0 22px;
+  font-size: 0.85rem;
+  color: var(--color-text-dim);
+}
+
+.contact-done-alt a {
+  color: #a5b4fc;
+  text-decoration: underline;
+}
+
 .done-icon {
   width: 64px;
   height: 64px;
@@ -2260,10 +2286,6 @@ ol {
 @media (max-width: 560px) {
   .contact-modal-box {
     padding: 28px 20px 22px;
-  }
-
-  .contact-modal.is-email .form-row {
-    grid-template-columns: 1fr;
   }
 }
 
