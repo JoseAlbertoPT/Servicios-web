@@ -1,5 +1,8 @@
 document.getElementById("year").textContent = new Date().getFullYear();
 
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ---- Aparición al hacer scroll ----
 const revealEls = document.querySelectorAll(".reveal");
 
 if ("IntersectionObserver" in window && revealEls.length) {
@@ -12,7 +15,7 @@ if ("IntersectionObserver" in window && revealEls.length) {
         }
       });
     },
-    { threshold: 0.2, rootMargin: "-40px" }
+    { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
   );
 
   revealEls.forEach((el) => revealObserver.observe(el));
@@ -20,31 +23,34 @@ if ("IntersectionObserver" in window && revealEls.length) {
   revealEls.forEach((el) => el.classList.add("is-visible"));
 }
 
-
+// ---- Navegación ----
 const navToggle = document.getElementById("navToggle");
 const navLinks = document.getElementById("navLinks");
 
-navToggle.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
-  navToggle.setAttribute("aria-expanded", isOpen);
-});
+const setMenu = (open) => {
+  navLinks.classList.toggle("open", open);
+  navToggle.setAttribute("aria-expanded", String(open));
+  navToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+};
+
+navToggle.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
 
 navLinks.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    navToggle.setAttribute("aria-expanded", "false");
-  });
+  link.addEventListener("click", () => setMenu(false));
+});
+
+document.addEventListener("click", (event) => {
+  if (navLinks.classList.contains("open") && !event.target.closest(".nav")) setMenu(false);
 });
 
 const siteHeader = document.getElementById("siteHeader");
-
-window.addEventListener("scroll", () => {
-  siteHeader.classList.toggle("is-scrolled", window.scrollY > 8);
-});
+const updateHeader = () => siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
+updateHeader();
+window.addEventListener("scroll", updateHeader, { passive: true });
 
 const navAnchors = document.querySelectorAll("[data-nav-link]");
-const spySections = [...navAnchors]
-  .map((link) => document.querySelector(link.getAttribute("href")))
+const spySections = [...new Set([...navAnchors].map((link) => link.getAttribute("href")))]
+  .map((href) => document.querySelector(href))
   .filter(Boolean);
 
 if ("IntersectionObserver" in window && spySections.length) {
@@ -53,10 +59,7 @@ if ("IntersectionObserver" in window && spySections.length) {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         navAnchors.forEach((link) => {
-          link.classList.toggle(
-            "is-active",
-            link.getAttribute("href") === `#${entry.target.id}`
-          );
+          link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`);
         });
       });
     },
@@ -66,24 +69,62 @@ if ("IntersectionObserver" in window && spySections.length) {
   spySections.forEach((section) => spyObserver.observe(section));
 }
 
+// ---- Brillo que sigue al mouse en las tarjetas ----
+document.querySelectorAll(".card.spot").forEach((card) => {
+  card.addEventListener("pointermove", (event) => {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+    card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+  });
+});
+
+// ---- Contadores animados ----
+const counters = document.querySelectorAll("[data-count]");
+
+if ("IntersectionObserver" in window && counters.length && !prefersReducedMotion) {
+  const animateCounter = (el) => {
+    const target = Number(el.dataset.count);
+    const suffix = el.dataset.suffix || "";
+    const duration = 1400;
+    const start = performance.now();
+    const tick = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = `${Math.round(target * eased)}${suffix}`;
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  const counterObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        animateCounter(entry.target);
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.6 }
+  );
+
+  counters.forEach((el) => counterObserver.observe(el));
+}
+
+// ---- Ventana animada de Servicios ----
 const servicesMock = document.getElementById("servicesMock");
 
 if (servicesMock) {
   const mockSlides = servicesMock.querySelectorAll("[data-mock-slide]");
   const mockTitle = servicesMock.querySelector("[data-mock-title]");
-  const rotateInterval = Number(servicesMock.dataset.rotateInterval) || 300000;
+  const rotateInterval = Number(servicesMock.dataset.rotateInterval) || 4000;
   let activeMockIndex = 0;
 
   const showMockSlide = (index) => {
-    mockSlides.forEach((slide, i) => {
-      slide.classList.toggle("is-active", i === index);
-    });
-    if (mockTitle) {
-      mockTitle.textContent = mockSlides[index].dataset.mockTitle || "";
-    }
+    mockSlides.forEach((slide, i) => slide.classList.toggle("is-active", i === index));
+    if (mockTitle) mockTitle.textContent = mockSlides[index].dataset.mockTitle || "";
   };
 
-  if (mockSlides.length > 1) {
+  if (mockSlides.length > 1 && !prefersReducedMotion) {
     setInterval(() => {
       activeMockIndex = (activeMockIndex + 1) % mockSlides.length;
       showMockSlide(activeMockIndex);
@@ -101,45 +142,111 @@ if (chatbot) {
   const chatbotBadge = document.getElementById("chatbotBadge");
   const chatbotForm = document.getElementById("chatbotForm");
   const chatbotInput = document.getElementById("chatbotInput");
+  const chatbotSend = document.getElementById("chatbotSend");
+  const chatbotReset = document.getElementById("chatbotReset");
+  const chatbotTeaser = document.getElementById("chatbotTeaser");
+  const chatbotTeaserOpen = document.getElementById("chatbotTeaserOpen");
+  const chatbotTeaserClose = document.getElementById("chatbotTeaserClose");
 
-  const FAQ = {
-    servicios: {
-      q: "¿Qué servicios ofreces?",
-      a: 'Ofrezco desarrollo de sitios web responsivos, sistemas administrativos (ABM/CRUD) y mantenimiento continuo. Mirá el detalle en <a href="#servicios">Servicios</a>.',
-      keywords: ["servicio", "ofreces", "hacer", "hace", "desarrollas"],
+  const WHATSAPP_NUMBER = "527774524946";
+  const HISTORY_KEY = "chatbot-history";
+  const SEEN_KEY = "chatbot-seen";
+
+  const storage = {
+    get(key) {
+      try { return sessionStorage.getItem(key); } catch (e) { return null; }
     },
-    precio: {
-      q: "¿Cuánto cuesta un sitio web?",
-      a: "Depende del alcance del proyecto (páginas, funcionalidades, integraciones). Contame qué necesitás por WhatsApp y te paso una cotización sin compromiso.",
-      keywords: ["precio", "cuesta", "costo", "presupuesto", "cotizacion", "vale"],
-    },
-    plazos: {
-      q: "¿Cuánto tarda un proyecto?",
-      a: "El tiempo de entrega varía según la complejidad, pero un sitio web simple suele tomar entre 1 y 3 semanas. Escribime por WhatsApp con tu idea y te doy un plazo estimado.",
-      keywords: ["tarda", "plazo", "demora", "entrega", "duracion", "tiempo"],
-    },
-    tecnologias: {
-      q: "¿Qué tecnologías usas?",
-      a: 'Trabajo con Java, PHP, Python, JavaScript, HTML, CSS y Bootstrap, entre otras. Podés ver el detalle completo en <a href="#habilidades">Habilidades</a>.',
-      keywords: ["tecnologia", "lenguaje", "stack", "framework", "programas"],
-    },
-    contacto: {
-      q: "¿Cómo te contacto?",
-      a: 'Por WhatsApp al (+52) 777 452 4946, por correo a albertprztrrs@gmail.com, o desde la sección <a href="#contacto">Contacto</a>.',
-      keywords: ["contacto", "email", "correo", "telefono", "numero", "whatsapp"],
-    },
-    portafolio: {
-      q: "Ver portafolio",
-      a: 'Tengo varios proyectos documentados, como un sistema de emergencias en tiempo real y más. Mirá el <a href="#portafolio">Portafolio</a> completo.',
-      keywords: ["portafolio", "portfolio", "proyecto", "trabajo", "ejemplo"],
+    set(key, value) {
+      try { sessionStorage.setItem(key, value); } catch (e) { /* almacenamiento no disponible */ }
     },
   };
+
+  const whatsappLink = (text, label = "WhatsApp") => {
+    const query = text ? `?text=${encodeURIComponent(text)}` : "";
+    return `<a href="https://wa.me/${WHATSAPP_NUMBER}${query}" target="_blank" rel="noopener">${label}</a>`;
+  };
+
+  // keywords: raíces que deben coincidir con el inicio de alguna palabra del mensaje (1 punto).
+  // phrases: frases completas (2 puntos). weight multiplica los puntos de temas que indican intención
+  // (precio, plazos), para que "¿cuánto cuesta una página?" gane sobre "servicios". Gana la FAQ con más puntos.
+  const FAQ = {
+    servicios: {
+      label: "Servicios",
+      q: "¿Qué servicios ofreces?",
+      a: 'Ofrezco desarrollo de sitios web responsivos, sistemas administrativos (ABM/CRUD) y mantenimiento continuo. Mira el detalle en <a href="#servicios">Servicios</a>.',
+      keywords: ["servicio", "ofrec", "desarroll", "sistema", "pagina", "sitio", "web", "mantenimiento", "tienda"],
+      phrases: ["que haces", "a que te dedicas", "que ofreces"],
+      related: ["precio", "plazos", "portafolio"],
+    },
+    precio: {
+      label: "Precios",
+      q: "¿Cuánto cuesta un sitio web?",
+      a: "Depende del alcance del proyecto (páginas, funcionalidades, integraciones). Cuéntame qué necesitas por WhatsApp y te paso una cotización sin compromiso.",
+      keywords: ["precio", "cuesta", "costo", "coste", "presupuesto", "cotiza", "cobra", "tarifa", "pagar", "pago"],
+      phrases: ["cuanto sale", "cuanto vale"],
+      related: ["plazos", "servicios", "contacto"],
+      weight: 2,
+    },
+    plazos: {
+      label: "Plazos",
+      q: "¿Cuánto tarda un proyecto?",
+      a: "El tiempo de entrega varía según la complejidad, pero un sitio web simple suele tomar entre 1 y 3 semanas. Escríbeme por WhatsApp con tu idea y te doy un plazo estimado.",
+      keywords: ["tarda", "plazo", "demora", "entrega", "duracion", "dura", "semana", "rapido", "urgente"],
+      phrases: ["cuanto tiempo", "para cuando"],
+      related: ["precio", "servicios", "contacto"],
+      weight: 2,
+    },
+    tecnologias: {
+      label: "Tecnología",
+      q: "¿Qué tecnologías usas?",
+      a: 'Trabajo con Java, PHP, Python, JavaScript, HTML, CSS y Bootstrap, entre otras. Puedes ver el detalle completo en <a href="#habilidades">Habilidades</a>.',
+      keywords: ["tecnologi", "lenguaje", "stack", "framework", "java", "php", "python", "javascript", "html", "css", "bootstrap", "herramienta"],
+      phrases: ["con que trabajas", "que usas"],
+      related: ["portafolio", "servicios"],
+    },
+    contacto: {
+      label: "Contacto",
+      q: "¿Cómo te contacto?",
+      a: 'Por WhatsApp al (+52) 777 452 4946, por correo a albertprztrrs@gmail.com, o desde la sección <a href="#contacto">Contacto</a>.',
+      keywords: ["contact", "email", "correo", "mail", "telefono", "numero", "whatsapp", "llamar", "llamo"],
+      phrases: ["como te encuentro", "donde te escribo"],
+      related: ["precio", "portafolio"],
+    },
+    portafolio: {
+      label: "Portafolio",
+      q: "Ver portafolio",
+      a: 'Tengo varios proyectos documentados, como un sistema de emergencias en tiempo real y más. Mira el <a href="#portafolio">Portafolio</a> completo.',
+      keywords: ["portafolio", "portfolio", "proyecto", "ejemplo", "muestra", "experiencia", "cliente"],
+      phrases: ["trabajos anteriores", "que has hecho"],
+      related: ["servicios", "tecnologias"],
+    },
+  };
+
+  const SMALL_TALK = [
+    {
+      keywords: ["hola", "buenas", "buenos dias", "buenas tardes", "buenas noches", "hey", "saludos", "que tal"],
+      a: "¡Hola! 😊 ¿En qué te puedo ayudar? Puedo contarte sobre servicios, precios, plazos o cómo contactar a Alberto.",
+      related: ["servicios", "precio", "contacto"],
+    },
+    {
+      keywords: ["gracias", "genial", "perfecto", "excelente", "ok", "listo", "entendido"],
+      a: `¡Con gusto! Si quieres avanzar con tu proyecto, escríbele a Alberto por ${whatsappLink("Hola Alberto, me interesa cotizar un proyecto.")}.`,
+      related: ["precio", "portafolio"],
+    },
+    {
+      keywords: ["adios", "chao", "bye", "hasta luego", "nos vemos"],
+      a: "¡Hasta pronto! 👋 Aquí estaré si tienes otra pregunta.",
+    },
+  ];
 
   const normalize = (str) =>
     str
       .toLowerCase()
       .normalize("NFD")
-      .replace(new RegExp("[\\u0300-\\u036f]", "g"), "");
+      .replace(new RegExp("[\\u0300-\\u036f]", "g"), "")
+      .replace(/[^a-z0-9\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
 
   const escapeHtml = (str) =>
     str.replace(/[&<>"']/g, (ch) => ({
@@ -150,81 +257,239 @@ if (chatbot) {
       "'": "&#39;",
     }[ch]));
 
+  const hasPhrase = (normalized, phrase) => ` ${normalized} `.includes(` ${phrase} `);
+
   const matchFaq = (text) => {
     const normalized = normalize(text);
-    return Object.keys(FAQ).find((key) =>
-      FAQ[key].keywords.some((kw) => normalized.includes(kw))
-    );
+    const tokens = normalized.split(" ").filter(Boolean);
+    let bestKey = null;
+    let bestScore = 0;
+
+    Object.entries(FAQ).forEach(([key, item]) => {
+      let score = 0;
+      item.keywords.forEach((kw) => {
+        if (tokens.some((t) => t.startsWith(kw))) score += item.weight || 1;
+      });
+      item.phrases.forEach((ph) => {
+        if (hasPhrase(normalized, ph)) score += 2 * (item.weight || 1);
+      });
+      if (score > bestScore) {
+        bestKey = key;
+        bestScore = score;
+      }
+    });
+
+    return bestKey;
   };
+
+  const matchSmallTalk = (text) => {
+    const normalized = normalize(text);
+    // Solo mensajes cortos, para no tapar preguntas reales.
+    if (normalized.split(" ").length > 5) return null;
+    return SMALL_TALK.find((st) => st.keywords.some((kw) => hasPhrase(normalized, kw)));
+  };
+
+  // ---- Mensajes e historial ----
+  const BOT_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>';
+
+  let history = [];
+  let lastUserRow = null;
+
+  // Deja la última pregunta del usuario arriba y la respuesta justo debajo
+  // (si el contenido es corto, el navegador limita el scroll al final).
+  const scrollToLatest = () => {
+    if (!chatbotScroll) return;
+    if (!lastUserRow) {
+      chatbotScroll.scrollTop = 0;
+      return;
+    }
+    const offset =
+      lastUserRow.getBoundingClientRect().top - chatbotScroll.getBoundingClientRect().top;
+    chatbotScroll.scrollTo({ top: chatbotScroll.scrollTop + offset - 14, behavior: "smooth" });
+  };
+
+  const renderMessage = (html, sender, extraClass = "") => {
+    const row = document.createElement("div");
+    row.className = `chatbot-row chatbot-row-${sender}`;
+    if (sender === "bot") {
+      row.innerHTML = `<span class="chatbot-row-avatar" aria-hidden="true">${BOT_ICON}</span>`;
+    }
+    const bubble = document.createElement("div");
+    bubble.className = `chatbot-msg chatbot-msg-${sender} ${extraClass}`.trim();
+    bubble.innerHTML = html;
+    row.appendChild(bubble);
+    chatbotMessages.appendChild(row);
+    if (sender === "user") lastUserRow = row;
+    scrollToLatest();
+    return row;
+  };
+
+  const setConversationState = () => {
+    chatbot.classList.toggle("has-conversation", history.length > 0);
+  };
+
+  const addMessage = (html, sender) => {
+    history.push({ html, sender });
+    storage.set(HISTORY_KEY, JSON.stringify(history.slice(-40)));
+    setConversationState();
+    renderMessage(html, sender);
+  };
+
+  try {
+    const saved = JSON.parse(storage.get(HISTORY_KEY));
+    if (Array.isArray(saved)) {
+      history = saved;
+      history.forEach((m) => renderMessage(m.html, m.sender));
+    }
+  } catch (e) {
+    history = [];
+  }
+  setConversationState();
+
+  const followUpHtml = (keys) =>
+    `<div class="chatbot-followup"><span class="chatbot-followup-title">¿Algo más?</span>${keys
+      .map((k) => `<button type="button" class="chatbot-followup-chip" data-faq="${k}">${FAQ[k].label}</button>`)
+      .join("")}</div>`;
+
+  let replyTimer = null;
+  let typingRow = null;
+  const isReplying = () => replyTimer !== null;
+
+  const answerWith = (answerHtml, relatedKeys = []) => {
+    typingRow = renderMessage("<span></span><span></span><span></span>", "bot", "chatbot-msg-typing");
+
+    replyTimer = setTimeout(() => {
+      typingRow.remove();
+      typingRow = null;
+      replyTimer = null;
+      addMessage(relatedKeys.length ? answerHtml + followUpHtml(relatedKeys) : answerHtml, "bot");
+    }, 650);
+  };
+
+  const askFaq = (key) => {
+    const item = FAQ[key];
+    if (!item || isReplying()) return;
+    addMessage(escapeHtml(item.q), "user");
+    answerWith(item.a, item.related);
+  };
+
+  const resetConversation = () => {
+    clearTimeout(replyTimer);
+    replyTimer = null;
+    typingRow = null;
+    history = [];
+    lastUserRow = null;
+    storage.set(HISTORY_KEY, "[]");
+    chatbotMessages.innerHTML = "";
+    setConversationState();
+    scrollToLatest();
+    if (chatbotInput) chatbotInput.focus({ preventScroll: true });
+  };
+
+  if (chatbotReset) chatbotReset.addEventListener("click", resetConversation);
+
+  // ---- Abrir / cerrar ----
+  let badgeTimer = null;
+
+  const hideNudges = () => {
+    clearTimeout(badgeTimer);
+    if (chatbotBadge) chatbotBadge.hidden = true;
+    if (chatbotTeaser) chatbotTeaser.hidden = true;
+    chatbot.classList.remove("has-teaser");
+    storage.set(SEEN_KEY, "1");
+  };
+
+  const isOpen = () => chatbot.classList.contains("is-open");
 
   const openChatbot = () => {
     chatbot.classList.add("is-open");
     chatbotToggle.setAttribute("aria-expanded", "true");
-    if (chatbotBadge) chatbotBadge.remove();
+    chatbotToggle.setAttribute("aria-label", "Cerrar chat");
+    hideNudges();
+    // Esperar a que el panel sea visible para medir posiciones.
+    requestAnimationFrame(scrollToLatest);
+    if (chatbotInput) setTimeout(() => chatbotInput.focus({ preventScroll: true }), 150);
   };
 
-  const closeChatbot = () => {
+  const closeChatbot = (restoreFocus = true) => {
+    if (!isOpen()) return;
     chatbot.classList.remove("is-open");
     chatbotToggle.setAttribute("aria-expanded", "false");
+    chatbotToggle.setAttribute("aria-label", "Abrir chat");
+    if (restoreFocus) chatbotToggle.focus();
   };
 
-  const addMessage = (html, sender) => {
-    const el = document.createElement("div");
-    el.className = `chatbot-msg chatbot-msg-${sender}`;
-    el.innerHTML = html;
-    chatbotMessages.appendChild(el);
-    if (chatbotScroll) chatbotScroll.scrollTop = chatbotScroll.scrollHeight;
-    return el;
-  };
+  chatbotToggle.addEventListener("click", () => (isOpen() ? closeChatbot() : openChatbot()));
+  chatbotClose.addEventListener("click", () => closeChatbot());
+  if (chatbotTeaserOpen) chatbotTeaserOpen.addEventListener("click", openChatbot);
+  if (chatbotTeaserClose) chatbotTeaserClose.addEventListener("click", hideNudges);
 
-  const answerWith = (answerHtml) => {
-    const typing = addMessage('<span></span><span></span><span></span>', "bot");
-    typing.classList.add("chatbot-msg-typing");
-
-    setTimeout(() => {
-      typing.remove();
-      addMessage(answerHtml, "bot");
-    }, 600);
-  };
-
-  chatbotToggle.addEventListener("click", () => {
-    chatbot.classList.contains("is-open") ? closeChatbot() : openChatbot();
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeChatbot();
   });
 
-  chatbotClose.addEventListener("click", closeChatbot);
+  // Aviso proactivo (globo + contador): a los 8 s o al recorrer el 35 % de la página.
+  if (storage.get(SEEN_KEY) !== "1") {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max > 0 && window.scrollY / max > 0.35) showNudges();
+    };
+    const showNudges = () => {
+      clearTimeout(badgeTimer);
+      window.removeEventListener("scroll", onScroll);
+      if (isOpen()) return;
+      if (chatbotBadge) chatbotBadge.hidden = false;
+      if (chatbotTeaser) chatbotTeaser.hidden = false;
+      chatbot.classList.add("has-teaser");
+    };
+    badgeTimer = setTimeout(showNudges, 8000);
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
 
-  document.querySelectorAll("[data-faq]").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      const item = FAQ[chip.dataset.faq];
-      if (!item) return;
+  // ---- Clics: chips de preguntas (fijos y de seguimiento) y enlaces internos ----
+  chatbot.addEventListener("click", (event) => {
+    const chip = event.target.closest("[data-faq]");
+    if (chip) {
+      askFaq(chip.dataset.faq);
+      return;
+    }
 
-      addMessage(escapeHtml(item.q), "user");
-      answerWith(item.a);
-    });
+    const link = event.target.closest(".chatbot-msg a");
+    if (link && (link.getAttribute("href") || "").startsWith("#")) closeChatbot(false);
   });
 
+  // ---- Texto libre ----
   if (chatbotForm && chatbotInput) {
+    chatbotInput.addEventListener("input", () => {
+      if (chatbotSend) chatbotSend.disabled = !chatbotInput.value.trim();
+    });
+
     chatbotForm.addEventListener("submit", (event) => {
       event.preventDefault();
       const text = chatbotInput.value.trim();
-      if (!text) return;
+      if (!text || isReplying()) return;
 
       addMessage(escapeHtml(text), "user");
       chatbotInput.value = "";
+      if (chatbotSend) chatbotSend.disabled = true;
 
       const matchedKey = matchFaq(text);
       if (matchedKey) {
-        answerWith(FAQ[matchedKey].a);
-      } else {
-        answerWith(
-          'No estoy seguro de haber entendido, pero puedo ayudarte con servicios, precios, plazos, tecnologías o contacto. También podés escribirme directo por <a href="https://wa.me/527774524946" target="_blank" rel="noopener">WhatsApp</a>.'
-        );
+        answerWith(FAQ[matchedKey].a, FAQ[matchedKey].related);
+        return;
       }
+
+      const smallTalk = matchSmallTalk(text);
+      if (smallTalk) {
+        answerWith(smallTalk.a, smallTalk.related);
+        return;
+      }
+
+      answerWith(
+        `No estoy seguro de haber entendido, pero puedo ayudarte con servicios, precios, plazos, tecnologías o contacto. También puedes enviarle tu pregunta directo a Alberto por ${whatsappLink(`Hola Alberto, tengo una consulta: ${text}`)}.`,
+        ["servicios", "precio", "contacto"]
+      );
     });
   }
-
-  chatbotMessages.addEventListener("click", (event) => {
-    if (event.target.tagName === "A") closeChatbot();
-  });
 }
-

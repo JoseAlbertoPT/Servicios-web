@@ -5,29 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>José Alberto Pérez Torres — Desarrollador Web & Estudiante de Informática</title>
   <meta name="description" content="Desarrollador web freelance y estudiante de Licenciatura en Informática. Sistemas administrativos (ABM/CRUD), UX/UI y desarrollo web." />
-  <meta name="theme-color" content="#0a0c10" />
+  <meta name="theme-color" content="#07080c" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=4" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=6" />
 </head>
 <body>
 
   <div class="site-bg" aria-hidden="true">
     <div class="site-bg-grid"></div>
-    <div class="site-bg-orb site-bg-orb-1"></div>
-    <div class="site-bg-orb site-bg-orb-2"></div>
+    <div class="site-bg-glow site-bg-glow-1"></div>
+    <div class="site-bg-glow site-bg-glow-2"></div>
+    <div class="site-bg-noise"></div>
   </div>
 
   <header class="site-header" id="siteHeader">
-    <nav class="container nav">
+    <nav class="nav" aria-label="Principal">
       <a href="#top" class="logo" aria-label="Inicio">
-        <!-- <span class="logo-mark">AP</span> -->
-        <!-- Alberto Pérez -->
+        <span class="logo-mark">AP</span>
+        <span class="logo-text">Alberto Pérez</span>
       </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
       <ul class="nav-links" id="navLinks">
         <li><a href="#sobre-mi" data-nav-link>Sobre mí</a></li>
         <li><a href="#servicios" data-nav-link>Servicios</a></li>
@@ -35,360 +33,494 @@
         <li><a href="#habilidades" data-nav-link>Habilidades</a></li>
         <li><a href="#casos-exito" data-nav-link>Casos de éxito</a></li>
         <li><a href="#portafolio" data-nav-link>Portafolio</a></li>
-        <li><a href="#contacto" data-nav-link>Contacto</a></li>
+        <li class="nav-links-cta-mobile"><a href="#contacto" data-nav-link>Contacto</a></li>
       </ul>
+      <a href="#contacto" class="btn btn-primary btn-sm nav-cta">Contacto</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
     </nav>
   </header>
+
   <main>
+    <!-- HERO -->
     <section id="top" class="hero">
-      <div class="container hero-content">
-        <span class="hero-badge hero-anim" style="--anim-delay: 0s">
-          <svg class="icon-sparkle" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 13.8 8.2 20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/></svg>
-          Disponible para nuevos proyectos
-        </span>
-        <h1 class="hero-anim" style="--anim-delay: 0.15s">
-          Desarrollo Web y
-          <br />
-          <span class="gradient-text">Sistemas a la Medida</span>
-        </h1>
-        <p class="hero-subtitle hero-anim" style="--anim-delay: 0.3s">
-          Licenciatura en Informática y desarrollador web freelance.
-          Construyo páginas web funcionales, sistemas administrativos (ABM/CRUD)
-          y sistemas de ventas digitales aplicando buenas prácticas de UX/UI.
-        </p>
-        <div class="hero-cta hero-anim" style="--anim-delay: 0.45s">
-          <a href="#portafolio" class="btn btn-primary gap-icon">
-            Ver portafolio
-            <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </a>
-          <a href="#contacto" class="btn btn-secondary">Hablemos de tu proyecto</a>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-badge hero-anim" style="--anim-delay: 0s">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Disponible para nuevos proyectos
+          </span>
+          <h1 class="hero-title hero-anim" style="--anim-delay: 0.1s">
+            <span class="hero-title-line">Desarrollo Web y</span>
+            <span class="gradient-text">Sistemas a la Medida</span>
+          </h1>
+          <p class="hero-subtitle hero-anim" style="--anim-delay: 0.2s">
+            Licenciatura en Informática y desarrollador web freelance.
+            Construyo páginas web funcionales, sistemas administrativos (ABM/CRUD)
+            y sistemas de ventas digitales aplicando buenas prácticas de UX/UI.
+          </p>
+          <div class="hero-cta hero-anim" style="--anim-delay: 0.3s">
+            <a href="#portafolio" class="btn btn-primary btn-lg">
+              Ver portafolio
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#contacto" class="btn btn-ghost btn-lg">Hablemos de tu proyecto</a>
+          </div>
+          <ul class="hero-meta hero-anim" style="--anim-delay: 0.4s">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+              Lic. en Informática
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+              Freelance desde 2022
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              100% remoto
+            </li>
+          </ul>
         </div>
-        <ul class="hero-tags hero-anim" style="--anim-delay: 0.6s">
-          <li>Lic. en Informática</li>
-          <li>Freelance desde 2022</li>
-          <li>100% remoto</li>
+
+        <div class="hero-visual hero-anim" style="--anim-delay: 0.25s" aria-hidden="true">
+          <div class="code-window">
+            <div class="code-window-bar">
+              <span class="win-dot win-dot-red"></span>
+              <span class="win-dot win-dot-yellow"></span>
+              <span class="win-dot win-dot-green"></span>
+              <span class="code-window-title">proyecto.js</span>
+            </div>
+<pre class="code-window-body"><code><span class="tok-k">const</span> <span class="tok-v">proyecto</span> = {
+  <span class="tok-p">cliente</span>: <span class="tok-s">"Tu negocio"</span>,
+  <span class="tok-p">tipo</span>: [<span class="tok-s">"Sitio web"</span>, <span class="tok-s">"Sistema CRUD"</span>],
+  <span class="tok-p">stack</span>: [<span class="tok-s">"PHP"</span>, <span class="tok-s">"Java"</span>, <span class="tok-s">"JS"</span>],
+  <span class="tok-p">responsive</span>: <span class="tok-k">true</span>,
+  <span class="tok-p">uxui</span>: <span class="tok-s">"cuidado al detalle"</span>,
+};
+
+<span class="tok-f">disenar</span>(proyecto);
+<span class="tok-f">desarrollar</span>(proyecto);
+<span class="tok-f">lanzar</span>(proyecto); <span class="tok-c">// listo para crecer</span><span class="code-caret"></span></code></pre>
+          </div>
+
+          <div class="float-card float-card-1">
+            <span class="float-card-icon float-card-icon-green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <span><strong>Sitio publicado</strong><small>Responsive · rápido</small></span>
+          </div>
+
+          <div class="float-card float-card-2">
+            <span class="float-card-icon float-card-icon-violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+            </span>
+            <span><strong>Sistema ABM/CRUD</strong><small>Productos · ventas · inventario</small></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-label="Tecnologías con las que trabajo">
+        <ul class="marquee-track">
+          <li>Java</li><li>PHP</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>HTML</li><li>CSS</li><li>Bootstrap</li><li>PostgreSQL</li><li>Apache Kafka</li><li>Next.js</li><li>NestJS</li><li>Unity</li><li>Git / GitHub</li><li>Figma</li>
+        </ul>
+        <ul class="marquee-track" aria-hidden="true">
+          <li>Java</li><li>PHP</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>HTML</li><li>CSS</li><li>Bootstrap</li><li>PostgreSQL</li><li>Apache Kafka</li><li>Next.js</li><li>NestJS</li><li>Unity</li><li>Git / GitHub</li><li>Figma</li>
         </ul>
       </div>
     </section>
-    
+
+    <!-- SOBRE MÍ -->
     <section id="sobre-mi" class="section">
       <div class="container">
-        <h2 class="section-title reveal">Sobre mí</h2>
+        <header class="section-head reveal">
+          <span class="eyebrow">01 · Sobre mí</span>
+          <h2 class="section-title">Tecnología, diseño y sistemas que <span class="gradient-text">resuelven problemas reales</span>.</h2>
+        </header>
 
-        <div class="glass-card reveal">
-          <div class="glass-grid">
-            <div class="glass-main">
-              <span class="badge-pill reveal">Perfil</span>
+        <div class="bento">
+          <article class="card spot bento-about reveal">
+            <span class="card-label">Perfil</span>
+            <h3 class="card-title-lg">José Alberto Pérez Torres</h3>
+            <p>
+              Apasionado por la tecnología, el diseño digital y el desarrollo de
+              sistemas. Destaco por mi enfoque en la resolución de problemas, el
+              aprendizaje autónomo y la mejora continua. Me interesa integrarme a
+              entornos profesionales donde pueda aplicar mis conocimientos actuales
+              y fortalecer mis habilidades técnicas y personales.
+            </p>
+            <p>
+              Estudiante de Licenciatura en Informática con experiencia en desarrollo
+              web, sistemas administrativos (CRUD) y bases de datos. Me caracterizo por
+              mi rápida capacidad de aprendizaje, disciplina y responsabilidad. Aunque
+              me encuentro en proceso de formación profesional, tengo la habilidad de
+              adaptarme rápidamente a nuevas tecnologías, metodologías y entornos de
+              trabajo, aportando soluciones funcionales y eficientes desde el primer
+              momento.
+            </p>
+            <a href="#portafolio" class="btn btn-primary">
+              Ver portafolio
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </article>
 
-              <div class="glass-heading">
-                <h3 class="reveal reveal-delay-1">José Alberto Pérez Torres</h3>
-                <p class="reveal reveal-delay-2">
-                  Apasionado por la tecnología, el diseño digital y el desarrollo de
-                  sistemas. Destaco por mi enfoque en la resolución de problemas, el
-                  aprendizaje autónomo y la mejora continua. Me interesa integrarme a
-                  entornos profesionales donde pueda aplicar mis conocimientos actuales
-                  y fortalecer mis habilidades técnicas y personales.
-                </p>
-                <p class="reveal reveal-delay-2">
-                  Estudiante de Licenciatura en Informática con experiencia en desarrollo
-                  web, sistemas administrativos (CRUD) y bases de datos. Me caracterizo por
-                  mi rápida capacidad de aprendizaje, disciplina y responsabilidad. Aunque
-                  me encuentro en proceso de formación profesional, tengo la habilidad de
-                  adaptarme rápidamente a nuevas tecnologías, metodologías y entornos de
-                  trabajo, aportando soluciones funcionales y eficientes desde el primer
-                  momento.
-                </p>
+          <article class="card spot bento-profile reveal reveal-delay-1">
+            <div class="profile-top">
+              <div class="profile-avatar"><span>AP</span></div>
+              <div>
+                <h3>Alberto Pérez</h3>
+                <p class="profile-role">Desarrollador Web · Licenciatura en Informática</p>
               </div>
-
-              <div class="highlights-grid">
-                <div class="highlight-card reveal reveal-delay-1">
-                  <p class="highlight-label">Stack técnico</p>
-                  <p class="highlight-desc">Java, PHP, Python, JavaScript, HTML, CSS y Bootstrap — con foco en código simple y mantenible.</p>
-                </div>
-                <div class="highlight-card reveal reveal-delay-2">
-                  <p class="highlight-label">Enfoque</p>
-                  <p class="highlight-desc">Diseño gráfico digital, desarrollo web, sistemas ABM/CRUD, UX/UI y marketing digital.</p>
-                </div>
-                <div class="highlight-card reveal reveal-delay-3">
-                  <p class="highlight-label">Disponibilidad</p>
-                  <p class="highlight-desc">Abierto a nuevos proyectos freelance · Trabajo remoto · 22 años, Tres Marías, Morelos.</p>
-                </div>
-              </div>
-
-              <a href="#portafolio" class="btn btn-primary glass-cta reveal reveal-delay-3">
-                Ver portafolio
-                <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </div>
+            <p class="profile-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+              22 años · Tres Marías, Morelos, México
+            </p>
+            <p class="profile-tagline">
+              Construyendo interfaces claras y rápidas, y sistemas administrativos
+              funcionales para negocios que necesitan lanzar sin fricción.
+            </p>
+            <div class="contact-list">
+              <a class="contact-item" href="tel:+527774524946">
+                <span class="contact-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                <span><strong>Teléfono</strong><small>(+52) 777 452 4946</small></span>
+              </a>
+              <a class="contact-item" href="https://wa.me/527774524946" target="_blank" rel="noopener">
+                <span class="contact-icon contact-icon-green">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.33 4.97L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.2 8.2 0 0 1-1.26-4.35c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.55-3.7 8.21-8.24 8.21Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.36-.77-1.86-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.4 1.02 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
+                </span>
+                <span><strong>WhatsApp</strong><small>Respuesta rápida</small></span>
+              </a>
+              <a class="contact-item" href="mailto:albertprztrrs@gmail.com">
+                <span class="contact-icon contact-icon-violet">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <span><strong>Correo</strong><small>albertprztrrs@gmail.com</small></span>
               </a>
             </div>
+          </article>
 
-            <div class="glass-profile reveal reveal-delay-2">
-              <div class="profile-card">
-                <div class="profile-avatar-wrap">
-                  <div class="profile-avatar">AP</div>
-                </div>
-                <h3>José Alberto Pérez Torres</h3>
-                <p class="profile-role">Desarrollador Web · Lincenciado de Informática</p>
-                <p class="profile-meta">22  años · Masculino · Mexicano · Tres Marías, Morelos</p>
-                <p class="profile-tagline">
-                  Construyendo interfaces claras y rápidas, y sistemas
-                  administrativos funcionales para negocios que necesitan
-                  lanzar sin fricción.
-                </p>
+          <article class="card spot bento-focus reveal reveal-delay-2">
+            <ul class="focus-list">
+              <li>
+                <span class="card-label">Stack técnico</span>
+                <p>Java, PHP, Python, JavaScript, HTML, CSS y Bootstrap — con foco en código simple y mantenible.</p>
+              </li>
+              <li>
+                <span class="card-label">Enfoque</span>
+                <p>Diseño gráfico digital, desarrollo web, sistemas ABM/CRUD, UX/UI y marketing digital.</p>
+              </li>
+              <li>
+                <span class="card-label">Disponibilidad</span>
+                <p>Abierto a nuevos proyectos freelance · Trabajo remoto.</p>
+              </li>
+            </ul>
+          </article>
 
-                <div class="profile-social">
-                  <a class="social-link" href="tel:+527774524946">
-                    <span class="social-icon">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    </span>
-                    <span>
-                      <strong>Teléfono</strong>
-                      <small>(+52) 777 452 4946</small>
-                    </span>
-                  </a>
-                  <a class="social-link" href="https://wa.me/527774524946" target="_blank" rel="noopener">
-                    <span class="social-icon">
-                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.33 4.97L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.2 8.2 0 0 1-1.26-4.35c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.55-3.7 8.21-8.24 8.21Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.36-.77-1.86-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.4 1.02 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
-                    </span>
-                    <span>
-                      <strong>WhatsApp</strong>
-                      <small>Respuesta rápida</small>
-                    </span>
-                  </a>
-                  <a class="social-link" href="mailto:albertprztrrs@gmail.com">
-                    <span class="social-icon">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
-                    </span>
-                    <span>
-                      <strong>Correo</strong>
-                      <small>albertprztrrs@gmail.com</small>
-                    </span>
-                  </a>
-                </div>
-              </div>
-            </div> 
+          <div class="card stat reveal reveal-delay-1">
+            <span class="stat-number">2022</span>
+            <span class="stat-label">Freelance desde</span>
+          </div>
+          <div class="card stat reveal reveal-delay-2">
+            <span class="stat-number" data-count="5">5</span>
+            <span class="stat-label">Proyectos públicos en GitHub</span>
+          </div>
+          <div class="card stat reveal reveal-delay-3">
+            <span class="stat-number" data-count="8">8</span>
+            <span class="stat-label">Cursos completados</span>
+          </div>
+          <div class="card stat reveal reveal-delay-4">
+            <span class="stat-number" data-count="100" data-suffix="%">100%</span>
+            <span class="stat-label">Trabajo remoto</span>
           </div>
         </div>
       </div>
     </section>
 
-
+    <!-- SERVICIOS -->
     <section id="servicios" class="section">
       <div class="container">
-        <h2 class="section-title reveal">Servicios</h2>
-        <p class="section-subtitle reveal">Lo que puedo construir para tu proyecto o negocio.</p>
+        <header class="section-head reveal">
+          <span class="eyebrow">02 · Servicios</span>
+          <h2 class="section-title">Lo que puedo construir para <span class="gradient-text">tu proyecto o negocio</span>.</h2>
+        </header>
 
-        <div class="glass-card reveal">
-          <div class="glass-grid">
-            <div class="glass-main">
-              <span class="badge-pill reveal">Qué ofrezco</span>
+        <div class="bento">
+          <article class="card spot bento-service-intro reveal">
+            <span class="card-label">Qué ofrezco</span>
+            <h3 class="card-title-lg">Soluciones web a la medida</h3>
+            <p>
+              Trabajo de forma freelance en el desarrollo de sitios web y sistemas
+              administrativos, acompañando el proyecto desde el diseño hasta la
+              puesta en marcha, con foco en soluciones simples, funcionales y
+              mantenibles.
+            </p>
+            <ol class="process">
+              <li><span>1</span>Diseño</li>
+              <li><span>2</span>Desarrollo</li>
+              <li><span>3</span>Puesta en marcha</li>
+            </ol>
+            <a href="#contacto" class="btn btn-primary">
+              Solicitar cotización
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </article>
 
-              <div class="glass-heading">
-                <h3 class="reveal reveal-delay-1">Soluciones web a la medida</h3>
-                <p class="reveal reveal-delay-2">
-                  Trabajo de forma freelance en el desarrollo de sitios web y sistemas
-                  administrativos, acompañando el proyecto desde el diseño hasta la
-                  puesta en marcha, con foco en soluciones simples, funcionales y
-                  mantenibles.
-                </p>
+          <div class="card bento-service-visual reveal reveal-delay-1" aria-hidden="true">
+            <div class="browser-mock" id="servicesMock" data-rotate-interval="4000">
+              <div class="browser-mock-bar">
+                <span class="win-dot win-dot-red"></span>
+                <span class="win-dot win-dot-yellow"></span>
+                <span class="win-dot win-dot-green"></span>
+                <span class="browser-mock-title" data-mock-title>desarrollo.js</span>
               </div>
+              <div class="browser-mock-body">
+                <div class="mock-slide is-active" data-mock-slide data-mock-title="desarrollo.js">
+                  <div class="code-line code-line-accent" style="width: 38%;"></div>
+                  <div class="code-line" style="width: 82%;"></div>
+                  <div class="code-line" style="width: 64%;"></div>
+                  <div class="code-line code-line-accent-2" style="width: 30%; margin-left: 24px;"></div>
+                  <div class="code-line" style="width: 70%; margin-left: 24px;"></div>
+                  <div class="code-line" style="width: 52%; margin-left: 24px;"></div>
+                  <div class="code-line" style="width: 45%;"></div>
+                  <div class="code-line code-line-accent-3" style="width: 22%;"></div>
+                </div>
 
-              <div class="highlights-grid">
-                <div class="highlight-card reveal reveal-delay-1">
-                  <p class="highlight-label">Desarrollo Web</p>
-                  <p class="highlight-desc">Sitios responsivos y rápidos, con buenas prácticas de UX/UI y adaptados a tu marca.</p>
-                </div>
-                <div class="highlight-card reveal reveal-delay-2">
-                  <p class="highlight-label">Sistemas Administrativos</p>
-                  <p class="highlight-desc">Plataformas ABM/CRUD para gestionar productos, clientes, ventas e inventario.</p>
-                </div>
-                <div class="highlight-card reveal reveal-delay-3">
-                  <p class="highlight-label">Mantenimiento y Soporte</p>
-                  <p class="highlight-desc">Actualizaciones, mejoras y acompañamiento continuo una vez lanzado tu proyecto.</p>
-                </div>
-              </div>
-
-              <a href="#contacto" class="btn btn-primary glass-cta reveal reveal-delay-3">
-                Solicitar cotización
-                <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-              </a>
-            </div>
-
-            <div class="glass-visual reveal reveal-delay-2">
-              <div class="browser-mock" id="servicesMock" data-rotate-interval="10000">
-                <div class="browser-mock-bar">
-                  <span class="browser-dot browser-dot-red"></span>
-                  <span class="browser-dot browser-dot-yellow"></span>
-                  <span class="browser-dot browser-dot-green"></span>
-                  <span class="browser-mock-title" data-mock-title>desarrollo.js</span>
-                </div>
-                <div class="browser-mock-body">
-                  <div class="mock-slide is-active" data-mock-slide data-mock-title="desarrollo.js">
-                    <div class="code-line code-line-accent" style="width: 38%;"></div>
-                    <div class="code-line" style="width: 82%;"></div>
-                    <div class="code-line" style="width: 64%;"></div>
-                    <div class="code-line code-line-accent-2" style="width: 30%; margin-left: 24px;"></div>
-                    <div class="code-line" style="width: 70%; margin-left: 24px;"></div>
-                    <div class="code-line" style="width: 52%; margin-left: 24px;"></div>
-                    <div class="code-line" style="width: 45%;"></div>
-                    <div class="code-line code-line-accent-3" style="width: 22%;"></div>
+                <div class="mock-slide" data-mock-slide data-mock-title="sistema-abm.php">
+                  <div class="mock-row">
+                    <span class="mock-row-icon" style="background: linear-gradient(135deg, #3b82f6, #60a5fa);"></span>
+                    <div class="mock-row-lines"><div class="code-line" style="width: 58%;"></div><div class="code-line code-line-muted" style="width: 32%;"></div></div>
                   </div>
-
-                  <div class="mock-slide" data-mock-slide data-mock-title="sistema-abm.php">
-                    <div class="mock-row">
-                      <span class="mock-row-icon" style="background: linear-gradient(135deg, #3b82f6, #60a5fa);"></span>
-                      <div class="mock-row-lines">
-                        <div class="code-line" style="width: 58%;"></div>
-                        <div class="code-line code-line-muted" style="width: 32%;"></div>
-                      </div>
-                    </div>
-                    <div class="mock-row">
-                      <span class="mock-row-icon" style="background: linear-gradient(135deg, #a855f7, #7c3aed);"></span>
-                      <div class="mock-row-lines">
-                        <div class="code-line" style="width: 70%;"></div>
-                        <div class="code-line code-line-muted" style="width: 26%;"></div>
-                      </div>
-                    </div>
-                    <div class="mock-row">
-                      <span class="mock-row-icon" style="background: linear-gradient(135deg, #34d399, #10b981);"></span>
-                      <div class="mock-row-lines">
-                        <div class="code-line" style="width: 48%;"></div>
-                        <div class="code-line code-line-muted" style="width: 38%;"></div>
-                      </div>
-                    </div>
-                    <div class="mock-row">
-                      <span class="mock-row-icon" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);"></span>
-                      <div class="mock-row-lines">
-                        <div class="code-line" style="width: 62%;"></div>
-                        <div class="code-line code-line-muted" style="width: 30%;"></div>
-                      </div>
-                    </div>
+                  <div class="mock-row">
+                    <span class="mock-row-icon" style="background: linear-gradient(135deg, #a855f7, #7c3aed);"></span>
+                    <div class="mock-row-lines"><div class="code-line" style="width: 70%;"></div><div class="code-line code-line-muted" style="width: 26%;"></div></div>
                   </div>
-
-                  <div class="mock-slide" data-mock-slide data-mock-title="soporte.md">
-                    <div class="mock-check-item">
-                      <span class="mock-check-icon">✓</span>
-                      <div class="code-line" style="width: 66%;"></div>
-                    </div>
-                    <div class="mock-check-item">
-                      <span class="mock-check-icon">✓</span>
-                      <div class="code-line" style="width: 50%;"></div>
-                    </div>
-                    <div class="mock-check-item">
-                      <span class="mock-check-icon">✓</span>
-                      <div class="code-line" style="width: 74%;"></div>
-                    </div>
-                    <div class="mock-check-item">
-                      <span class="mock-check-icon is-pending">…</span>
-                      <div class="code-line code-line-muted" style="width: 40%;"></div>
-                    </div>
+                  <div class="mock-row">
+                    <span class="mock-row-icon" style="background: linear-gradient(135deg, #34d399, #10b981);"></span>
+                    <div class="mock-row-lines"><div class="code-line" style="width: 48%;"></div><div class="code-line code-line-muted" style="width: 38%;"></div></div>
                   </div>
+                  <div class="mock-row">
+                    <span class="mock-row-icon" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);"></span>
+                    <div class="mock-row-lines"><div class="code-line" style="width: 62%;"></div><div class="code-line code-line-muted" style="width: 30%;"></div></div>
+                  </div>
+                </div>
+
+                <div class="mock-slide" data-mock-slide data-mock-title="soporte.md">
+                  <div class="mock-check-item"><span class="mock-check-icon">✓</span><div class="code-line" style="width: 66%;"></div></div>
+                  <div class="mock-check-item"><span class="mock-check-icon">✓</span><div class="code-line" style="width: 50%;"></div></div>
+                  <div class="mock-check-item"><span class="mock-check-icon">✓</span><div class="code-line" style="width: 74%;"></div></div>
+                  <div class="mock-check-item"><span class="mock-check-icon is-pending">…</span><div class="code-line code-line-muted" style="width: 40%;"></div></div>
                 </div>
               </div>
             </div>
           </div>
+
+          <article class="card spot service-card reveal reveal-delay-1" style="--tint: 59, 130, 246">
+            <div class="service-card-top">
+              <span class="icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+              </span>
+              <span class="service-num">01</span>
+            </div>
+            <h3>Desarrollo Web</h3>
+            <p>Sitios responsivos y rápidos, con buenas prácticas de UX/UI y adaptados a tu marca.</p>
+            <ul class="check-list">
+              <li>Diseño responsive</li>
+              <li>Buenas prácticas de UX/UI</li>
+              <li>Adaptado a tu marca</li>
+            </ul>
+          </article>
+
+          <article class="card spot service-card reveal reveal-delay-2" style="--tint: 139, 92, 246">
+            <div class="service-card-top">
+              <span class="icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+              </span>
+              <span class="service-num">02</span>
+            </div>
+            <h3>Sistemas Administrativos</h3>
+            <p>Plataformas ABM/CRUD para gestionar productos, clientes, ventas e inventario.</p>
+            <ul class="check-list">
+              <li>Productos y clientes</li>
+              <li>Ventas e inventario</li>
+              <li>Bases de datos</li>
+            </ul>
+          </article>
+
+          <article class="card spot service-card reveal reveal-delay-3" style="--tint: 16, 185, 129">
+            <div class="service-card-top">
+              <span class="icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </span>
+              <span class="service-num">03</span>
+            </div>
+            <h3>Mantenimiento y Soporte</h3>
+            <p>Actualizaciones, mejoras y acompañamiento continuo una vez lanzado tu proyecto.</p>
+            <ul class="check-list">
+              <li>Actualizaciones</li>
+              <li>Mejoras continuas</li>
+              <li>Acompañamiento</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
+    <!-- TRAYECTORIA -->
     <section id="trayectoria" class="section">
       <div class="container">
-        <h2 class="section-title reveal">Trayectoria</h2>
-        <p class="section-subtitle reveal">Experiencia laboral y formación académica.</p>
+        <header class="section-head reveal">
+          <span class="eyebrow">03 · Trayectoria</span>
+          <h2 class="section-title">Experiencia laboral y <span class="gradient-text">formación académica</span>.</h2>
+        </header>
 
-        <h3 class="timeline-title reveal">Experiencia Laboral</h3>
-        <ol class="timeline">
-          <li class="timeline-item reveal reveal-delay-1">
-            <span class="timeline-date">Julio 2025 – Enero 2026</span>
-            <h4>Servicio Social – Auditoría Fiscal SAT</h4>
-            <p>Apoyo en auditoría fiscal y manejo de herramientas digitales.</p>
-          </li>
-          <li class="timeline-item reveal reveal-delay-2">
-            <span class="timeline-date">Agosto 2025</span>
-            <h4>Creación y gestión de PyME · Restaurante Matacuero</h4>
-            <p>Diseño digital, presencia web y marketing digital.</p>
-          </li>
-          <li class="timeline-item reveal reveal-delay-3">
-            <span class="timeline-date">Abril 2025</span>
-            <h4>Desarrollo y mejoramiento de páginas web funcionales</h4>
-            <p>Desarrollo y mejora de páginas web funcionales en múltiples proyectos.</p>
-          </li>
-          <li class="timeline-item reveal reveal-delay-1">
-            <span class="timeline-date">Marzo 2025</span>
-            <h4>Implementación de base de datos · Tienda de abarrotes</h4>
-            <p>Organización digital de productos e información.</p>
-          </li>
-          <li class="timeline-item reveal reveal-delay-2">
-            <span class="timeline-date">Septiembre 2024</span>
-            <h4>Manejo de redes sociales y marketing digital · Restaurante Matacuero</h4>
-            <p>Gestión de redes sociales y contenido digital.</p>
-          </li>
-          <li class="timeline-item reveal reveal-delay-3">
-            <span class="timeline-date">2022 – 2026 · Independiente</span>
-            <h4>Sistemas administrativos (CRUD) y páginas web</h4>
-            <p>Desarrollo y mejora de sistemas CRUD y páginas web funcionales en proyectos académicos.</p>
-          </li>
-        </ol>
-
-        <h3 class="timeline-title timeline-title-spaced reveal">Educación</h3>
-        <ol class="timeline">
-          <li class="timeline-item reveal reveal-delay-1">
-            <span class="timeline-date">Agosto 2022 – 2026 · Actualmente</span>
-            <h4>Licenciatura en Informática</h4>
-            <p>Universidad Autónoma del Estado de Morelos.</p>
-          </li>
-          <li class="timeline-item reveal reveal-delay-2">
-            <span class="timeline-date">Agosto 2019 – Julio 2022</span>
-            <h4>Técnico en Computación</h4>
-            <p>Bachillerato Nuestros Pequeños Hermanos.</p>
-          </li>
-        </ol>
-
-        <h3 class="timeline-title timeline-title-spaced reveal">Cursos y Formación complementaria</h3>
-        <div class="skills-grid">
-          <div class="skill-card reveal reveal-delay-1">
-            <p class="highlight-label">Cisco Networking Academy</p>
-            <ul class="tech-tags">
-              <li>Ciberseguridad · 2024</li>
-              <li>Defensa de la Red · 2024</li>
-              <li>Seguridad de Te
-                rminales · 2024</li>
-              <li>Redes básicas · 2023</li>
-              <li>Dispositivos de Red · 2023</li>
-            </ul>
+        <div class="journey">
+          <div class="card journey-col reveal">
+            <h3 class="journey-title">
+              <span class="icon-box icon-box-sm" style="--tint: 59, 130, 246">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+              </span>
+              Experiencia laboral
+            </h3>
+            <ol class="timeline">
+              <li class="timeline-item timeline-item-current">
+                <span class="timeline-date"><span class="pulse-dot" aria-hidden="true"></span>Actualmente</span>
+                <h4>Desarrollador · Secretaría de Administración y Finanzas</h4>
+                <p>Desarrollo de sistemas y soluciones web para la Secretaría.</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">Julio 2025 – Enero 2026</span>
+                <h4>Servicio Social – Auditoría Fiscal SAT</h4>
+                <p>Apoyo en auditoría fiscal y manejo de herramientas digitales.</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">Agosto 2025</span>
+                <h4>Creación y gestión de PyME · Restaurante Matacuero</h4>
+                <p>Diseño digital, presencia web y marketing digital.</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">Abril 2025</span>
+                <h4>Desarrollo y mejoramiento de páginas web funcionales</h4>
+                <p>Desarrollo y mejora de páginas web funcionales en múltiples proyectos.</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">Marzo 2025</span>
+                <h4>Implementación de base de datos · Tienda de abarrotes</h4>
+                <p>Organización digital de productos e información.</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">Septiembre 2024</span>
+                <h4>Manejo de redes sociales y marketing digital · Restaurante Matacuero</h4>
+                <p>Gestión de redes sociales y contenido digital.</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">2022 – 2026 · Independiente</span>
+                <h4>Sistemas administrativos (CRUD) y páginas web</h4>
+                <p>Desarrollo y mejora de sistemas CRUD y páginas web funcionales en proyectos académicos.</p>
+              </li>
+            </ol>
           </div>
 
-          <div class="skill-card reveal reveal-delay-2">
-            <p class="highlight-label">IBM SkillsBuild</p>
-            <ul class="tech-tags">
-              <li>Inteligencia Artificial · 2024</li>
-              <li>Ciencia de Datos · 2024</li>
-            </ul>
-          </div>
-          <div class="skill-card reveal reveal-delay-3">
-            <p class="highlight-label">Red Hat Academy</p>
-            <ul class="tech-tags">
-              <li>System Administration I (RH124) · 2026</li>
-            </ul>
-          </div>
-          <div class="skill-card reveal reveal-delay-1">
-            <p class="highlight-label">Idiomas</p>
-            <ul class="tech-tags">
-              <li>Español (nativo)</li>
-              <li>Inglés A2.1</li>
-            </ul>
+          <div class="journey-side">
+            <div class="card journey-col reveal reveal-delay-1">
+              <h3 class="journey-title">
+                <span class="icon-box icon-box-sm" style="--tint: 139, 92, 246">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+                </span>
+                Educación
+              </h3>
+              <ol class="timeline timeline-violet">
+                <li class="timeline-item">
+                  <span class="timeline-date">Agosto 2022 – 2026 · Actualmente</span>
+                  <h4>Licenciatura en Informática</h4>
+                  <p>Universidad Autónoma del Estado de Morelos.</p>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-date">Agosto 2019 – Julio 2022</span>
+                  <h4>Técnico en Computación</h4>
+                  <p>Bachillerato Nuestros Pequeños Hermanos.</p>
+                </li>
+              </ol>
+            </div>
+
+            <div class="card journey-col reveal reveal-delay-2">
+              <h3 class="journey-title">
+                <span class="icon-box icon-box-sm" style="--tint: 245, 158, 11">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                </span>
+                Cursos y formación complementaria
+              </h3>
+              <div class="course-list">
+                <div class="course">
+                  <p class="course-org">Cisco Networking Academy</p>
+                  <ul class="tags">
+                    <li>Ciberseguridad · 2024</li>
+                    <li>Defensa de la Red · 2024</li>
+                    <li>Seguridad de Terminales · 2024</li>
+                    <li>Redes básicas · 2023</li>
+                    <li>Dispositivos de Red · 2023</li>
+                  </ul>
+                </div>
+                <div class="course">
+                  <p class="course-org">IBM SkillsBuild</p>
+                  <ul class="tags">
+                    <li>Inteligencia Artificial · 2024</li>
+                    <li>Ciencia de Datos · 2024</li>
+                  </ul>
+                </div>
+                <div class="course">
+                  <p class="course-org">Red Hat Academy</p>
+                  <ul class="tags">
+                    <li>System Administration I (RH124) · 2026</li>
+                  </ul>
+                </div>
+                <div class="course">
+                  <p class="course-org">Idiomas</p>
+                  <ul class="tags">
+                    <li>Español (nativo)</li>
+                    <li>Inglés A2.1</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- HABILIDADES -->
     <section id="habilidades" class="section">
       <div class="container">
-        <h2 class="section-title reveal">Habilidades</h2>
-        <p class="section-subtitle reveal">Competencias, lenguajes y herramientas de trabajo.</p>
-        <div class="skills-grid">
-          <div class="skill-card reveal reveal-delay-1">
-            <p class="highlight-label">Competencias personales</p>
-            <ul class="tech-tags">
+        <header class="section-head reveal">
+          <span class="eyebrow">04 · Habilidades</span>
+          <h2 class="section-title">Competencias, lenguajes y <span class="gradient-text">herramientas de trabajo</span>.</h2>
+        </header>
+
+        <div class="bento">
+          <article class="card spot skill-card skill-card-wide reveal" style="--tint: 59, 130, 246">
+            <div class="skill-head">
+              <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span>
+              <h3>Lenguajes y tecnologías</h3>
+            </div>
+            <ul class="lang-grid">
+              <li><span class="lang-dot" style="--c: #f89820"></span>Java</li>
+              <li><span class="lang-dot" style="--c: #8892bf"></span>PHP</li>
+              <li><span class="lang-dot" style="--c: #3776ab"></span>Python</li>
+              <li><span class="lang-dot" style="--c: #f7df1e"></span>JavaScript</li>
+              <li><span class="lang-dot" style="--c: #e34f26"></span>HTML</li>
+              <li><span class="lang-dot" style="--c: #2965f1"></span>CSS</li>
+              <li><span class="lang-dot" style="--c: #7952b3"></span>Bootstrap</li>
+            </ul>
+          </article>
+
+          <article class="card spot skill-card skill-card-narrow reveal reveal-delay-1" style="--tint: 236, 72, 153">
+            <div class="skill-head">
+              <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span>
+              <h3>Competencias personales</h3>
+            </div>
+            <ul class="tags">
               <li>Aprendizaje rápido</li>
               <li>Adaptación a nuevas tecnologías</li>
               <li>Trabajo bajo presión</li>
@@ -396,88 +528,88 @@
               <li>Resolución de problemas</li>
               <li>Comunicación efectiva</li>
             </ul>
-          </div>
-          <div class="skill-card reveal reveal-delay-2">
-            <p class="highlight-label">Lenguajes y tecnologías</p>
-            <ul class="tech-tags">
-              <li>Java</li>
-              <li>PHP</li>
-              <li>Python</li>
-              <li>JavaScript</li>
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>Bootstrap</li>
-            </ul>
-          </div>
-          <div class="skill-card reveal reveal-delay-3">
-            <p class="highlight-label">Herramientas de desarrollo</p>
-            <ul class="tech-tags">
+          </article>
+
+          <article class="card spot skill-card skill-card-half reveal reveal-delay-1" style="--tint: 16, 185, 129">
+            <div class="skill-head">
+              <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg></span>
+              <h3>Herramientas de desarrollo</h3>
+            </div>
+            <ul class="tags">
               <li>NetBeans</li>
               <li>Visual Studio Code</li>
               <li>Sublime Text</li>
               <li>Git / GitHub</li>
               <li>XAMPP</li>
             </ul>
-          </div>
-          <div class="skill-card reveal reveal-delay-1">
-            <p class="highlight-label">Herramientas de diseño y colaboración</p>
-            <ul class="tech-tags">
+          </article>
+
+          <article class="card spot skill-card skill-card-half reveal reveal-delay-2" style="--tint: 245, 158, 11">
+            <div class="skill-head">
+              <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></span>
+              <h3>Herramientas de diseño y colaboración</h3>
+            </div>
+            <ul class="tags">
               <li>Figma</li>
               <li>Canva</li>
               <li>Google Workspace</li>
               <li>Slack</li>
             </ul>
-          </div>
+          </article>
         </div>
       </div>
     </section>
+
+    <!-- CASOS DE ÉXITO -->
     <section id="casos-exito" class="section">
       <div class="container">
-        <h2 class="section-title reveal">Casos de Éxito</h2>
-        <p class="section-subtitle reveal">Proyectos reales donde aporté soluciones concretas.</p>
-        <div class="projects-grid">
-          <article class="project-card" style="--card-gradient: linear-gradient(135deg, #22c55e, #16a34a); --card-shadow: rgba(34, 197, 94, 0.45);">
-            <div class="project-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+        <header class="section-head reveal">
+          <span class="eyebrow">05 · Casos de éxito</span>
+          <h2 class="section-title">Proyectos reales donde aporté <span class="gradient-text">soluciones concretas</span>.</h2>
+        </header>
+
+        <div class="cases">
+          <article class="card spot case-card reveal" style="--tint: 34, 197, 94">
+            <div class="case-art" aria-hidden="true">
+              <span class="icon-box icon-box-lg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+              </span>
             </div>
+            <span class="card-label">Presencia digital</span>
             <h3>Restaurante Matacuero</h3>
-            <p>
-              Creación y gestión de la presencia digital de la PyME: diseño gráfico,
-              redes sociales y marketing digital para dar visibilidad al negocio.
-            </p>
-            <ul class="tech-tags">
+            <p>Creación y gestión de la presencia digital de la PyME: diseño gráfico, redes sociales y marketing digital para dar visibilidad al negocio.</p>
+            <ul class="tags">
               <li>Diseño digital</li>
               <li>Redes sociales</li>
               <li>Marketing digital</li>
             </ul>
           </article>
 
-          <article class="project-card" style="--card-gradient: linear-gradient(135deg, #f97316, #ea580c); --card-shadow: rgba(249, 115, 22, 0.45);">
-            <div class="project-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+          <article class="card spot case-card reveal reveal-delay-1" style="--tint: 249, 115, 22">
+            <div class="case-art" aria-hidden="true">
+              <span class="icon-box icon-box-lg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+              </span>
             </div>
+            <span class="card-label">Base de datos</span>
             <h3>Tienda de abarrotes</h3>
-            <p>
-              Implementación de una base de datos para organizar digitalmente el
-              catálogo de productos y la información del inventario del negocio.
-            </p>
-            <ul class="tech-tags">
+            <p>Implementación de una base de datos para organizar digitalmente el catálogo de productos y la información del inventario del negocio.</p>
+            <ul class="tags">
               <li>Bases de datos</li>
               <li>Organización de inventario</li>
             </ul>
           </article>
 
-          <article class="project-card" style="--card-gradient: linear-gradient(135deg, #6366f1, #4338ca); --card-shadow: rgba(99, 102, 241, 0.45);">
-            <div class="project-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <article class="card spot case-card reveal reveal-delay-2" style="--tint: 99, 102, 241">
+            <div class="case-art" aria-hidden="true">
+              <span class="icon-box icon-box-lg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+              </span>
             </div>
+            <span class="card-label">Sistema distribuido</span>
             <h3>Sistema de Emergencias en Tiempo Real</h3>
-            <p>
-              Plataforma distribuida para el procesamiento de reportes de
-              emergencias, con dashboard y búsqueda avanzada para agilizar la
-              respuesta.
-            </p>
-            <ul class="tech-tags">
+            <p>Plataforma distribuida para el procesamiento de reportes de emergencias, con dashboard y búsqueda avanzada para agilizar la respuesta.</p>
+            <ul class="tags">
               <li>Java 17</li>
               <li>Apache Kafka</li>
               <li>PostgreSQL</li>
@@ -485,214 +617,173 @@
           </article>
         </div>
 
-        <p class="projects-note">
-           Casos basados en proyectos reales desarrollados de forma freelance e
-          independiente.
-        </p>
+        <p class="section-note reveal">Casos basados en proyectos reales desarrollados de forma freelance e independiente.</p>
       </div>
     </section>
 
     <!-- PORTAFOLIO -->
     <section id="portafolio" class="section">
       <div class="container">
-        <h2 class="section-title">Portafolio</h2>
-        <p class="section-subtitle">Algunos proyectos en los que he trabajado.</p>
+        <header class="section-head reveal">
+          <span class="eyebrow">06 · Portafolio</span>
+          <h2 class="section-title">Algunos proyectos en los que <span class="gradient-text">he trabajado</span>.</h2>
+        </header>
 
-        <div class="projects-grid">
-          <article class="project-card" style="--card-gradient: linear-gradient(135deg, #10b981, #059669); --card-shadow: rgba(16, 185, 129, 0.45);">
-            <div class="project-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        <div class="portfolio">
+          <article class="card spot project-featured reveal" style="--tint: 16, 185, 129">
+            <div class="project-featured-info">
+              <span class="featured-badge">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 13.8 8.2 20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/></svg>
+                Proyecto destacado
+              </span>
+              <h3>Sistema de Emergencias en Tiempo Real</h3>
+              <p>Plataforma distribuida que procesa reportes de emergencias en tiempo real, con dashboard y búsqueda avanzada.</p>
+              <ul class="tags">
+                <li>Java 17</li>
+                <li>Apache Kafka</li>
+                <li>Zookeeper</li>
+                <li>PostgreSQL</li>
+                <li>Maven</li>
+                <li>Chart.js</li>
+                <li>HTML/CSS/JS</li>
+              </ul>
             </div>
-            <h3>Sistema de Emergencias en Tiempo Real</h3>
-            <p>
-              Plataforma distribuida que procesa reportes de emergencias en
-              tiempo real, con dashboard y búsqueda avanzada.
-            </p>
-            <ul class="tech-tags">
-              <li>Java 17</li>
-              <li>Apache Kafka</li>
-              <li>Zookeeper</li>
-              <li>PostgreSQL</li>
-              <li>Maven</li>
-              <li>Chart.js</li>
-              <li>HTML/CSS/JS</li>
-            </ul>
-            <div class="project-links">
-              <a href="https://github.com/JoseAlbertoPT/emergencias-kafka" target="_blank" rel="noopener" class="project-link-cta">
-                Código
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </a>
+            <div class="dash-mock" aria-hidden="true">
+              <div class="dash-mock-head">
+                <span class="dash-live"><span class="pulse-dot pulse-dot-red"></span>En vivo</span>
+                <span class="dash-mock-title">Reportes de emergencia</span>
+              </div>
+              <div class="dash-kpis">
+                <div><small>Reportes</small><strong>1,284</strong></div>
+                <div><small>Atendidos</small><strong>96%</strong></div>
+                <div><small>Respuesta</small><strong>4.2m</strong></div>
+              </div>
+              <div class="dash-chart">
+                <span style="--h: 40%"></span><span style="--h: 65%"></span><span style="--h: 50%"></span><span style="--h: 80%"></span><span style="--h: 55%"></span><span style="--h: 90%"></span><span style="--h: 70%"></span><span style="--h: 60%"></span><span style="--h: 85%"></span><span style="--h: 45%"></span><span style="--h: 75%"></span><span style="--h: 95%"></span>
+              </div>
+              <div class="dash-rows">
+                <div><span class="dash-tag dash-tag-red">Alta</span><span class="code-line" style="width: 60%"></span></div>
+                <div><span class="dash-tag dash-tag-amber">Media</span><span class="code-line" style="width: 45%"></span></div>
+                <div><span class="dash-tag dash-tag-green">Baja</span><span class="code-line" style="width: 52%"></span></div>
+              </div>
             </div>
           </article>
 
-          <article class="project-card" style="--card-gradient: linear-gradient(135deg, #f97316, #ea580c); --card-shadow: rgba(249, 115, 22, 0.45);">
-            <div class="project-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+          <article class="card spot project-card reveal" style="--tint: 249, 115, 22">
+            <div class="project-card-head">
+              <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg></span>
+              <a href="https://github.com/JoseAlbertoPT/ProyectoLengendany" target="_blank" rel="noopener" class="project-link" aria-label="Ver código de Lengendany en GitHub">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
             </div>
             <h3>Lengendany</h3>
-            <p>
-              Sistema de venta de autos con gestión de catálogo y ventas.
-            </p>
-            <ul class="tech-tags">
+            <p>Sistema de venta de autos con gestión de catálogo y ventas.</p>
+            <ul class="tags">
               <li>Java</li>
               <li>HTML</li>
               <li>CSS</li>
               <li>JavaScript</li>
             </ul>
-            <div class="project-links">
-              <a href="https://github.com/JoseAlbertoPT/ProyectoLengendany" target="_blank" rel="noopener" class="project-link-cta">
-                Código
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </a>
-            </div>
           </article>
 
-          <article class="project-card" style="--card-gradient: linear-gradient(135deg, #6366f1, #4338ca); --card-shadow: rgba(99, 102, 241, 0.45);">
-            <div class="project-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          <article class="card spot project-card reveal reveal-delay-1" style="--tint: 99, 102, 241">
+            <div class="project-card-head">
+              <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
+              <a href="https://github.com/JoseAlbertoPT/-Sistema-Solar-Interactivo-Unity" target="_blank" rel="noopener" class="project-link" aria-label="Ver código de Sistema Solar Interactivo en GitHub">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
             </div>
             <h3>Sistema Solar Interactivo</h3>
-            <p>
-              Aplicación educativa en Unity para explorar los ocho planetas
-              del Sistema Solar, pensada para niños.
-            </p>
-            <ul class="tech-tags">
+            <p>Aplicación educativa en Unity para explorar los ocho planetas del Sistema Solar, pensada para niños.</p>
+            <ul class="tags">
               <li>Unity</li>
               <li>C#</li>
               <li>ShaderLab</li>
             </ul>
-            <div class="project-links">
-              <a href="https://github.com/JoseAlbertoPT/-Sistema-Solar-Interactivo-Unity" target="_blank" rel="noopener" class="project-link-cta">
-                Código
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </a>
-            </div>
           </article>
 
-          <article class="project-card" style="--card-gradient: linear-gradient(135deg, #14b8a6, #0f766e); --card-shadow: rgba(20, 184, 166, 0.45);">
-            <div class="project-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/></svg>
+          <article class="card spot project-card reveal reveal-delay-2" style="--tint: 20, 184, 166">
+            <div class="project-card-head">
+              <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/></svg></span>
+              <a href="https://github.com/JoseAlbertoPT/Cas" target="_blank" rel="noopener" class="project-link" aria-label="Ver código de Cas en GitHub">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
             </div>
             <h3>Cas</h3>
-            <p>
-              Cascarón full-stack con autenticación y arquitectura modular
-              para arrancar proyectos rápido.
-            </p>
-            <ul class="tech-tags">
+            <p>Cascarón full-stack con autenticación y arquitectura modular para arrancar proyectos rápido.</p>
+            <ul class="tags">
               <li>TypeScript</li>
               <li>Next.js</li>
               <li>NestJS</li>
               <li>Shell</li>
             </ul>
-            <div class="project-links">
-              <a href="https://github.com/JoseAlbertoPT/Cas" target="_blank" rel="noopener" class="project-link-cta">
-                Código
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </a>
-            </div>
           </article>
 
-          <article class="project-card" style="--card-gradient: linear-gradient(135deg, #ec4899, #db2777); --card-shadow: rgba(236, 72, 153, 0.45);">
-            <div class="project-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+          <article class="card spot project-card reveal reveal-delay-3" style="--tint: 236, 72, 153">
+            <div class="project-card-head">
+              <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span>
+              <a href="https://github.com/JoseAlbertoPT/Servicios-web" target="_blank" rel="noopener" class="project-link" aria-label="Ver código de Servicios-web en GitHub">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
             </div>
             <h3>Servicios-web</h3>
-            <p>
-              Este mismo sitio: mi portafolio personal, responsive y con
-              animaciones a la medida.
-            </p>
-            <ul class="tech-tags">
+            <p>Este mismo sitio: mi portafolio personal, responsive y con animaciones a la medida.</p>
+            <ul class="tags">
               <li>HTML</li>
               <li>CSS</li>
               <li>JavaScript</li>
             </ul>
-            <div class="project-links">
-              <a href="https://github.com/JoseAlbertoPT/Servicios-web" target="_blank" rel="noopener" class="project-link-cta">
-                Código
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </a>
-            </div>
           </article>
         </div>
 
-        <p class="projects-note">
-          Por confidencialidad y seguridad de mis clientes, el resto de los
-          sistemas y sitios web que he desarrollado no son de acceso público.
+        <p class="section-note reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Por confidencialidad y seguridad de mis clientes, el resto de los sistemas y sitios web que he desarrollado no son de acceso público.
         </p>
-
       </div>
     </section>
 
+    <!-- CONTACTO -->
+    <section id="contacto" class="section section-contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-panel-glow" aria-hidden="true"></div>
+          <span class="eyebrow">07 · Conectemos</span>
+          <h2 class="contact-title">¿Hablamos de <span class="gradient-text">tu proyecto</span>?</h2>
+          <p class="contact-subtitle">Elige el canal que prefieras y conversemos sobre lo que necesitas construir.</p>
 
-    <section id="contacto" class="connect-section">
-      <div class="container connect-content">
-        <div class="connect-header reveal">
-          <span class="connect-badge">Conectemos</span>
-          <h2 class="connect-title">¿Hablamos de tu proyecto?</h2>
-          <p class="connect-subtitle">
-            Elegí el canal que prefieras y conversemos sobre lo que necesitás construir.
-          </p>
-        </div>
+          <div class="connect-grid">
+            <a class="connect-card" href="https://wa.me/527774524946" target="_blank" rel="noopener" style="--tint: 34, 197, 94">
+              <span class="icon-box">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.33 4.97L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.2 8.2 0 0 1-1.26-4.35c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.55-3.7 8.21-8.24 8.21Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.36-.77-1.86-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.4 1.02 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
+              </span>
+              <span class="connect-card-text"><strong>WhatsApp</strong><small>(+52) 777 452 4946</small></span>
+              <svg class="connect-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
 
-        <div class="connect-grid">
-          <a
-            class="connect-card reveal reveal-delay-1"
-            href="https://wa.me/527774524946"
-            target="_blank"
-            rel="noopener"
-            style="--card-gradient: linear-gradient(135deg, #22c55e, #16a34a); --card-shadow: rgba(34, 197, 94, 0.5);"
-          >
-            <div class="connect-card-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.33 4.97L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.2 8.2 0 0 1-1.26-4.35c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.55-3.7 8.21-8.24 8.21Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.36-.77-1.86-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.4 1.02 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
-            </div>
-            <h3>WhatsApp</h3>
-            <p>(+52) 777 452 4946</p>
-            <span class="connect-card-cta">
-              Conectar
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </span>
-          </a>
+            <a class="connect-card" href="mailto:albertprztrrs@gmail.com" style="--tint: 99, 102, 241">
+              <span class="icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              <span class="connect-card-text"><strong>Correo</strong><small>albertprztrrs@gmail.com</small></span>
+              <svg class="connect-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
 
-          <a
-            class="connect-card reveal reveal-delay-2"
-            href="mailto:albertprztrrs@gmail.com"
-            style="--card-gradient: linear-gradient(135deg, #6366f1, #4338ca); --card-shadow: rgba(99, 102, 241, 0.5);"
-          >
-            <div class="connect-card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
-            </div>
-            <h3>Correo</h3>
-            <p>albertprztrrs@gmail.com</p>
-            <span class="connect-card-cta">
-              Conectar
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </span>
-          </a>
-
-          <a
-            class="connect-card reveal reveal-delay-3"
-            href="https://github.com/JoseAlbertoPT"
-            target="_blank"
-            rel="noopener"
-            style="--card-gradient: linear-gradient(135deg, #64748b, #1e293b); --card-shadow: rgba(71, 85, 105, 0.5);"
-          >
-            <div class="connect-card-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-            </div>
-            <h3>GitHub</h3>
-            <p>Código y proyectos</p>
-            <span class="connect-card-cta">
-              Conectar
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </span>
-          </a>
+            <a class="connect-card" href="https://github.com/JoseAlbertoPT" target="_blank" rel="noopener" style="--tint: 148, 163, 184">
+              <span class="icon-box">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+              </span>
+              <span class="connect-card-text"><strong>GitHub</strong><small>Código y proyectos</small></span>
+              <svg class="connect-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-content">
+    <div class="container footer-grid">
       <div class="footer-brand">
         <span class="logo-mark">AP</span>
         <div>
@@ -700,77 +791,128 @@
           <p class="footer-tagline">Desarrollador Web · Sistemas a la medida</p>
         </div>
       </div>
+      <ul class="footer-links">
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#portafolio">Portafolio</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
     </div>
-    <div class="container">
-      <p class="footer-copy">&copy; <span id="year"></span> Alberto Pérez. Todos los derechos reservados.</p>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year"></span> Alberto Pérez. Todos los derechos reservados.</p>
+      <a href="#top" class="footer-top">
+        Volver arriba
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+      </a>
     </div>
   </footer>
 
   <div class="chatbot" id="chatbot">
     <div class="chatbot-panel" id="chatbotPanel" role="dialog" aria-label="Asistente virtual">
-      <div class="chatbot-header">
+      <header class="chatbot-header">
         <div class="chatbot-header-info">
           <span class="chatbot-avatar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="12" x="4" y="9" rx="3"/><path d="M12 9V5"/><circle cx="12" cy="3" r="1"/><path d="M8 13v1"/><path d="M16 13v1"/><path d="M2 14h2"/><path d="M20 14h2"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+            <span class="chatbot-avatar-status" aria-hidden="true"></span>
           </span>
           <div>
-            <p class="chatbot-name">Asistente virtual</p>
-            <p class="chatbot-status"><span class="status-dot"></span> En línea</p>
+            <p class="chatbot-name">Asistente de Alberto</p>
+            <p class="chatbot-status">En línea · responde al instante</p>
           </div>
         </div>
-        <button class="chatbot-close" id="chatbotClose" aria-label="Cerrar chat">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-        </button>
-      </div>
+        <div class="chatbot-header-actions">
+          <button class="chatbot-icon-btn" id="chatbotReset" type="button" aria-label="Nueva conversación" title="Nueva conversación">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button class="chatbot-icon-btn" id="chatbotClose" type="button" aria-label="Cerrar chat" title="Cerrar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </header>
 
       <div class="chatbot-scroll" id="chatbotScroll">
-        <div class="chatbot-messages" id="chatbotMessages" aria-live="polite">
-          <div class="chatbot-msg chatbot-msg-bot">
-            ¡Hola! 👋 Soy el Asistente Virtual de Alberto. Elegí una opción, escribime tu consulta o hablame directo por WhatsApp.
-          </div>
+        <div class="chatbot-welcome">
+          <p class="chatbot-welcome-title">¡Hola! <span aria-hidden="true">👋</span></p>
+          <p class="chatbot-welcome-text">Soy el asistente virtual de Alberto. Elige un tema o escríbeme tu consulta.</p>
         </div>
 
-        <div class="chatbot-quick-replies" id="chatbotQuickReplies">
-          <p class="chatbot-quick-title">Preguntas frecuentes</p>
-          <div class="chatbot-chip-grid">
-            <button class="chatbot-chip" data-faq="servicios" type="button"><span class="chatbot-chip-icon">🛠️</span>Servicios</button>
-            <button class="chatbot-chip" data-faq="precio" type="button"><span class="chatbot-chip-icon">💰</span>Precios</button>
-            <button class="chatbot-chip" data-faq="plazos" type="button"><span class="chatbot-chip-icon">⏱️</span>Plazos</button>
-            <button class="chatbot-chip" data-faq="tecnologias" type="button"><span class="chatbot-chip-icon">💻</span>Tecnología</button>
-            <button class="chatbot-chip" data-faq="contacto" type="button"><span class="chatbot-chip-icon">📞</span>Contacto</button>
-            <button class="chatbot-chip" data-faq="portafolio" type="button"><span class="chatbot-chip-icon">📁</span>Portafolio</button>
-          </div>
+        <div class="chatbot-options" id="chatbotOptions">
+          <p class="chatbot-options-title">Temas frecuentes</p>
+          <button class="chatbot-option" data-faq="servicios" type="button">
+            <span class="chatbot-option-icon" style="--tint: 59, 130, 246"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span>
+            <span class="chatbot-option-text"><strong>Servicios</strong><small>Sitios web, sistemas y mantenimiento</small></span>
+            <svg class="chatbot-option-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button class="chatbot-option" data-faq="precio" type="button">
+            <span class="chatbot-option-icon" style="--tint: 16, 185, 129"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg></span>
+            <span class="chatbot-option-text"><strong>Precios</strong><small>Cómo se cotiza tu proyecto</small></span>
+            <svg class="chatbot-option-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button class="chatbot-option" data-faq="plazos" type="button">
+            <span class="chatbot-option-icon" style="--tint: 245, 158, 11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+            <span class="chatbot-option-text"><strong>Plazos</strong><small>Tiempos de entrega estimados</small></span>
+            <svg class="chatbot-option-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button class="chatbot-option" data-faq="tecnologias" type="button">
+            <span class="chatbot-option-icon" style="--tint: 139, 92, 246"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg></span>
+            <span class="chatbot-option-text"><strong>Tecnología</strong><small>Lenguajes y herramientas</small></span>
+            <svg class="chatbot-option-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button class="chatbot-option" data-faq="contacto" type="button">
+            <span class="chatbot-option-icon" style="--tint: 236, 72, 153"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+            <span class="chatbot-option-text"><strong>Contacto</strong><small>WhatsApp, correo y formulario</small></span>
+            <svg class="chatbot-option-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button class="chatbot-option" data-faq="portafolio" type="button">
+            <span class="chatbot-option-icon" style="--tint: 6, 182, 212"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span>
+            <span class="chatbot-option-text"><strong>Portafolio</strong><small>Proyectos realizados</small></span>
+            <svg class="chatbot-option-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
         </div>
+
+        <div class="chatbot-messages" id="chatbotMessages" aria-live="polite"></div>
       </div>
 
-      <form class="chatbot-input-form" id="chatbotForm">
-        <input
-          type="text"
-          id="chatbotInput"
-          class="chatbot-input"
-          placeholder="Escribí tu consulta..."
-          aria-label="Escribí tu consulta"
-          autocomplete="off"
-          maxlength="300"
-        />
-        <button type="submit" class="chatbot-send" aria-label="Enviar mensaje">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-        </button>
-      </form>
+      <div class="chatbot-footer">
+        <form class="chatbot-input-form" id="chatbotForm">
+          <input
+            type="text"
+            id="chatbotInput"
+            class="chatbot-input"
+            placeholder="Escribe tu consulta..."
+            aria-label="Escribe tu consulta"
+            autocomplete="off"
+            maxlength="300"
+          />
+          <button type="submit" class="chatbot-send" id="chatbotSend" aria-label="Enviar mensaje" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+          </button>
+        </form>
 
-      <a href="https://wa.me/527774524946" target="_blank" rel="noopener" class="chatbot-whatsapp-cta">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.33 4.97L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.2 8.2 0 0 1-1.26-4.35c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.55-3.7 8.21-8.24 8.21Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.36-.77-1.86-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.4 1.02 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
-        Escribir por WhatsApp
-      </a>
+        <a href="https://wa.me/527774524946" target="_blank" rel="noopener" class="chatbot-whatsapp-cta">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.33 4.97L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.2 8.2 0 0 1-1.26-4.35c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.55-3.7 8.21-8.24 8.21Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.36-.77-1.86-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.4 1.02 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
+          Hablar con Alberto por WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="chatbot-teaser" id="chatbotTeaser" hidden>
+      <button class="chatbot-teaser-open" id="chatbotTeaserOpen" type="button">
+        <strong>¿Tienes un proyecto en mente? <span aria-hidden="true">👋</span></strong>
+        <span>Te ayudo a resolver tus dudas en segundos.</span>
+      </button>
+      <button class="chatbot-teaser-close" id="chatbotTeaserClose" type="button" aria-label="Ocultar mensaje">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
     </div>
 
     <button class="chatbot-toggle" id="chatbotToggle" aria-label="Abrir chat" aria-expanded="false" aria-controls="chatbotPanel">
       <svg class="icon-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.97-4.03 9-9 9-1.5 0-2.9-.36-4.14-1L3 21l1.05-3.94A8.94 8.94 0 0 1 3 12c0-4.97 4.03-9 9-9s9 4.03 9 9Z"/></svg>
       <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-      <span class="chatbot-badge" id="chatbotBadge">1</span>
+      <span class="chatbot-badge" id="chatbotBadge" hidden>1</span>
     </button>
   </div>
 
-  <script src="js/main.js?v=4"></script>
+  <script src="js/main.js?v=6"></script>
 </body>
 </html>
