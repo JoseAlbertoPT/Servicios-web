@@ -152,7 +152,6 @@ if (contactModal && typeof contactModal.showModal === "function") {
   const submitLabel = submitBtn.querySelector(".contact-submit-label");
   const channelBtns = contactModal.querySelectorAll("[data-channel]");
   const topicChips = contactModal.querySelectorAll("[data-topic]");
-  const emailOnly = contactModal.querySelectorAll("[data-email-only]");
   let channel = "whatsapp";
 
   const setChannel = (value) => {
@@ -160,8 +159,6 @@ if (contactModal && typeof contactModal.showModal === "function") {
     const isEmail = value === "email";
     contactModal.classList.toggle("is-email", isEmail);
     channelBtns.forEach((btn) => btn.setAttribute("aria-selected", String(btn.dataset.channel === value)));
-    emailOnly.forEach((el) => (el.hidden = !isEmail));
-    F.email.required = isEmail;
     submitLabel.textContent = isEmail ? "Enviar correo" : "Abrir WhatsApp con mi mensaje";
     hideError();
   };
@@ -236,10 +233,6 @@ if (contactModal && typeof contactModal.showModal === "function") {
       missing.push(F.name);
       problems.push("tu nombre");
     }
-    if (channel === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(F.email.value.trim())) {
-      missing.push(F.email);
-      problems.push("un correo válido para poder responderte");
-    }
     if (!chip) {
       missing.push(topicGroup);
       problems.push("qué necesitas (elige una opción)");
@@ -254,7 +247,7 @@ if (contactModal && typeof contactModal.showModal === "function") {
       showError(`Falta: ${problems.join("; ")}.`);
       return null;
     }
-    return { name, message, email: F.email.value.trim(), subject: `${chip.dataset.subject} — ${name}` };
+    return { name, message, subject: chip.dataset.subject };
   };
 
   const showDone = (title, text, mailto) => {
@@ -271,59 +264,18 @@ if (contactModal && typeof contactModal.showModal === "function") {
     topicChips.forEach((c) => c.classList.remove("is-selected"));
   };
 
-  // ---- Envío directo del correo ----
-  // EmailJS: te llega como un correo normal (remitente = nombre del visitante,
-  // "Responder" le contesta a él). Llena estos 3 datos de tu cuenta de EmailJS.
-  // Mientras estén vacíos se usa FormSubmit, que también envía directo.
-  const EMAILJS = {
-    publicKey: "",
-    serviceId: "",
-    templateId: "",
-  };
-  const emailJsReady = Boolean(EMAILJS.publicKey && EMAILJS.serviceId && EMAILJS.templateId);
-
-  const sendWithEmailJs = async (data) => {
-    const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        service_id: EMAILJS.serviceId,
-        template_id: EMAILJS.templateId,
-        user_id: EMAILJS.publicKey,
-        template_params: { name: data.name, email: data.email, message: data.message, subject: data.subject },
-      }),
-    });
-    if (!response.ok) throw new Error(await response.text());
-  };
-
-  const sendWithFormSubmit = async (data) => {
-    const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        Nombre: data.name,
-        Correo: data.email,
-        Mensaje: data.message,
-        _subject: data.subject,
-        _replyto: data.email,
-        _template: "basic",
-        _captcha: "false",
-      }),
-    });
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok || String(result.success) !== "true") throw new Error(result.message || "error");
-  };
-
-  // Si el envío falla, se ofrece abrir el correo con el mensaje ya escrito
-  const emailFallback = ({ name, message, subject }) => {
-    const su = encodeURIComponent(subject);
+  // El correo lo envía el visitante desde su propia cuenta:
+  // te llega como cualquier otro correo, con su nombre y su dirección.
+  const emailLinks = ({ name, message, subject: topic }) => {
+    const subject = encodeURIComponent(`${topic} — ${name}`);
     const body = encodeURIComponent(`Hola Alberto:\n\n${message}\n\n${name}`);
-    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}&su=${su}&body=${body}`;
-    const mailto = `mailto:${CONTACT_EMAIL}?subject=${su}&body=${body}`;
-    return `No se pudo enviar en este momento. Puedes enviarlo <a href="${gmail}" target="_blank" rel="noopener">desde Gmail</a>, <a href="${mailto}">con tu app de correo</a> o escribirme por WhatsApp.`;
+    return {
+      gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}&su=${subject}&body=${body}`,
+      mailto: `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`,
+    };
   };
 
-  form.addEventListener("submit", async (event) => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (F._honey.value) return; // bot
     const data = validate();
@@ -333,23 +285,12 @@ if (contactModal && typeof contactModal.showModal === "function") {
       const text = `Hola Alberto, soy ${data.name}. ${data.message}`;
       window.open(`https://wa.me/${CONTACT_WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
       showDone("¡Listo! Se abrió WhatsApp", "Tu mensaje ya está escrito en el chat. Solo presiona enviar en WhatsApp.");
-      resetForm();
-      return;
+    } else {
+      const links = emailLinks(data);
+      window.open(links.gmail, "_blank", "noopener");
+      showDone("¡Listo! Se abrió tu correo", "Tu mensaje ya está escrito. Solo presiona «Enviar» en Gmail.", links.mailto);
     }
-
-    submitBtn.disabled = true;
-    submitLabel.textContent = "Enviando…";
-    try {
-      if (emailJsReady) await sendWithEmailJs(data);
-      else await sendWithFormSubmit(data);
-      showDone("¡Correo enviado!", "Gracias por escribirme. Te responderé a tu correo lo antes posible.");
-      resetForm();
-    } catch (error) {
-      showError(emailFallback(data));
-    } finally {
-      submitBtn.disabled = false;
-      submitLabel.textContent = "Enviar correo";
-    }
+    resetForm();
   });
 }
 
