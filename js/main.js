@@ -313,6 +313,39 @@ if (chatbot) {
   const WHATSAPP_NUMBER = "527774524946";
   const HISTORY_KEY = "chatbot-history";
   const SEEN_KEY = "chatbot-seen";
+  const LEAD_KEY = "chatbot-lead";
+
+  // ---- Datos editables para respuestas concretas ----
+  // Precio de referencia: escribe por ejemplo "$4,000 MXN" para que el bot lo mencione; null lo omite.
+  const PRICE_FROM = null;
+  const LEAD_STEPS = [
+    {
+      key: "tipo",
+      label: "Proyecto",
+      q: "<strong>1/3</strong> · ¿Qué tipo de proyecto necesitas?",
+      options: ["Sitio web", "Tienda en línea", "Sistema administrativo", "Mantenimiento", "Otro"],
+    },
+    {
+      key: "presupuesto",
+      label: "Presupuesto",
+      q: "<strong>2/3</strong> · ¿Tienes un presupuesto aproximado?",
+      options: ["Menos de $5,000 MXN", "$5,000 – $15,000 MXN", "Más de $15,000 MXN", "Aún no lo sé"],
+    },
+    {
+      key: "fecha",
+      label: "Para cuándo",
+      q: "<strong>3/3</strong> · ¿Para cuándo lo necesitas?",
+      options: ["Lo antes posible", "En 1 mes", "En 2–3 meses", "Solo estoy explorando"],
+    },
+  ];
+
+  // Envía eventos a Google Analytics / Tag Manager si están instalados en la página.
+  const track = (name, params = {}) => {
+    try {
+      if (typeof window.gtag === "function") window.gtag("event", name, params);
+      if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: name, ...params });
+    } catch (e) { /* analítica no disponible */ }
+  };
 
   const storage = {
     get(key) {
@@ -339,11 +372,13 @@ if (chatbot) {
       keywords: ["servicio", "ofrec", "desarroll", "sistema", "pagina", "sitio", "web", "mantenimiento", "tienda"],
       phrases: ["que haces", "a que te dedicas", "que ofreces"],
       related: ["precio", "plazos", "portafolio"],
+      cta: true,
     },
     precio: {
       label: "Precios",
       q: "¿Cuánto cuesta un sitio web?",
-      a: "Depende del alcance del proyecto (páginas, funcionalidades, integraciones). Cuéntame qué necesitas por WhatsApp y te paso una cotización sin compromiso.",
+      a: `${PRICE_FROM ? `Los sitios web parten desde <strong>${PRICE_FROM}</strong>; el` : "El"} precio final depende del alcance (número de páginas, funcionalidades e integraciones). Responde 3 preguntas rápidas y Alberto te envía una cotización sin compromiso.`,
+      cta: true,
       keywords: ["precio", "cuesta", "costo", "coste", "presupuesto", "cotiza", "cobra", "tarifa", "pagar", "pago"],
       phrases: ["cuanto sale", "cuanto vale"],
       related: ["plazos", "servicios", "contacto"],
@@ -352,7 +387,8 @@ if (chatbot) {
     plazos: {
       label: "Plazos",
       q: "¿Cuánto tarda un proyecto?",
-      a: "El tiempo de entrega varía según la complejidad, pero un sitio web simple suele tomar entre 1 y 3 semanas. Escríbeme por WhatsApp con tu idea y te doy un plazo estimado.",
+      a: "Un sitio web simple suele tomar entre <strong>1 y 3 semanas</strong>; una tienda o un sistema administrativo, más, según sus funciones. Cuéntame tu proyecto y te doy un plazo estimado.",
+      cta: true,
       keywords: ["tarda", "plazo", "demora", "entrega", "duracion", "dura", "semana", "rapido", "urgente"],
       phrases: ["cuanto tiempo", "para cuando"],
       related: ["precio", "servicios", "contacto"],
@@ -451,6 +487,20 @@ if (chatbot) {
     return SMALL_TALK.find((st) => st.keywords.some((kw) => hasPhrase(normalized, kw)));
   };
 
+  // Intención clara de contratar: arranca el cuestionario de cotización.
+  const QUOTE_PHRASES = [
+    "quiero una pagina", "quiero un sitio", "quiero una tienda", "quiero un sistema",
+    "necesito una pagina", "necesito un sitio", "necesito una tienda", "necesito un sistema",
+  ];
+  const wantsQuote = (text) => {
+    const normalized = normalize(text);
+    const tokens = normalized.split(" ");
+    return (
+      tokens.some((t) => t.startsWith("cotiz") || t.startsWith("contrat")) ||
+      QUOTE_PHRASES.some((ph) => hasPhrase(normalized, ph))
+    );
+  };
+
   // ---- Mensajes e historial ----
   const BOT_ICON =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>';
@@ -518,22 +568,111 @@ if (chatbot) {
   let typingRow = null;
   const isReplying = () => replyTimer !== null;
 
-  const answerWith = (answerHtml, relatedKeys = []) => {
+  const QUOTE_CTA_HTML =
+    '<button type="button" class="chatbot-cta" data-action="cotizar">Cotizar mi proyecto</button>';
+
+  const answerWith = (answerHtml, relatedKeys = [], { cta = false } = {}) => {
     typingRow = renderMessage("<span></span><span></span><span></span>", "bot", "chatbot-msg-typing");
 
     replyTimer = setTimeout(() => {
       typingRow.remove();
       typingRow = null;
       replyTimer = null;
-      addMessage(relatedKeys.length ? answerHtml + followUpHtml(relatedKeys) : answerHtml, "bot");
+      let html = answerHtml;
+      if (cta) html += QUOTE_CTA_HTML;
+      if (relatedKeys.length) html += followUpHtml(relatedKeys);
+      addMessage(html, "bot");
     }, 650);
+  };
+
+  const answerFaq = (key) => {
+    const item = FAQ[key];
+    // Durante el cuestionario no se repite el botón de cotizar.
+    answerWith(item.a, item.related, { cta: item.cta && !lead });
   };
 
   const askFaq = (key) => {
     const item = FAQ[key];
     if (!item || isReplying()) return;
     addMessage(escapeHtml(item.q), "user");
-    answerWith(item.a, item.related);
+    answerFaq(key);
+  };
+
+  // ---- Cuestionario de cotización (3 preguntas -> mensaje de WhatsApp) ----
+  let lead = null; // { step: número de pregunta, data: { tipo, presupuesto, fecha } }
+  try {
+    const savedLead = JSON.parse(storage.get(LEAD_KEY));
+    if (savedLead && Number.isInteger(savedLead.step) && LEAD_STEPS[savedLead.step]) lead = savedLead;
+  } catch (e) {
+    lead = null;
+  }
+
+  const saveLead = () => storage.set(LEAD_KEY, JSON.stringify(lead));
+
+  const leadQuestionHtml = (stepIndex) => {
+    const step = LEAD_STEPS[stepIndex];
+    const chips = step.options
+      .map((opt) => {
+        const safe = escapeHtml(opt);
+        return `<button type="button" class="chatbot-followup-chip" data-lead-step="${stepIndex}" data-lead-value="${safe}">${safe}</button>`;
+      })
+      .join("");
+    return `${step.q}<div class="chatbot-followup">${chips}<button type="button" class="chatbot-followup-chip chatbot-chip-muted" data-action="cancelar-cotizacion">Cancelar</button></div>`;
+  };
+
+  const startQuote = (userText = "Quiero cotizar mi proyecto") => {
+    if (isReplying()) return;
+    addMessage(escapeHtml(userText), "user");
+    lead = { step: 0, data: {} };
+    saveLead();
+    track("chatbot_lead_start");
+    answerWith(
+      `¡Genial! Te hago 3 preguntas rápidas para que Alberto te envíe una cotización.<br><br>${leadQuestionHtml(0)}`
+    );
+  };
+
+  const cancelQuote = () => {
+    if (!lead || isReplying()) return;
+    lead = null;
+    storage.set(LEAD_KEY, "null");
+    addMessage("Cancelar", "user");
+    answerWith("Sin problema, cancelé la cotización. ¿Te ayudo con algo más?", ["servicios", "precio", "portafolio"]);
+  };
+
+  const finishQuote = () => {
+    const rows = LEAD_STEPS.map((s) => ({ label: s.label, value: lead.data[s.key] || "—" }));
+    const message = [
+      "Hola Alberto, me interesa cotizar un proyecto.",
+      ...rows.map((r) => `• ${r.label}: ${r.value}`),
+    ].join("\n");
+    const summary = rows
+      .map((r) => `<li><span>${escapeHtml(r.label)}</span>${escapeHtml(r.value)}</li>`)
+      .join("");
+
+    track("chatbot_lead_complete", { ...lead.data });
+    lead = null;
+    storage.set(LEAD_KEY, "null");
+
+    answerWith(
+      `¡Listo! Este es el resumen de tu proyecto:<ul class="chatbot-summary">${summary}</ul>` +
+        "Envíalo por WhatsApp (puedes agregar detalles antes de enviarlo) y Alberto te responde con tu cotización." +
+        `<a class="chatbot-cta" data-track="chatbot_lead_whatsapp" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener">Enviar por WhatsApp</a>`
+    );
+  };
+
+  const answerLead = (value) => {
+    if (!lead || isReplying()) return;
+    const value300 = value.slice(0, 300);
+    addMessage(escapeHtml(value300), "user");
+    lead.data[LEAD_STEPS[lead.step].key] = value300;
+    lead.step += 1;
+
+    if (lead.step >= LEAD_STEPS.length) {
+      finishQuote();
+      return;
+    }
+    saveLead();
+    answerWith(leadQuestionHtml(lead.step));
   };
 
   const resetConversation = () => {
@@ -542,6 +681,8 @@ if (chatbot) {
     typingRow = null;
     history = [];
     lastUserRow = null;
+    lead = null;
+    storage.set(LEAD_KEY, "null");
     storage.set(HISTORY_KEY, "[]");
     chatbotMessages.innerHTML = "";
     setConversationState();
@@ -611,6 +752,23 @@ if (chatbot) {
 
   // ---- Clics: chips de preguntas (fijos y de seguimiento) y enlaces internos ----
   chatbot.addEventListener("click", (event) => {
+    const action = event.target.closest("[data-action]");
+    if (action) {
+      if (action.dataset.action === "cotizar" && !lead) startQuote();
+      if (action.dataset.action === "cancelar-cotizacion") cancelQuote();
+      return;
+    }
+
+    // Solo cuentan las opciones de la pregunta actual (las anteriores del historial se ignoran).
+    const leadChip = event.target.closest("[data-lead-value]");
+    if (leadChip) {
+      if (lead && Number(leadChip.dataset.leadStep) === lead.step) answerLead(leadChip.dataset.leadValue);
+      return;
+    }
+
+    const tracked = event.target.closest("[data-track]");
+    if (tracked) track(tracked.dataset.track);
+
     const chip = event.target.closest("[data-faq]");
     if (chip) {
       askFaq(chip.dataset.faq);
@@ -632,13 +790,26 @@ if (chatbot) {
       const text = chatbotInput.value.trim();
       if (!text || isReplying()) return;
 
-      addMessage(escapeHtml(text), "user");
       chatbotInput.value = "";
       if (chatbotSend) chatbotSend.disabled = true;
 
+      // Durante el cuestionario, el texto libre es la respuesta a la pregunta actual.
+      if (lead) {
+        if (["cancelar", "salir", "cancela"].includes(normalize(text))) cancelQuote();
+        else answerLead(text);
+        return;
+      }
+
+      if (wantsQuote(text)) {
+        startQuote(text);
+        return;
+      }
+
+      addMessage(escapeHtml(text), "user");
+
       const matchedKey = matchFaq(text);
       if (matchedKey) {
-        answerWith(FAQ[matchedKey].a, FAQ[matchedKey].related);
+        answerFaq(matchedKey);
         return;
       }
 
@@ -648,9 +819,13 @@ if (chatbot) {
         return;
       }
 
+      // Registra lo que el bot no entendió para saber qué temas agregar.
+      track("chatbot_unmatched", { question: text.slice(0, 100) });
+
       answerWith(
         `No estoy seguro de haber entendido, pero puedo ayudarte con servicios, precios, plazos, tecnologías o contacto. También puedes enviarle tu pregunta directo a Alberto por ${whatsappLink(`Hola Alberto, tengo una consulta: ${text}`)}.`,
-        ["servicios", "precio", "contacto"]
+        ["servicios", "precio", "contacto"],
+        { cta: true }
       );
     });
   }
