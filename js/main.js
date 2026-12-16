@@ -128,10 +128,26 @@ if (servicesMock) {
   const rotateInterval = Number(servicesMock.dataset.rotateInterval) || 4000;
   let activeMockIndex = 0;
 
+  const mockTabs = servicesMock.querySelectorAll("[data-mock-tab]");
+  const mockCard = servicesMock.closest(".bento-service-visual");
+  const mockProgress = servicesMock.querySelector(".mock-progress");
+
+  if (mockProgress) mockProgress.style.setProperty("--mock-interval", `${rotateInterval}ms`);
+
   const showMockSlide = (index) => {
     mockSlides.forEach((slide, i) => slide.classList.toggle("is-active", i === index));
+    mockTabs.forEach((tab, i) => tab.classList.toggle("is-active", i === index));
     if (mockTitle) mockTitle.textContent = mockSlides[index].dataset.mockTitle || "";
+    if (mockCard) mockCard.dataset.active = String(index);
+    // Reinicia la barra de progreso para que acompañe a cada diapositiva
+    if (mockProgress) {
+      mockProgress.classList.remove("is-running");
+      void mockProgress.offsetWidth;
+      mockProgress.classList.add("is-running");
+    }
   };
+
+  showMockSlide(0);
 
   if (mockSlides.length > 1 && !prefersReducedMotion) {
     setInterval(() => {

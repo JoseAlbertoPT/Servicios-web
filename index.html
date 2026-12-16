@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=16" />
+  <link rel="stylesheet" href="css/styles.css?v=21" />
 </head>
 <body>
 
@@ -110,6 +110,24 @@
         </div>
 
         <div class="hero-visual hero-anim" style="--anim-delay: 0.25s" aria-hidden="true">
+          <svg class="hero-scene" viewBox="0 0 700 600" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <radialGradient id="heroGlowA" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3b82f6" stop-opacity=".55"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+              <radialGradient id="heroGlowB" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#a855f7" stop-opacity=".55"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></radialGradient>
+              <radialGradient id="heroGlowC" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ec4899" stop-opacity=".4"/><stop offset="1" stop-color="#ec4899" stop-opacity="0"/></radialGradient>
+            </defs>
+            <ellipse cx="250" cy="250" rx="260" ry="210" fill="url(#heroGlowA)"/>
+            <ellipse cx="470" cy="330" rx="240" ry="220" fill="url(#heroGlowB)"/>
+            <ellipse cx="560" cy="500" rx="170" ry="130" fill="url(#heroGlowC)"/>
+            <g fill="none" stroke="#a5b4fc" stroke-opacity=".22" stroke-dasharray="4 8">
+              <ellipse cx="350" cy="300" rx="335" ry="150" transform="rotate(-14 350 300)"/>
+              <ellipse cx="350" cy="300" rx="260" ry="250" transform="rotate(20 350 300)"/>
+            </g>
+            <g class="hero-scene-orbit">
+              <circle cx="32" cy="356" r="7" fill="#60a5fa"/><circle cx="672" cy="210" r="6" fill="#f0abfc"/><circle cx="470" cy="40" r="5" fill="#34d399"/><circle cx="150" cy="560" r="5" fill="#fbbf24"/>
+            </g>
+            <g fill="#e0e7ff" fill-opacity=".55"><circle cx="647" cy="271" r="1.8"/><circle cx="377" cy="552" r="1"/><circle cx="486" cy="265" r="1.8"/><circle cx="63" cy="170" r="1"/><circle cx="390" cy="490" r="1"/><circle cx="399" cy="566" r="1"/><circle cx="597" cy="265" r="1"/><circle cx="231" cy="427" r="1.4"/><circle cx="196" cy="408" r="1"/><circle cx="83" cy="152" r="1.8"/><circle cx="642" cy="465" r="1"/><circle cx="145" cy="11" r="1"/><circle cx="224" cy="230" r="1"/><circle cx="180" cy="306" r="1.4"/><circle cx="213" cy="562" r="1.8"/><circle cx="650" cy="219" r="1"/><circle cx="211" cy="402" r="1.4"/><circle cx="32" cy="379" r="1.4"/><circle cx="179" cy="159" r="1.4"/><circle cx="76" cy="349" r="1.4"/><circle cx="627" cy="13" r="1.8"/><circle cx="356" cy="77" r="1.4"/><circle cx="373" cy="323" r="1.4"/><circle cx="333" cy="199" r="1.4"/><circle cx="493" cy="190" r="1"/><circle cx="272" cy="33" r="1.8"/><circle cx="376" cy="423" r="1"/><circle cx="572" cy="438" r="1.4"/><circle cx="395" cy="19" r="1.4"/><circle cx="57" cy="195" r="1.8"/><circle cx="211" cy="131" r="1"/><circle cx="483" cy="362" r="1.8"/><circle cx="373" cy="547" r="1.4"/><circle cx="483" cy="120" r="1.8"/></g>
+          </svg>
           <div class="code-window">
             <div class="code-window-bar">
               <span class="win-dot win-dot-red"></span>
@@ -143,6 +161,24 @@
             </span>
             <span><strong>Sistema ABM/CRUD</strong><small>Productos · ventas · inventario</small></span>
           </div>
+
+          <svg class="hero-phone" viewBox="0 0 104 200">
+            <defs>
+              <linearGradient id="heroPhoneBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1033"/><stop offset="1" stop-color="#0b0816"/></linearGradient>
+              <linearGradient id="heroBrand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#60a5fa"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#f0abfc"/></linearGradient>
+            </defs>
+            <rect x="1" y="1" width="102" height="198" rx="18" fill="url(#heroPhoneBg)" stroke="#f0abfc" stroke-opacity=".55" stroke-width="1.5"/>
+            <rect x="38" y="9" width="28" height="6" rx="3" fill="#f0abfc" fill-opacity=".25"/>
+            <rect x="12" y="26" width="10" height="10" rx="3" fill="url(#heroBrand)"/><rect x="72" y="28" width="20" height="7" rx="3.5" fill="url(#heroBrand)"/>
+            <rect x="12" y="48" width="70" height="9" rx="4.5" fill="#f1f5f9"/>
+            <rect x="12" y="62" width="58" height="9" rx="4.5" fill="url(#heroBrand)"/>
+            <rect x="12" y="78" width="80" height="4" rx="2" fill="#94a3b8" fill-opacity=".45"/><rect x="12" y="86" width="64" height="4" rx="2" fill="#94a3b8" fill-opacity=".45"/>
+            <rect x="12" y="98" width="42" height="14" rx="7" fill="url(#heroBrand)"/>
+            <rect x="12" y="122" width="80" height="30" rx="8" fill="#ffffff" fill-opacity=".05" stroke="#60a5fa" stroke-opacity=".35"/>
+            <rect x="20" y="130" width="14" height="14" rx="4" fill="#3b82f6" fill-opacity=".6"/><rect x="40" y="133" width="42" height="4" rx="2" fill="#e2e8f0" fill-opacity=".6"/><rect x="40" y="141" width="28" height="4" rx="2" fill="#94a3b8" fill-opacity=".45"/>
+            <rect x="12" y="158" width="80" height="30" rx="8" fill="#ffffff" fill-opacity=".05" stroke="#a78bfa" stroke-opacity=".35"/>
+            <rect x="20" y="166" width="14" height="14" rx="4" fill="#8b5cf6" fill-opacity=".6"/><rect x="40" y="169" width="42" height="4" rx="2" fill="#e2e8f0" fill-opacity=".6"/><rect x="40" y="177" width="28" height="4" rx="2" fill="#94a3b8" fill-opacity=".45"/>
+          </svg>
         </div>
       </div>
 
@@ -165,8 +201,24 @@
         </header>
 
         <div class="bento">
-          <article class="card spot bento-about reveal">
-            <span class="card-label">Perfil</span>
+          <article class="card spot media-card bento-about reveal" style="--tint: 59, 130, 246">
+            <figure class="service-media skill-media" aria-hidden="true">
+              <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="abWorkGlow" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#3b82f6" stop-opacity=".42"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="abWorkWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a5c"/><stop offset="1" stop-color="#0d1430"/></linearGradient>
+                  <filter id="abWorkBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+                  <pattern id="abWorkDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#93c5fd" fill-opacity=".16"/></pattern>
+                </defs>
+                <rect width="640" height="240" fill="url(#abWorkDots)"/>
+                <ellipse cx="320" cy="100.8" rx="307.2" ry="120" fill="url(#abWorkGlow)"/>
+<g class="sm-float" style="--fd: 6s; --fdl: -2s"><rect x="64" y="40" width="64" height="64" rx="16" fill="#fbbf24" fill-opacity=".4" filter="url(#abWorkBlur)"/><rect x="64" y="40" width="64" height="64" rx="16" fill="url(#abWorkWin)" stroke="#fde68a" stroke-opacity=".7"/><g transform="translate(78 54) scale(1.5)" fill="none" stroke="#fde68a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></g></g><g class="sm-float" style="--fd: 7s; --fdl: 0s"><rect x="214" y="22" width="232" height="146" rx="14" fill="#3b82f6" fill-opacity=".25" filter="url(#abWorkBlur)"/><rect x="214" y="22" width="232" height="146" rx="14" fill="url(#abWorkWin)" stroke="#93c5fd" stroke-opacity=".55"/><path d="M214 36a14 14 0 0 1 14-14h204a14 14 0 0 1 14 14v10H214z" fill="#93c5fd" fill-opacity=".1"/><circle cx="232" cy="35" r="4" fill="#f87171"/><circle cx="246" cy="35" r="4" fill="#fbbf24"/><circle cx="260" cy="35" r="4" fill="#34d399"/><path d="M234 66h46" stroke="#c084fc" stroke-opacity="1" stroke-width="6" stroke-linecap="round"/><path d="M288 66h70" stroke="#93c5fd" stroke-opacity="0.75" stroke-width="6" stroke-linecap="round"/><path d="M250 84h40" stroke="#f7df1e" stroke-opacity="0.85" stroke-width="6" stroke-linecap="round"/><path d="M298 84h96" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round"/><path d="M250 102h74" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round"/><path d="M332 102h36" stroke="#34d399" stroke-opacity="0.85" stroke-width="6" stroke-linecap="round"/><path d="M234 120h30" stroke="#c084fc" stroke-opacity="1" stroke-width="6" stroke-linecap="round"/><path d="M234 138h120" stroke="#94a3b8" stroke-opacity="0.3" stroke-width="6" stroke-linecap="round"/><rect x="376" y="96" width="54" height="56" rx="8" fill="#3b82f6" fill-opacity=".18" stroke="#93c5fd" stroke-opacity=".35"/><rect x="386" y="124" width="7" height="16" rx="2" fill="#93c5fd" fill-opacity=".75"/><rect x="398" y="112" width="7" height="28" rx="2" fill="#93c5fd" fill-opacity=".75"/><rect x="410" y="120" width="7" height="20" rx="2" fill="#93c5fd" fill-opacity=".75"/><rect x="422" y="106" width="7" height="34" rx="2" fill="#93c5fd" fill-opacity=".75"/><path d="M316 168h28l6 18h-40z" fill="#0d1430" stroke="#93c5fd" stroke-opacity=".4"/><rect x="286" y="186" width="88" height="7" rx="3.5" fill="#1b2a5c" stroke="#93c5fd" stroke-opacity=".4"/></g><g class="sm-float" style="--fd: 8s; --fdl: -4s"><path d="M128 140h44v40a12 12 0 0 1-12 12h-20a12 12 0 0 1-12-12z" fill="url(#abWorkWin)" stroke="#93c5fd" stroke-opacity=".7"/><path d="M172 150h6a9 9 0 0 1 0 18h-6" fill="none" stroke="#93c5fd" stroke-opacity=".7" stroke-width="2"/><g fill="none" stroke="#93c5fd" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"><path d="M142 130c-4-5 4-8 0-14"/><path d="M156 130c-4-5 4-8 0-14"/></g></g><g class="sm-float" style="--fd: 7.5s; --fdl: -5s"><rect x="478" y="34" width="84" height="32" rx="16" fill="#0f1a3d" stroke="#a78bfa" stroke-opacity=".65"/><circle cx="495" cy="50" r="5" fill="#a78bfa"/><text x="508" y="55" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#e2e8f0">UX/UI</text><rect x="496" y="82" width="80" height="32" rx="16" fill="#0f1a3d" stroke="#34d399" stroke-opacity=".65"/><circle cx="513" cy="98" r="5" fill="#34d399"/><text x="526" y="103" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#e2e8f0">CRUD</text><rect x="470" y="130" width="74" height="32" rx="16" fill="#0f1a3d" stroke="#60a5fa" stroke-opacity=".65"/><circle cx="487" cy="146" r="5" fill="#60a5fa"/><text x="500" y="151" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#e2e8f0">Web</text></g>
+              </svg>
+            </figure>
+            <div class="service-card-top">
+              <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+              <span class="card-label">Perfil</span>
+            </div>
             <h3 class="card-title-lg">José Alberto Pérez Torres</h3>
             <p>
               Apasionado por la tecnología, el diseño digital y el desarrollo de
@@ -190,7 +242,20 @@
             </a>
           </article>
 
-          <article class="card spot bento-profile reveal reveal-delay-1">
+          <article class="card spot media-card bento-profile reveal reveal-delay-1">
+            <figure class="service-media skill-media profile-cover" aria-hidden="true">
+              <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="abCoverGlow" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".42"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="abCoverWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d5c"/><stop offset="1" stop-color="#120b2a"/></linearGradient>
+                  <filter id="abCoverBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+                  <pattern id="abCoverDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#c4b5fd" fill-opacity=".16"/></pattern>
+                </defs>
+                <rect width="640" height="240" fill="url(#abCoverDots)"/>
+                <ellipse cx="320" cy="100.8" rx="307.2" ry="120" fill="url(#abCoverGlow)"/>
+<g fill="#ede9fe" fill-opacity=".75"><circle cx="249" cy="81" r="1.6"/><circle cx="139" cy="53" r="1.6"/><circle cx="491" cy="86" r="1.6"/><circle cx="73" cy="83" r="0.9"/><circle cx="486" cy="39" r="1.6"/><circle cx="245" cy="30" r="1.6"/><circle cx="487" cy="75" r="1.6"/><circle cx="493" cy="56" r="1.6"/><circle cx="160" cy="35" r="1.6"/><circle cx="161" cy="117" r="1.6"/><circle cx="405" cy="100" r="0.9"/><circle cx="71" cy="26" r="1.6"/><circle cx="49" cy="44" r="0.9"/><circle cx="281" cy="66" r="1.6"/><circle cx="402" cy="97" r="1.2"/><circle cx="410" cy="99" r="1.6"/><circle cx="461" cy="23" r="1.2"/><circle cx="105" cy="10" r="0.9"/><circle cx="512" cy="33" r="1.2"/><circle cx="452" cy="105" r="1.6"/><circle cx="314" cy="59" r="1.6"/><circle cx="401" cy="79" r="1.2"/><circle cx="552" cy="80" r="1.2"/><circle cx="604" cy="35" r="1.2"/><circle cx="35" cy="115" r="1.2"/><circle cx="626" cy="91" r="1.6"/><circle cx="173" cy="95" r="1.2"/><circle cx="560" cy="79" r="1.6"/><circle cx="112" cy="97" r="1.6"/><circle cx="222" cy="87" r="1.6"/><circle cx="279" cy="42" r="0.9"/><circle cx="70" cy="67" r="1.6"/><circle cx="501" cy="17" r="1.2"/><circle cx="74" cy="58" r="0.9"/><circle cx="26" cy="43" r="1.2"/><circle cx="431" cy="117" r="0.9"/><circle cx="51" cy="83" r="1.6"/><circle cx="52" cy="54" r="1.6"/><circle cx="606" cy="48" r="1.6"/><circle cx="291" cy="70" r="0.9"/><circle cx="42" cy="45" r="0.9"/><circle cx="84" cy="19" r="1.6"/><circle cx="554" cy="10" r="0.9"/><circle cx="423" cy="43" r="1.6"/><circle cx="275" cy="25" r="1.6"/><circle cx="49" cy="117" r="1.2"/></g><circle cx="520" cy="56" r="30" fill="#8b5cf6" fill-opacity=".5" filter="url(#abCoverBlur)"/><circle cx="520" cy="56" r="20" fill="#ede9fe"/><circle cx="528" cy="50" r="17" fill="#1d1240"/><path d="M0 170l70-50 60 34 90-74 80 60 70-40 90 58 80-46 100 66V240H0z" fill="#3b2a7a" fill-opacity=".85"/><path d="M0 196l90-42 70 30 100-56 90 58 80-34 110 46V240H0z" fill="#2a1d5c"/><path d="M40 180l10.9 18.7h-4.8l6.8 15.3h-25.8l6.8-15.3h-4.8z" fill="#170f36"/><path d="M64 188l8.3 14.3h-3.6l5.2 11.7h-19.8l5.2-11.7h-3.6z" fill="#170f36"/><path d="M420 184l9.6 16.5h-4.2l6.0 13.5h-22.8l6.0-13.5h-4.2z" fill="#170f36"/><path d="M446 174l12.8 22.0h-5.6l8.0 18.0h-30.4l8.0-18.0h-5.6z" fill="#170f36"/><path d="M472 188l8.3 14.3h-3.6l5.2 11.7h-19.8l5.2-11.7h-3.6z" fill="#170f36"/><path d="M590 178l11.5 19.8h-5.0l7.2 16.2h-27.4l7.2-16.2h-5.0z" fill="#170f36"/><path d="M612 186l9.0 15.4h-3.9l5.6 12.6h-21.3l5.6-12.6h-3.9z" fill="#170f36"/><path d="M0 218c120-18 240 10 360-4s200-14 280-2V240H0z" fill="#120b2a"/><g class="sm-float" style="--fd: 6s; --fdl: 0s"><circle class="sm-ping" cx="260" cy="112" r="16" fill="none" stroke="#a78bfa" stroke-width="2"/><ellipse cx="260" cy="112" rx="9" ry="3.5" fill="#a78bfa" fill-opacity=".35"/><path d="M260 112c-8-10-13-16-13-23a13 13 0 0 1 26 0c0 7-5 13-13 23z" fill="#a78bfa" stroke="#fff" stroke-opacity=".5"/><circle cx="260" cy="89" r="4.5" fill="#1d1240"/></g>
+              </svg>
+            </figure>
             <div class="profile-top">
               <div class="profile-avatar"><span>AP</span></div>
               <div>
@@ -231,33 +296,40 @@
           <article class="card spot bento-focus reveal reveal-delay-2">
             <ul class="focus-list">
               <li>
+                <span class="focus-icon" style="--tint: 59, 130, 246"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span>
                 <span class="card-label">Stack técnico</span>
                 <p>Java, PHP, Python, JavaScript, HTML, CSS y Bootstrap — con foco en código simple y mantenible.</p>
               </li>
               <li>
+                <span class="focus-icon" style="--tint: 236, 72, 153"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
                 <span class="card-label">Enfoque</span>
                 <p>Diseño gráfico digital, desarrollo web, sistemas ABM/CRUD, UX/UI y marketing digital.</p>
               </li>
               <li>
+                <span class="focus-icon" style="--tint: 34, 197, 94"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span>
                 <span class="card-label">Disponibilidad</span>
                 <p>Abierto a nuevos proyectos freelance · Trabajo remoto.</p>
               </li>
             </ul>
           </article>
 
-          <div class="card stat reveal reveal-delay-1">
+          <div class="card stat reveal reveal-delay-1" style="--tint: 59, 130, 246">
+            <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span>
             <span class="stat-number">2022</span>
             <span class="stat-label">Freelance desde</span>
           </div>
-          <div class="card stat reveal reveal-delay-2">
+          <div class="card stat reveal reveal-delay-2" style="--tint: 148, 163, 184">
+            <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="9" r="3"/><path d="M6 9v6"/><path d="M18 12a6 6 0 0 1-6 6H9"/></svg></span>
             <span class="stat-number" data-count="5">5</span>
             <span class="stat-label">Proyectos públicos en GitHub</span>
           </div>
-          <div class="card stat reveal reveal-delay-3">
+          <div class="card stat reveal reveal-delay-3" style="--tint: 245, 158, 11">
+            <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>
             <span class="stat-number" data-count="8">8</span>
             <span class="stat-label">Cursos completados</span>
           </div>
-          <div class="card stat reveal reveal-delay-4">
+          <div class="card stat reveal reveal-delay-4" style="--tint: 34, 197, 94">
+            <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
             <span class="stat-number" data-count="100" data-suffix="%">100%</span>
             <span class="stat-label">Trabajo remoto</span>
           </div>
@@ -294,42 +366,52 @@
             </a>
           </article>
 
-          <div class="card bento-service-visual reveal reveal-delay-1" aria-hidden="true">
+          <div class="card bento-service-visual reveal reveal-delay-1" data-active="0" aria-hidden="true">
+            <svg class="svc-scene" viewBox="0 0 500 400" preserveAspectRatio="none"><defs><radialGradient id="svc-sceneG0" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3b82f6" stop-opacity="0.5"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient><radialGradient id="svc-sceneG1" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#a855f7" stop-opacity="0.45"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></radialGradient><radialGradient id="svc-sceneG2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#10b981" stop-opacity="0.25"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient></defs><ellipse cx="170" cy="150" rx="230" ry="170" fill="url(#svc-sceneG0)"/><ellipse cx="360" cy="260" rx="220" ry="170" fill="url(#svc-sceneG1)"/><ellipse cx="420" cy="90" rx="140" ry="110" fill="url(#svc-sceneG2)"/><g fill="none" stroke="#a5b4fc" stroke-opacity=".18" stroke-dasharray="4 8"><ellipse cx="250" cy="200" rx="235" ry="120" transform="rotate(-12 250 200)"/></g><g fill="#e0e7ff" fill-opacity=".45"><circle cx="245" cy="321" r="1.3"/><circle cx="144" cy="78" r="1"/><circle cx="451" cy="354" r="1"/><circle cx="181" cy="265" r="1.3"/><circle cx="467" cy="317" r="1"/><circle cx="179" cy="291" r="1.7"/><circle cx="366" cy="28" r="1.7"/><circle cx="202" cy="94" r="1.7"/><circle cx="492" cy="239" r="1.7"/><circle cx="224" cy="88" r="1"/><circle cx="129" cy="34" r="1"/><circle cx="75" cy="267" r="1.7"/><circle cx="40" cy="360" r="1.3"/><circle cx="412" cy="390" r="1"/><circle cx="478" cy="157" r="1"/><circle cx="353" cy="122" r="1.7"/><circle cx="414" cy="223" r="1"/><circle cx="403" cy="144" r="1"/><circle cx="211" cy="151" r="1.3"/><circle cx="422" cy="30" r="1"/><circle cx="370" cy="10" r="1.3"/><circle cx="36" cy="201" r="1.3"/></g></svg>
             <div class="browser-mock" id="servicesMock" data-rotate-interval="4000">
               <div class="browser-mock-bar">
                 <span class="win-dot win-dot-red"></span>
                 <span class="win-dot win-dot-yellow"></span>
                 <span class="win-dot win-dot-green"></span>
                 <span class="browser-mock-title" data-mock-title>desarrollo.js</span>
+                <span class="mock-online"><span class="pulse-dot"></span>en línea</span>
+              </div>
+              <div class="mock-tabs">
+                <span class="mock-tab is-active" data-mock-tab>Web</span>
+                <span class="mock-tab" data-mock-tab>Sistemas</span>
+                <span class="mock-tab" data-mock-tab>Soporte</span>
               </div>
               <div class="browser-mock-body">
                 <div class="mock-slide is-active" data-mock-slide data-mock-title="desarrollo.js">
-                  <div class="code-line code-line-accent" style="width: 38%;"></div>
-                  <div class="code-line" style="width: 82%;"></div>
-                  <div class="code-line" style="width: 64%;"></div>
-                  <div class="code-line code-line-accent-2" style="width: 30%; margin-left: 24px;"></div>
-                  <div class="code-line" style="width: 70%; margin-left: 24px;"></div>
-                  <div class="code-line" style="width: 52%; margin-left: 24px;"></div>
-                  <div class="code-line" style="width: 45%;"></div>
-                  <div class="code-line code-line-accent-3" style="width: 22%;"></div>
+                  <div class="mock-split">
+                    <div class="mock-code">
+                      <div class="code-line code-line-accent-2" style="width: 46%;"></div>
+                      <div class="code-line" style="width: 88%;"></div>
+                      <div class="code-line code-line-accent" style="width: 40%; margin-left: 14px;"></div>
+                      <div class="code-line" style="width: 70%; margin-left: 14px;"></div>
+                      <div class="code-line code-line-warm" style="width: 52%; margin-left: 14px;"></div>
+                      <div class="code-line" style="width: 62%;"></div>
+                      <div class="code-line code-line-accent-3" style="width: 34%;"></div>
+                      <div class="code-line code-line-muted" style="width: 78%;"></div>
+                    </div>
+                    <div class="mock-site">
+                      <div class="mock-site-nav"><i></i><b></b><b></b><b class="is-brand"></b></div>
+                      <div class="mock-site-title"></div>
+                      <div class="mock-site-title is-brand" style="width: 70%;"></div>
+                      <div class="code-line code-line-muted" style="width: 86%; height: 5px;"></div>
+                      <span class="mock-site-btn"></span>
+                      <div class="mock-site-cards"><span></span><span></span><span></span></div>
+                    </div>
+                  </div>
                 </div>
 
                 <div class="mock-slide" data-mock-slide data-mock-title="sistema-abm.php">
-                  <div class="mock-row">
-                    <span class="mock-row-icon" style="background: linear-gradient(135deg, #3b82f6, #60a5fa);"></span>
-                    <div class="mock-row-lines"><div class="code-line" style="width: 58%;"></div><div class="code-line code-line-muted" style="width: 32%;"></div></div>
-                  </div>
-                  <div class="mock-row">
-                    <span class="mock-row-icon" style="background: linear-gradient(135deg, #a855f7, #7c3aed);"></span>
-                    <div class="mock-row-lines"><div class="code-line" style="width: 70%;"></div><div class="code-line code-line-muted" style="width: 26%;"></div></div>
-                  </div>
-                  <div class="mock-row">
-                    <span class="mock-row-icon" style="background: linear-gradient(135deg, #34d399, #10b981);"></span>
-                    <div class="mock-row-lines"><div class="code-line" style="width: 48%;"></div><div class="code-line code-line-muted" style="width: 38%;"></div></div>
-                  </div>
-                  <div class="mock-row">
-                    <span class="mock-row-icon" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);"></span>
-                    <div class="mock-row-lines"><div class="code-line" style="width: 62%;"></div><div class="code-line code-line-muted" style="width: 30%;"></div></div>
+                  <div class="mock-table">
+                    <div class="mock-table-head"><span>Producto</span><span>Stock</span><span>Estado</span></div>
+                    <div class="mock-table-row"><span class="mock-row-icon" style="background: linear-gradient(135deg, #3b82f6, #60a5fa);"></span><span class="code-line" style="width: 70%;"></span><span class="mock-num">124</span><span class="mock-pill is-ok">Activo</span></div>
+                    <div class="mock-table-row"><span class="mock-row-icon" style="background: linear-gradient(135deg, #a855f7, #7c3aed);"></span><span class="code-line" style="width: 56%;"></span><span class="mock-num">38</span><span class="mock-pill is-ok">Activo</span></div>
+                    <div class="mock-table-row"><span class="mock-row-icon" style="background: linear-gradient(135deg, #34d399, #10b981);"></span><span class="code-line" style="width: 80%;"></span><span class="mock-num">7</span><span class="mock-pill is-low">Bajo</span></div>
+                    <div class="mock-table-row"><span class="mock-row-icon" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);"></span><span class="code-line" style="width: 62%;"></span><span class="mock-num">56</span><span class="mock-pill is-ok">Activo</span></div>
                   </div>
                 </div>
 
@@ -338,9 +420,13 @@
                   <div class="mock-check-item"><span class="mock-check-icon">✓</span><div class="code-line" style="width: 50%;"></div></div>
                   <div class="mock-check-item"><span class="mock-check-icon">✓</span><div class="code-line" style="width: 74%;"></div></div>
                   <div class="mock-check-item"><span class="mock-check-icon is-pending">…</span><div class="code-line code-line-muted" style="width: 40%;"></div></div>
+                  <div class="mock-meter"><span>Tareas</span><div><i style="width: 75%;"></i></div><span>3/4</span></div>
                 </div>
               </div>
+              <div class="mock-progress"><span></span></div>
             </div>
+            <span class="svc-chip svc-chip-1"><i style="--c: #60a5fa"></i>Responsive</span>
+            <span class="svc-chip svc-chip-2"><i style="--c: #c084fc"></i>ABM/CRUD</span>
           </div>
 
           <article class="card spot service-card reveal reveal-delay-1" style="--tint: 59, 130, 246">
@@ -412,13 +498,26 @@
         </header>
 
         <div class="journey">
-          <div class="card journey-col reveal">
-            <h3 class="journey-title">
-              <span class="icon-box icon-box-sm" style="--tint: 59, 130, 246">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
-              </span>
-              Experiencia laboral
-            </h3>
+          <div class="card media-card journey-col reveal" style="--tint: 59, 130, 246">
+              <figure class="service-media skill-media" aria-hidden="true">
+              <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="trExpGlow" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#3b82f6" stop-opacity=".42"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="trExpWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a5c"/><stop offset="1" stop-color="#0d1430"/></linearGradient>
+                  <filter id="trExpBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+                  <pattern id="trExpDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#93c5fd" fill-opacity=".16"/></pattern>
+                </defs>
+                <rect width="640" height="240" fill="url(#trExpDots)"/>
+                <ellipse cx="320" cy="100.8" rx="307.2" ry="120" fill="url(#trExpGlow)"/>
+<rect x="182" y="190" width="36" height="30" rx="6" fill="#3b82f6" fill-opacity="0.08" stroke="#93c5fd" stroke-opacity=".2"/><rect x="258" y="162" width="36" height="58" rx="6" fill="#3b82f6" fill-opacity="0.12" stroke="#93c5fd" stroke-opacity=".2"/><rect x="334" y="132" width="36" height="88" rx="6" fill="#3b82f6" fill-opacity="0.16" stroke="#93c5fd" stroke-opacity=".2"/><rect x="410" y="104" width="36" height="116" rx="6" fill="#3b82f6" fill-opacity="0.20" stroke="#93c5fd" stroke-opacity=".2"/><rect x="486" y="70" width="36" height="150" rx="6" fill="#3b82f6" fill-opacity="0.24" stroke="#93c5fd" stroke-opacity=".2"/><path d="M200 190 L276 162 L352 132 L428 104 L504 70" fill="none" stroke="#93c5fd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 0"/><path d="M200 190 L276 162 L352 132 L428 104 L504 70" fill="none" stroke="#3b82f6" stroke-width="10" stroke-opacity=".25" filter="url(#trExpBlur)"/><circle cx="200" cy="190" r="7" fill="#0d1430" stroke="#93c5fd" stroke-width="2.5"/><circle cx="276" cy="162" r="7" fill="#0d1430" stroke="#93c5fd" stroke-width="2.5"/><circle cx="352" cy="132" r="7" fill="#0d1430" stroke="#93c5fd" stroke-width="2.5"/><circle cx="428" cy="104" r="7" fill="#0d1430" stroke="#93c5fd" stroke-width="2.5"/><circle cx="504" cy="70" r="10" fill="#3b82f6" stroke="#93c5fd" stroke-width="2.5"/><g class="sm-float" style="--fd: 6s; --fdl: -2s"><path d="M504 60V22" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round"/><path d="M506 22h40l-10 10 10 10h-40z" fill="#22c55e" fill-opacity=".85"/><rect x="540" y="78" width="88" height="30" rx="15" fill="#0b1f14" stroke="#4ade80" stroke-opacity=".6"/><circle cx="556" cy="93" r="5" fill="#22c55e"/><path d="M568 93h46" stroke="#bbf7d0" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round"/></g><g class="sm-float" style="--fd: 7s; --fdl: -4s"><rect x="52" y="56" width="84" height="84" rx="20" fill="#3b82f6" fill-opacity=".4" filter="url(#trExpBlur)"/><rect x="52" y="56" width="84" height="84" rx="20" fill="url(#trExpWin)" stroke="#93c5fd" stroke-opacity=".7"/><g transform="translate(70 74) scale(2)" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></g></g>
+              </svg>
+            </figure>
+              <div class="service-card-top">
+                <span class="icon-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+                </span>
+              </div>
+              <h3 class="journey-title">Experiencia laboral</h3>
             <ol class="timeline">
               <li class="timeline-item timeline-item-current">
                 <span class="timeline-date"><span class="pulse-dot" aria-hidden="true"></span>Actualmente</span>
@@ -459,13 +558,26 @@
           </div>
 
           <div class="journey-side">
-            <div class="card journey-col reveal reveal-delay-1">
-              <h3 class="journey-title">
-                <span class="icon-box icon-box-sm" style="--tint: 139, 92, 246">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
-                </span>
-                Educación
-              </h3>
+            <div class="card media-card journey-col reveal reveal-delay-1" style="--tint: 139, 92, 246">
+                <figure class="service-media skill-media" aria-hidden="true">
+              <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="trEduGlow" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".42"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="trEduWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d5c"/><stop offset="1" stop-color="#120b2a"/></linearGradient>
+                  <filter id="trEduBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+                  <pattern id="trEduDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#c4b5fd" fill-opacity=".16"/></pattern>
+                </defs>
+                <rect width="640" height="240" fill="url(#trEduDots)"/>
+                <ellipse cx="320" cy="100.8" rx="307.2" ry="120" fill="url(#trEduGlow)"/>
+<g class="sm-float" style="--fd: 7s; --fdl: -3s"><rect x="64" y="96" width="124" height="74" rx="8" fill="#ede9fe" fill-opacity=".9"/><rect x="58" y="92" width="12" height="82" rx="6" fill="#c4b5fd"/><rect x="182" y="92" width="12" height="82" rx="6" fill="#c4b5fd"/><path d="M86 116h70" stroke="#7c3aed" stroke-opacity="0.85" stroke-width="6" stroke-linecap="round"/><path d="M86 132h84" stroke="#94a3b8" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round"/><path d="M86 146h56" stroke="#94a3b8" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round"/><circle cx="164" cy="152" r="11" fill="#ef4444"/><path d="M158 160l-4 14 8-4 2 6 3-14" fill="#ef4444"/></g><g class="sm-float" style="--fd: 6s; --fdl: 0s"><ellipse cx="320" cy="96" rx="110" ry="50" fill="#8b5cf6" fill-opacity=".4" filter="url(#trEduBlur)"/><path d="M268 98v42c0 16 104 16 104 0V98" fill="url(#trEduWin)" stroke="#c4b5fd" stroke-opacity=".7" stroke-width="1.5"/><path d="M320 36l112 44-112 44-112-44z" fill="#3b2a7a" stroke="#c4b5fd" stroke-opacity=".85" stroke-width="1.5"/><path d="M320 80l84 14v44" fill="none" stroke="#fcd34d" stroke-width="3" stroke-linecap="round"/><path d="M398 138h12l4 22h-20z" fill="#fcd34d"/><circle cx="320" cy="80" r="6" fill="#fcd34d"/></g><g class="sm-float" style="--fd: 8s; --fdl: -5s"><rect x="458" y="170" width="136" height="22" rx="4" fill="#7c3aed" fill-opacity=".85"/><path d="M468 174v14" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><rect x="468" y="146" width="118" height="22" rx="4" fill="#3b82f6" fill-opacity=".85"/><path d="M478 150v14" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><rect x="452" y="122" width="128" height="22" rx="4" fill="#d946ef" fill-opacity=".85"/><path d="M462 126v14" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><rect x="474" y="98" width="104" height="22" rx="4" fill="#22c55e" fill-opacity=".85"/><path d="M484 102v14" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></g>
+              </svg>
+            </figure>
+                <div class="service-card-top">
+                  <span class="icon-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+                  </span>
+                </div>
+                <h3 class="journey-title">Educación</h3>
               <ol class="timeline timeline-violet">
                 <li class="timeline-item">
                   <span class="timeline-date">Agosto 2022 – 2026 · Actualmente</span>
@@ -480,13 +592,26 @@
               </ol>
             </div>
 
-            <div class="card journey-col reveal reveal-delay-2">
-              <h3 class="journey-title">
-                <span class="icon-box icon-box-sm" style="--tint: 245, 158, 11">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-                </span>
-                Cursos y formación complementaria
-              </h3>
+            <div class="card media-card journey-col reveal reveal-delay-2" style="--tint: 245, 158, 11">
+                <figure class="service-media skill-media" aria-hidden="true">
+              <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="trCurGlow" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#f59e0b" stop-opacity=".42"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="trCurWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a0e"/><stop offset="1" stop-color="#1a1208"/></linearGradient>
+                  <filter id="trCurBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+                  <pattern id="trCurDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#fcd34d" fill-opacity=".16"/></pattern>
+                </defs>
+                <rect width="640" height="240" fill="url(#trCurDots)"/>
+                <ellipse cx="320" cy="100.8" rx="307.2" ry="120" fill="url(#trCurGlow)"/>
+<g class="sm-float" style="--fd: 7s; --fdl: -3s"><polygon points="104.0,38.0 133.4,55.0 133.4,89.0 104.0,106.0 74.6,89.0 74.6,55.0" fill="#0f1a3d" stroke="#60a5fa" stroke-width="2"/><g transform="translate(92 60) scale(1)" fill="none" stroke="#93c5fd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g><polygon points="132.0,122.0 158.0,137.0 158.0,167.0 132.0,182.0 106.0,167.0 106.0,137.0" fill="#2a0f0f" stroke="#f87171" stroke-width="2"/><g transform="translate(121 140) scale(0.95)" fill="none" stroke="#fca5a5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g></g><g class="sm-float" style="--fd: 6.5s; --fdl: 0s"><rect x="196" y="28" width="248" height="158" rx="14" fill="#f59e0b" fill-opacity=".25" filter="url(#trCurBlur)"/><rect x="196" y="28" width="248" height="158" rx="14" fill="url(#trCurWin)" stroke="#fcd34d" stroke-opacity=".55"/><rect x="208" y="40" width="224" height="134" rx="8" fill="none" stroke="#fcd34d" stroke-opacity=".35" stroke-dasharray="5 4"/><path d="M264 70h112" stroke="#fcd34d" stroke-opacity="0.9" stroke-width="8" stroke-linecap="round"/><path d="M244 96h152" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round"/><path d="M256 112h128" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round"/><path d="M232 150h70" stroke="#94a3b8" stroke-opacity="0.4" stroke-width="4" stroke-linecap="round"/><path d="M386 150l-10 32 14-7 8 12 4-30z" fill="#f97316"/><path d="M406 150l10 32-14-7-8 12-4-30z" fill="#fb923c"/><circle cx="396" cy="148" r="20" fill="#fbbf24" stroke="#fef3c7" stroke-width="2"/><g transform="translate(385.5 137) scale(0.9)" fill="none" stroke="#7c2d12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 3 14 8.2l5.6.8-4 4 1 5.6-5.1-2.7-5 2.7 1-5.6-4-4 5.5-.8z"/></g></g><g class="sm-float" style="--fd: 8s; --fdl: -5s"><path d="M482 50h96a12 12 0 0 1 12 12v28a12 12 0 0 1-12 12h-66l-14 12v-12h-16a12 12 0 0 1-12-12V62a12 12 0 0 1 12-12z" fill="#1a1208" stroke="#fcd34d" stroke-opacity=".6"/><text x="530" y="83" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="500" fill="#fcd34d">ES · EN</text><rect x="488" y="136" width="96" height="34" rx="17" fill="#1a1208" stroke="#4ade80" stroke-opacity=".55"/><g transform="translate(500 144) scale(0.8)" fill="none" stroke="#86efac" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g><text x="528" y="158" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#bbf7d0">A2.1</text></g>
+              </svg>
+            </figure>
+                <div class="service-card-top">
+                  <span class="icon-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                  </span>
+                </div>
+                <h3 class="journey-title">Cursos y formación complementaria</h3>
               <div class="course-list">
                 <div class="course">
                   <p class="course-org">Cisco Networking Academy</p>
@@ -534,11 +659,54 @@
         </header>
 
         <div class="bento">
-          <article class="card spot skill-card skill-card-wide reveal" style="--tint: 59, 130, 246">
-            <div class="skill-head">
+          <article class="card spot service-card skill-card skill-card-half reveal" style="--tint: 59, 130, 246">
+            <figure class="service-media skill-media" aria-hidden="true">
+              <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="skLangGlow" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#3b82f6" stop-opacity=".45"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="skLangWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a5c"/><stop offset="1" stop-color="#0d1430"/></linearGradient>
+                  <filter id="skLangBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+                  <pattern id="skLangDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#60a5fa" fill-opacity=".18"/></pattern>
+                </defs>
+                <rect width="640" height="240" fill="url(#skLangDots)"/>
+                <ellipse cx="320" cy="115" rx="300" ry="130" fill="url(#skLangGlow)"/>
+                <g class="sm-float" style="--fd: 7s">
+                  <rect x="200" y="36" width="240" height="164" rx="14" fill="#3b82f6" fill-opacity=".25" filter="url(#skLangBlur)"/>
+                  <rect x="200" y="36" width="240" height="164" rx="14" fill="url(#skLangWin)" stroke="#60a5fa" stroke-opacity=".55"/>
+                  <path d="M200 50a14 14 0 0 1 14-14h212a14 14 0 0 1 14 14v12H200z" fill="#60a5fa" fill-opacity=".12"/>
+                  <circle cx="218" cy="49" r="4" fill="#f87171"/><circle cx="232" cy="49" r="4" fill="#fbbf24"/><circle cx="246" cy="49" r="4" fill="#34d399"/>
+                  <g stroke-linecap="round" stroke-width="7">
+                    <path d="M222 86h56" stroke="#c084fc"/><path d="M290 86h84" stroke="#60a5fa" stroke-opacity=".75"/>
+                    <path d="M240 106h46" stroke="#f7df1e" stroke-opacity=".85"/><path d="M298 106h104" stroke="#94a3b8" stroke-opacity=".45"/>
+                    <path d="M240 126h76" stroke="#94a3b8" stroke-opacity=".45"/><path d="M328 126h40" stroke="#34d399" stroke-opacity=".8"/>
+                    <path d="M258 146h38" stroke="#f89820" stroke-opacity=".85"/><path d="M308 146h66" stroke="#94a3b8" stroke-opacity=".45"/>
+                    <path d="M222 166h34" stroke="#c084fc"/>
+                    <path d="M222 184h110" stroke="#94a3b8" stroke-opacity=".3"/>
+                  </g>
+                </g>
+                <g class="sm-float" style="--fd: 6s; --fdl: -2s">
+                  <rect x="66" y="66" width="96" height="96" rx="22" fill="#3b82f6" fill-opacity=".45" filter="url(#skLangBlur)"/>
+                  <rect x="66" y="66" width="96" height="96" rx="22" fill="#0f1a3d" stroke="#60a5fa" stroke-opacity=".75"/>
+                  <path d="m100 98-16 16 16 16M128 98l16 16-16 16M120 92l-12 44" fill="none" stroke="#93c5fd" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <g class="sm-float" style="--fd: 8s; --fdl: -4s" font-family="JetBrains Mono, monospace" font-size="15" font-weight="500" fill="#e2e8f0">
+                  <rect x="478" y="34" width="100" height="34" rx="17" fill="#0f1a3d" stroke="#f89820" stroke-opacity=".65"/><circle cx="497" cy="51" r="6" fill="#f89820"/><text x="511" y="56">Java</text>
+                  <rect x="500" y="80" width="104" height="34" rx="17" fill="#0f1a3d" stroke="#4b8bbe" stroke-opacity=".75"/><circle cx="519" cy="97" r="6" fill="#4b8bbe"/><text x="533" y="102">Python</text>
+                  <rect x="466" y="126" width="142" height="34" rx="17" fill="#0f1a3d" stroke="#f7df1e" stroke-opacity=".6"/><circle cx="485" cy="143" r="6" fill="#f7df1e"/><text x="499" y="148">JavaScript</text>
+                  <rect x="505" y="172" width="86" height="34" rx="17" fill="#0f1a3d" stroke="#8892bf" stroke-opacity=".75"/><circle cx="524" cy="189" r="6" fill="#8892bf"/><text x="538" y="194">PHP</text>
+                </g>
+                <g class="sm-float" style="--fd: 9s; --fdl: -6s" font-family="JetBrains Mono, monospace" font-size="15" font-weight="500" fill="#e2e8f0">
+                  <rect x="44" y="20" width="96" height="34" rx="17" fill="#0f1a3d" stroke="#e34f26" stroke-opacity=".65"/><circle cx="63" cy="37" r="6" fill="#e34f26"/><text x="77" y="42">HTML</text>
+                  <rect x="54" y="180" width="84" height="34" rx="17" fill="#0f1a3d" stroke="#2965f1" stroke-opacity=".75"/><circle cx="73" cy="197" r="6" fill="#2965f1"/><text x="87" y="202">CSS</text>
+                </g>
+              </svg>
+            </figure>
+            <div class="service-card-top">
               <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span>
-              <h3>Lenguajes y tecnologías</h3>
+              <span class="service-num">01</span>
             </div>
+            <h3>Lenguajes y tecnologías</h3>
+            <p>Lenguajes con los que desarrollo sitios web, sistemas y aplicaciones.</p>
             <ul class="lang-grid">
               <li><span class="lang-dot" style="--c: #f89820"></span>Java</li>
               <li><span class="lang-dot" style="--c: #8892bf"></span>PHP</li>
@@ -550,11 +718,46 @@
             </ul>
           </article>
 
-          <article class="card spot skill-card skill-card-narrow reveal reveal-delay-1" style="--tint: 236, 72, 153">
-            <div class="skill-head">
+          <article class="card spot service-card skill-card skill-card-half reveal reveal-delay-1" style="--tint: 236, 72, 153">
+            <figure class="service-media skill-media" aria-hidden="true">
+              <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="skCompGlow" cx="50%" cy="48%" r="55%"><stop offset="0" stop-color="#ec4899" stop-opacity=".45"/><stop offset="1" stop-color="#ec4899" stop-opacity="0"/></radialGradient>
+                  <radialGradient id="skCompCore" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#5b1a45"/><stop offset="1" stop-color="#1e0a1a"/></radialGradient>
+                  <filter id="skCompBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+                  <pattern id="skCompDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#f472b6" fill-opacity=".16"/></pattern>
+                </defs>
+                <rect width="640" height="240" fill="url(#skCompDots)"/>
+                <ellipse cx="320" cy="115" rx="290" ry="130" fill="url(#skCompGlow)"/>
+                <g fill="none" stroke="#f472b6" stroke-opacity=".28" stroke-dasharray="4 7">
+                  <ellipse cx="320" cy="115" rx="215" ry="82"/>
+                  <ellipse cx="320" cy="115" rx="135" ry="52"/>
+                </g>
+                <g stroke="#f472b6" stroke-opacity=".4" stroke-width="1.5">
+                  <path d="M320 115 150 62M320 115 490 62M320 115 118 160M320 115 522 160M320 115 236 204M320 115 404 204"/>
+                </g>
+                <circle cx="320" cy="115" r="52" fill="#ec4899" fill-opacity=".55" filter="url(#skCompBlur)"/>
+                <circle cx="320" cy="115" r="40" fill="url(#skCompCore)" stroke="#f472b6" stroke-width="1.5"/>
+                <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" transform="translate(296 91) scale(2)" fill="none" stroke="#fbcfe8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <g fill="#1a0b19" stroke-width="1.5">
+                  <g class="sm-float" style="--fd: 6s"><circle cx="150" cy="62" r="22" stroke="#f472b6"/><path d="m141 62 6 6 11-12" fill="none" stroke="#fbcfe8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+                  <g class="sm-float" style="--fd: 7s; --fdl: -3s"><circle cx="490" cy="62" r="22" stroke="#e879f9"/><path d="M480 54h20a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-11l-6 5v-5h-3a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3z" fill="none" stroke="#f5d0fe" stroke-width="2.5" stroke-linejoin="round"/></g>
+                  <g class="sm-float" style="--fd: 8s; --fdl: -1s"><circle cx="118" cy="160" r="22" stroke="#a78bfa"/><path d="M107 168l7-7 5 5 10-11" fill="none" stroke="#ddd6fe" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+                  <g class="sm-float" style="--fd: 6.5s; --fdl: -4s"><circle cx="522" cy="160" r="22" stroke="#fb7185"/><path d="m522 148 3.5 7.3 8 1.1-5.8 5.6 1.4 8-7.1-3.8-7.1 3.8 1.4-8-5.8-5.6 8-1.1z" fill="none" stroke="#fecdd3" stroke-width="2.3" stroke-linejoin="round"/></g>
+                  <g class="sm-float" style="--fd: 7.5s; --fdl: -2s"><circle cx="236" cy="204" r="20" stroke="#f472b6"/><circle cx="236" cy="204" r="9" fill="none" stroke="#fbcfe8" stroke-width="2.5"/><path d="M236 199v5l3.5 2.5" fill="none" stroke="#fbcfe8" stroke-width="2.5" stroke-linecap="round"/></g>
+                  <g class="sm-float" style="--fd: 9s; --fdl: -5s"><circle cx="404" cy="204" r="20" stroke="#e879f9"/><circle cx="404" cy="204" r="9" fill="none" stroke="#f5d0fe" stroke-width="2.5"/><circle cx="404" cy="204" r="3" fill="#f5d0fe" stroke="none"/></g>
+                </g>
+                <g fill="#fbcfe8">
+                  <circle cx="230" cy="40" r="2"/><circle cx="420" cy="34" r="1.6"/><circle cx="584" cy="104" r="2"/><circle cx="60" cy="100" r="1.6"/><circle cx="330" cy="222" r="1.4"/>
+                </g>
+              </svg>
+            </figure>
+            <div class="service-card-top">
               <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span>
-              <h3>Competencias personales</h3>
+              <span class="service-num">02</span>
             </div>
+            <h3>Competencias personales</h3>
+            <p>La forma en que trabajo y me comprometo con cada proyecto.</p>
             <ul class="tags">
               <li>Aprendizaje rápido</li>
               <li>Adaptación a nuevas tecnologías</li>
@@ -565,11 +768,55 @@
             </ul>
           </article>
 
-          <article class="card spot skill-card skill-card-half reveal reveal-delay-1" style="--tint: 16, 185, 129">
-            <div class="skill-head">
+          <article class="card spot service-card skill-card skill-card-half reveal reveal-delay-1" style="--tint: 16, 185, 129">
+            <figure class="service-media skill-media" aria-hidden="true">
+              <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="skDevGlow" cx="45%" cy="45%" r="60%"><stop offset="0" stop-color="#10b981" stop-opacity=".42"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="skDevWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3a30"/><stop offset="1" stop-color="#071a16"/></linearGradient>
+                  <filter id="skDevBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+                  <pattern id="skDevDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#34d399" fill-opacity=".16"/></pattern>
+                </defs>
+                <rect width="640" height="240" fill="url(#skDevDots)"/>
+                <ellipse cx="300" cy="115" rx="300" ry="130" fill="url(#skDevGlow)"/>
+                <g class="sm-float" style="--fd: 6s; --fdl: -3s">
+                  <rect x="46" y="70" width="84" height="84" rx="20" fill="#10b981" fill-opacity=".4" filter="url(#skDevBlur)"/>
+                  <rect x="46" y="70" width="84" height="84" rx="20" fill="#0a241e" stroke="#34d399" stroke-opacity=".7"/>
+                  <text x="88" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="34" font-weight="500" fill="#6ee7b7">{ }</text>
+                </g>
+                <g class="sm-float" style="--fd: 7s">
+                  <rect x="160" y="34" width="270" height="168" rx="14" fill="#10b981" fill-opacity=".22" filter="url(#skDevBlur)"/>
+                  <rect x="160" y="34" width="270" height="168" rx="14" fill="url(#skDevWin)" stroke="#34d399" stroke-opacity=".55"/>
+                  <path d="M160 48a14 14 0 0 1 14-14h242a14 14 0 0 1 14 14v12H160z" fill="#34d399" fill-opacity=".1"/>
+                  <circle cx="178" cy="47" r="4" fill="#f87171"/><circle cx="192" cy="47" r="4" fill="#fbbf24"/><circle cx="206" cy="47" r="4" fill="#34d399"/>
+                  <text x="295" y="51" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#6ee7b7" fill-opacity=".7">terminal</text>
+                  <g font-family="JetBrains Mono, monospace" font-size="13.5" fill="#cbd5e1">
+                    <text x="178" y="88"><tspan fill="#34d399">$</tspan> git add .</text>
+                    <text x="178" y="112"><tspan fill="#34d399">$</tspan> git commit -m <tspan fill="#fcd34d">"feat"</tspan></text>
+                    <text x="178" y="136" fill="#6ee7b7">✓ 3 archivos cambiados</text>
+                    <text x="178" y="160"><tspan fill="#34d399">$</tspan> git push origin main</text>
+                  </g>
+                  <rect class="sm-blink" x="178" y="172" width="9" height="16" fill="#34d399"/>
+                </g>
+                <g class="sm-float" style="--fd: 8s; --fdl: -5s" stroke-width="3" fill="none">
+                  <path d="M496 30v180" stroke="#34d399" stroke-opacity=".7"/>
+                  <path d="M496 64c0 26 66 18 66 46v26c0 28-66 20-66 46" stroke="#2dd4bf" stroke-opacity=".75"/>
+                  <g fill="#071a16">
+                    <circle cx="496" cy="40" r="9" stroke="#34d399"/>
+                    <circle cx="496" cy="122" r="9" stroke="#34d399"/>
+                    <circle cx="496" cy="200" r="11" stroke="#6ee7b7" fill="#10b981"/>
+                    <circle cx="562" cy="110" r="9" stroke="#2dd4bf"/>
+                    <circle cx="562" cy="140" r="9" stroke="#2dd4bf"/>
+                  </g>
+                </g>
+              </svg>
+            </figure>
+            <div class="service-card-top">
               <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg></span>
-              <h3>Herramientas de desarrollo</h3>
+              <span class="service-num">03</span>
             </div>
+            <h3>Herramientas de desarrollo</h3>
+            <p>Editores, control de versiones y entornos que uso en el día a día.</p>
             <ul class="tags">
               <li>NetBeans</li>
               <li>Visual Studio Code</li>
@@ -579,11 +826,57 @@
             </ul>
           </article>
 
-          <article class="card spot skill-card skill-card-half reveal reveal-delay-2" style="--tint: 245, 158, 11">
-            <div class="skill-head">
+          <article class="card spot service-card skill-card skill-card-half reveal reveal-delay-2" style="--tint: 245, 158, 11">
+            <figure class="service-media skill-media" aria-hidden="true">
+              <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="skDisGlow" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#f59e0b" stop-opacity=".4"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="skDisWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a0e"/><stop offset="1" stop-color="#1a1208"/></linearGradient>
+                  <linearGradient id="skDisBlob" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+                  <filter id="skDisBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+                  <pattern id="skDisDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#fbbf24" fill-opacity=".15"/></pattern>
+                </defs>
+                <rect width="640" height="240" fill="url(#skDisDots)"/>
+                <ellipse cx="320" cy="115" rx="300" ry="130" fill="url(#skDisGlow)"/>
+                <g class="sm-float" style="--fd: 8s; --fdl: -2s">
+                  <rect x="40" y="56" width="70" height="124" rx="12" fill="#1a1208" stroke="#fbbf24" stroke-opacity=".5"/>
+                  <g stroke-linecap="round" stroke-width="7">
+                    <path d="M56 80h38" stroke="#fcd34d" stroke-opacity=".8"/>
+                    <path d="M56 104h30" stroke="#94a3b8" stroke-opacity=".45"/>
+                    <path d="M56 128h38" stroke="#94a3b8" stroke-opacity=".45"/>
+                    <path d="M56 152h24" stroke="#f472b6" stroke-opacity=".7"/>
+                  </g>
+                </g>
+                <g class="sm-float" style="--fd: 7s">
+                  <rect x="136" y="30" width="294" height="176" rx="14" fill="#f59e0b" fill-opacity=".2" filter="url(#skDisBlur)"/>
+                  <rect x="136" y="30" width="294" height="176" rx="14" fill="url(#skDisWin)" stroke="#fbbf24" stroke-opacity=".55"/>
+                  <path d="M136 44a14 14 0 0 1 14-14h266a14 14 0 0 1 14 14v12H136z" fill="#fbbf24" fill-opacity=".1"/>
+                  <circle cx="154" cy="43" r="4" fill="#f87171"/><circle cx="168" cy="43" r="4" fill="#fbbf24"/><circle cx="182" cy="43" r="4" fill="#34d399"/>
+                  <circle cx="226" cy="126" r="42" fill="url(#skDisBlob)" fill-opacity=".9"/>
+                  <rect x="290" y="88" width="104" height="74" rx="12" fill="#a78bfa" fill-opacity=".75"/>
+                  <rect x="282" y="80" width="120" height="90" fill="none" stroke="#fcd34d" stroke-width="1.5" stroke-dasharray="5 4"/>
+                  <g fill="#1a1208" stroke="#fcd34d" stroke-width="1.5">
+                    <rect x="278" y="76" width="8" height="8"/><rect x="398" y="76" width="8" height="8"/><rect x="278" y="166" width="8" height="8"/><rect x="398" y="166" width="8" height="8"/>
+                  </g>
+                  <path d="M378 150v34l9-8 6 13 6-3-6-13h12z" fill="#fff" stroke="#1a1208" stroke-width="1.5" stroke-linejoin="round"/>
+                </g>
+                <g class="sm-float" style="--fd: 6.5s; --fdl: -4s">
+                  <rect x="458" y="36" width="150" height="42" rx="21" fill="#1a1208" stroke="#fbbf24" stroke-opacity=".55"/>
+                  <circle cx="482" cy="57" r="10" fill="#fbbf24"/><circle cx="508" cy="57" r="10" fill="#f472b6"/><circle cx="534" cy="57" r="10" fill="#a78bfa"/><circle cx="560" cy="57" r="10" fill="#34d399"/><circle cx="586" cy="57" r="10" fill="#60a5fa"/>
+                </g>
+                <g class="sm-float" style="--fd: 8.5s; --fdl: -6s">
+                  <path d="M470 100h126a12 12 0 0 1 12 12v44a12 12 0 0 1-12 12h-90l-16 14v-14h-20a12 12 0 0 1-12-12v-44a12 12 0 0 1 12-12z" fill="#1a1208" stroke="#fbbf24" stroke-opacity=".55"/>
+                  <circle cx="482" cy="122" r="9" fill="#f472b6"/><circle cx="482" cy="146" r="9" fill="#60a5fa"/>
+                  <g stroke-linecap="round" stroke-width="6"><path d="M500 122h76" stroke="#fcd34d" stroke-opacity=".7"/><path d="M500 146h56" stroke="#94a3b8" stroke-opacity=".5"/></g>
+                </g>
+              </svg>
+            </figure>
+            <div class="service-card-top">
               <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></span>
-              <h3>Herramientas de diseño y colaboración</h3>
+              <span class="service-num">04</span>
             </div>
+            <h3>Herramientas de diseño y colaboración</h3>
+            <p>Herramientas para diseñar interfaces y trabajar en equipo con el cliente.</p>
             <ul class="tags">
               <li>Figma</li>
               <li>Canva</li>
@@ -604,11 +897,25 @@
         </header>
 
         <div class="cases">
-          <article class="card spot case-card reveal" style="--tint: 34, 197, 94">
-            <div class="case-art" aria-hidden="true">
-              <span class="icon-box icon-box-lg">
+          <article class="card spot media-card case-card reveal" style="--tint: 34, 197, 94">
+            <figure class="service-media" aria-hidden="true">
+              <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="ceRestGlow" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#22c55e" stop-opacity=".42"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="ceRestWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3a22"/><stop offset="1" stop-color="#06180e"/></linearGradient>
+                  <filter id="ceRestBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+                  <pattern id="ceRestDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#86efac" fill-opacity=".16"/></pattern>
+                </defs>
+                <rect width="640" height="360" fill="url(#ceRestDots)"/>
+                <ellipse cx="320" cy="151.2" rx="307.2" ry="180" fill="url(#ceRestGlow)"/>
+<g class="sm-float" style="--fd: 7s; --fdl: 0s"><rect x="255" y="24" width="130" height="252" rx="22" fill="#22c55e" fill-opacity=".25" filter="url(#ceRestBlur)"/><rect x="255" y="24" width="130" height="252" rx="22" fill="url(#ceRestWin)" stroke="#86efac" stroke-opacity=".55"/><rect x="300" y="34" width="40" height="7" rx="3.5" fill="#0b1f14" stroke="#86efac" stroke-opacity=".3"/><circle cx="279" cy="64" r="9" fill="#22c55e"/><path d="M295 60h46" stroke="#e2e8f0" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round"/><path d="M295 70h30" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round"/><rect x="268" y="84" width="104" height="96" rx="10" fill="#22c55e" fill-opacity=".14"/><circle cx="320" cy="140" r="30" fill="#0b1f14" stroke="#86efac" stroke-width="3" stroke-opacity=".85"/><circle cx="320" cy="140" r="18" fill="#22c55e" fill-opacity=".45"/><circle cx="313" cy="135" r="5" fill="#fbbf24" fill-opacity=".9"/><circle cx="327" cy="144" r="4" fill="#f87171" fill-opacity=".9"/><g fill="none" stroke="#86efac" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round"><path d="M308 104c-4 4 4 7 0 11"/><path d="M320 100c-4 4 4 7 0 11"/><path d="M332 104c-4 4 4 7 0 11"/></g><g transform="translate(270 190) scale(0.75)" fill="none" stroke="#fb7185" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.6-9.3C.8 8 3 4 6.8 4c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3C21 4 23.2 8 21.6 11.7 19.5 16.4 12 21 12 21z"/></g><g transform="translate(294 190) scale(0.75)" fill="none" stroke="#86efac" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 21l1.9-5.1A8.5 8.5 0 1 1 21 11.5z"/></g><path d="M272 222h92" stroke="#94a3b8" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/><path d="M272 240h60" stroke="#94a3b8" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round"/></g><g class="sm-float" style="--fd: 6s; --fdl: -2s"><rect x="108" y="64" width="112" height="44" rx="22" fill="#0b1f14" stroke="#fb7185" stroke-opacity=".6"/><g transform="translate(122 74) scale(1)" fill="#fb7185" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.6-9.3C.8 8 3 4 6.8 4c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3C21 4 23.2 8 21.6 11.7 19.5 16.4 12 21 12 21z"/></g><path d="M156 86h46" stroke="#fecdd3" stroke-opacity="0.7" stroke-width="6" stroke-linecap="round"/></g><g class="sm-float" style="--fd: 8s; --fdl: -4s"><rect x="126" y="146" width="76" height="76" rx="18" fill="#22c55e" fill-opacity=".4" filter="url(#ceRestBlur)"/><rect x="126" y="146" width="76" height="76" rx="18" fill="url(#ceRestWin)" stroke="#86efac" stroke-opacity=".7"/><g transform="translate(140 160) scale(2)" fill="none" stroke="#86efac" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></g></g><g class="sm-float" style="--fd: 6.5s; --fdl: -3s"><rect x="414" y="60" width="132" height="40" rx="20" fill="#0b1f14" stroke="#fcd34d" stroke-opacity=".55"/><text x="480" y="86" text-anchor="middle" font-size="17" letter-spacing="2" fill="#fcd34d">★★★★★</text></g><g class="sm-float" style="--fd: 8.5s; --fdl: -5s"><path d="M426 128h108a12 12 0 0 1 12 12v32a12 12 0 0 1-12 12h-80l-14 12v-12h-14a12 12 0 0 1-12-12v-32a12 12 0 0 1 12-12z" fill="#0b1f14" stroke="#86efac" stroke-opacity=".55"/><circle cx="438" cy="156" r="9" fill="#fbbf24"/><path d="M456 150h70" stroke="#e2e8f0" stroke-opacity="0.65" stroke-width="6" stroke-linecap="round"/><path d="M456 164h46" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round"/></g>
+              </svg>
+            </figure>
+            <div class="service-card-top">
+              <span class="icon-box">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
               </span>
+              <span class="service-num">01</span>
             </div>
             <span class="card-label">Presencia digital</span>
             <h3>Restaurante Matacuero</h3>
@@ -620,11 +927,25 @@
             </ul>
           </article>
 
-          <article class="card spot case-card reveal reveal-delay-1" style="--tint: 249, 115, 22">
-            <div class="case-art" aria-hidden="true">
-              <span class="icon-box icon-box-lg">
+          <article class="card spot media-card case-card reveal reveal-delay-1" style="--tint: 249, 115, 22">
+            <figure class="service-media" aria-hidden="true">
+              <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="ceAbarGlow" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#f97316" stop-opacity=".42"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="ceAbarWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1f0c"/><stop offset="1" stop-color="#170b04"/></linearGradient>
+                  <filter id="ceAbarBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+                  <pattern id="ceAbarDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#fdba74" fill-opacity=".16"/></pattern>
+                </defs>
+                <rect width="640" height="360" fill="url(#ceAbarDots)"/>
+                <ellipse cx="320" cy="151.2" rx="307.2" ry="180" fill="url(#ceAbarGlow)"/>
+<g fill="none" stroke="#fdba74" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="4 6"><path d="M220 140h36"/><path d="M384 130h36"/></g><g class="sm-float" style="--fd: 8s; --fdl: -2s"><g stroke="#fdba74" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"><path d="M84 122h132"/><path d="M84 200h132"/></g><rect x="94" y="84" width="34" height="38" rx="4" fill="#fbbf24" fill-opacity=".85"/><rect x="134" y="96" width="26" height="26" rx="4" fill="#f97316" fill-opacity=".85"/><rect x="166" y="78" width="40" height="44" rx="4" fill="#fdba74" fill-opacity=".55"/><rect x="96" y="166" width="30" height="34" rx="4" fill="#f87171" fill-opacity=".8"/><rect x="132" y="156" width="40" height="44" rx="4" fill="#fbbf24" fill-opacity=".6"/><rect x="178" y="172" width="28" height="28" rx="14" fill="#f97316" fill-opacity=".8"/></g><g class="sm-float" style="--fd: 7s; --fdl: 0s"><ellipse cx="320" cy="150" rx="78" ry="90" fill="#f97316" fill-opacity=".35" filter="url(#ceAbarBlur)"/><path d="M262 72v128a58 18 0 0 0 116 0V72" fill="url(#ceAbarWin)" stroke="#fdba74" stroke-opacity=".65" stroke-width="1.5"/><g fill="none" stroke="#fdba74" stroke-opacity=".45" stroke-width="1.5"><path d="M262 115a58 18 0 0 0 116 0"/><path d="M262 158a58 18 0 0 0 116 0"/></g><ellipse cx="320" cy="72" rx="58" ry="18" fill="#5a2a0c" stroke="#fdba74" stroke-opacity=".8" stroke-width="1.5"/><g fill="#fdba74"><circle cx="350" cy="102" r="3.5"/><circle cx="350" cy="145" r="3.5"/><circle cx="350" cy="188" r="3.5"/></g><path d="M282 102h40" stroke="#fdba74" stroke-opacity="0.5" stroke-width="5" stroke-linecap="round"/><path d="M282 145h52" stroke="#fdba74" stroke-opacity="0.5" stroke-width="5" stroke-linecap="round"/><path d="M282 188h34" stroke="#fdba74" stroke-opacity="0.5" stroke-width="5" stroke-linecap="round"/></g><g class="sm-float" style="--fd: 7.5s; --fdl: -4s"><rect x="424" y="46" width="166" height="140" rx="14" fill="#f97316" fill-opacity=".25" filter="url(#ceAbarBlur)"/><rect x="424" y="46" width="166" height="140" rx="14" fill="url(#ceAbarWin)" stroke="#fdba74" stroke-opacity=".55"/><path d="M424 60a14 14 0 0 1 14-14h138a14 14 0 0 1 14 14v10H424z" fill="#fdba74" fill-opacity=".1"/><circle cx="442" cy="59" r="4" fill="#f87171"/><circle cx="456" cy="59" r="4" fill="#fbbf24"/><circle cx="470" cy="59" r="4" fill="#34d399"/><rect x="438" y="90" width="14" height="14" rx="4" fill="#fbbf24"/><path d="M462 97h60" stroke="#e2e8f0" stroke-opacity="0.5" stroke-width="5" stroke-linecap="round"/><rect x="548" y="90" width="26" height="14" rx="7" fill="#f97316" fill-opacity=".3"/><rect x="438" y="114" width="14" height="14" rx="4" fill="#f97316"/><path d="M462 121h44" stroke="#e2e8f0" stroke-opacity="0.5" stroke-width="5" stroke-linecap="round"/><rect x="548" y="114" width="26" height="14" rx="7" fill="#f97316" fill-opacity=".3"/><rect x="438" y="138" width="14" height="14" rx="4" fill="#fdba74"/><path d="M462 145h70" stroke="#e2e8f0" stroke-opacity="0.5" stroke-width="5" stroke-linecap="round"/><rect x="548" y="138" width="26" height="14" rx="7" fill="#f97316" fill-opacity=".3"/><rect x="438" y="162" width="14" height="14" rx="4" fill="#f87171"/><path d="M462 169h50" stroke="#e2e8f0" stroke-opacity="0.5" stroke-width="5" stroke-linecap="round"/><rect x="548" y="162" width="26" height="14" rx="7" fill="#f97316" fill-opacity=".3"/></g><g class="sm-float" style="--fd: 6.5s; --fdl: -1s"><rect x="440" y="202" width="128" height="42" rx="10" fill="#1a0e06" stroke="#fdba74" stroke-opacity=".5"/><rect x="456" y="210" width="4" height="26" fill="#e2e8f0" fill-opacity=".8"/><rect x="462" y="210" width="2" height="26" fill="#e2e8f0" fill-opacity=".8"/><rect x="468" y="210" width="2" height="26" fill="#e2e8f0" fill-opacity=".8"/><rect x="474" y="210" width="4" height="26" fill="#e2e8f0" fill-opacity=".8"/><rect x="480" y="210" width="2" height="26" fill="#e2e8f0" fill-opacity=".8"/><rect x="486" y="210" width="2" height="26" fill="#e2e8f0" fill-opacity=".8"/><rect x="492" y="210" width="4" height="26" fill="#e2e8f0" fill-opacity=".8"/><rect x="498" y="210" width="2" height="26" fill="#e2e8f0" fill-opacity=".8"/><rect x="504" y="210" width="2" height="26" fill="#e2e8f0" fill-opacity=".8"/><rect x="510" y="210" width="4" height="26" fill="#e2e8f0" fill-opacity=".8"/><rect x="516" y="210" width="2" height="26" fill="#e2e8f0" fill-opacity=".8"/><rect x="522" y="210" width="2" height="26" fill="#e2e8f0" fill-opacity=".8"/><rect x="528" y="210" width="4" height="26" fill="#e2e8f0" fill-opacity=".8"/><rect x="534" y="210" width="2" height="26" fill="#e2e8f0" fill-opacity=".8"/><rect x="540" y="210" width="2" height="26" fill="#e2e8f0" fill-opacity=".8"/><rect x="546" y="210" width="4" height="26" fill="#e2e8f0" fill-opacity=".8"/></g>
+              </svg>
+            </figure>
+            <div class="service-card-top">
+              <span class="icon-box">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
               </span>
+              <span class="service-num">02</span>
             </div>
             <span class="card-label">Base de datos</span>
             <h3>Tienda de abarrotes</h3>
@@ -635,11 +956,25 @@
             </ul>
           </article>
 
-          <article class="card spot case-card reveal reveal-delay-2" style="--tint: 99, 102, 241">
-            <div class="case-art" aria-hidden="true">
-              <span class="icon-box icon-box-lg">
+          <article class="card spot media-card case-card reveal reveal-delay-2" style="--tint: 99, 102, 241">
+            <figure class="service-media" aria-hidden="true">
+              <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="ceEmerGlow" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#6366f1" stop-opacity=".42"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="ceEmerWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a45"/><stop offset="1" stop-color="#080a1e"/></linearGradient>
+                  <filter id="ceEmerBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+                  <pattern id="ceEmerDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#a5b4fc" fill-opacity=".16"/></pattern>
+                </defs>
+                <rect width="640" height="360" fill="url(#ceEmerDots)"/>
+                <ellipse cx="320" cy="151.2" rx="307.2" ry="180" fill="url(#ceEmerGlow)"/>
+<g class="sm-float" style="--fd: 8s; --fdl: 0s"><rect x="150" y="30" width="340" height="230" rx="16" fill="#6366f1" fill-opacity=".25" filter="url(#ceEmerBlur)"/><rect x="150" y="30" width="340" height="230" rx="16" fill="url(#ceEmerWin)" stroke="#a5b4fc" stroke-opacity=".55"/><clipPath id="ceEmerClip"><rect x="150" y="30" width="340" height="230" rx="16"/></clipPath><g clip-path="url(#ceEmerClip)"><g fill="none" stroke="#a5b4fc" stroke-opacity=".14" stroke-width="7" stroke-linecap="round"><path d="M160 110h320"/><path d="M160 190h320"/><path d="M230 40v220"/><path d="M350 40v220"/><path d="M430 40v220"/><path d="M160 60l120 80"/></g><path d="M160 240c60-30 120 10 180-20s100-10 150-30" fill="none" stroke="#38bdf8" stroke-opacity=".35" stroke-width="10" stroke-linecap="round"/></g><circle class="sm-ping" cx="270" cy="150" r="16" fill="none" stroke="#ef4444" stroke-width="2"/><ellipse cx="270" cy="150" rx="9" ry="3.5" fill="#ef4444" fill-opacity=".35"/><path d="M270 150c-8-10-13-16-13-23a13 13 0 0 1 26 0c0 7-5 13-13 23z" fill="#ef4444" stroke="#fff" stroke-opacity=".5"/><circle cx="270" cy="127" r="4.5" fill="#fff"/><circle class="sm-ping" cx="392" cy="100" r="16" fill="none" stroke="#f59e0b" stroke-width="2"/><ellipse cx="392" cy="100" rx="9" ry="3.5" fill="#f59e0b" fill-opacity=".35"/><path d="M392 100c-8-10-13-16-13-23a13 13 0 0 1 26 0c0 7-5 13-13 23z" fill="#f59e0b" stroke="#fff" stroke-opacity=".5"/><circle cx="392" cy="77" r="4.5" fill="#fff"/><circle class="sm-ping" cx="338" cy="214" r="16" fill="none" stroke="#ef4444" stroke-width="2"/><ellipse cx="338" cy="214" rx="9" ry="3.5" fill="#ef4444" fill-opacity=".35"/><path d="M338 214c-8-10-13-16-13-23a13 13 0 0 1 26 0c0 7-5 13-13 23z" fill="#ef4444" stroke="#fff" stroke-opacity=".5"/><circle cx="338" cy="191" r="4.5" fill="#fff"/></g><g class="sm-float" style="--fd: 6s; --fdl: -2s"><rect x="46" y="86" width="78" height="78" rx="18" fill="#ef4444" fill-opacity=".4" filter="url(#ceEmerBlur)"/><rect x="46" y="86" width="78" height="78" rx="18" fill="url(#ceEmerWin)" stroke="#fca5a5" stroke-opacity=".7"/><g transform="translate(61 101) scale(2)" fill="none" stroke="#fca5a5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></g></g><g class="sm-float" style="--fd: 7s; --fdl: -4s"><rect x="514" y="70" width="96" height="30" rx="8" fill="#0d0f2a" stroke="#a5b4fc" stroke-opacity=".4"/><rect x="514" y="70" width="6" height="30" rx="3" fill="#ef4444"/><path d="M530 85h60" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="5" stroke-linecap="round"/><rect x="514" y="112" width="96" height="30" rx="8" fill="#0d0f2a" stroke="#a5b4fc" stroke-opacity=".4"/><rect x="514" y="112" width="6" height="30" rx="3" fill="#f59e0b"/><path d="M530 127h46" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="5" stroke-linecap="round"/><rect x="514" y="154" width="96" height="30" rx="8" fill="#0d0f2a" stroke="#a5b4fc" stroke-opacity=".4"/><rect x="514" y="154" width="6" height="30" rx="3" fill="#22c55e"/><path d="M530 169h54" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="5" stroke-linecap="round"/></g><g fill="none" stroke="#a5b4fc" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="4 6"><path d="M490 120h22"/><path d="M126 125h22"/></g>
+              </svg>
+            </figure>
+            <div class="service-card-top">
+              <span class="icon-box">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
               </span>
+              <span class="service-num">03</span>
             </div>
             <span class="card-label">Sistema distribuido</span>
             <h3>Sistema de Emergencias en Tiempo Real</h3>
@@ -683,29 +1018,54 @@
                 <li>HTML/CSS/JS</li>
               </ul>
             </div>
-            <div class="dash-mock" aria-hidden="true">
-              <div class="dash-mock-head">
-                <span class="dash-live"><span class="pulse-dot pulse-dot-red"></span>En vivo</span>
-                <span class="dash-mock-title">Reportes de emergencia</span>
+            <div class="dash-wrap" aria-hidden="true">
+              <svg class="dash-scene" viewBox="0 0 500 400" preserveAspectRatio="none"><defs><radialGradient id="dash-sceneG0" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#10b981" stop-opacity="0.5"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient><radialGradient id="dash-sceneG1" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0.4"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient><radialGradient id="dash-sceneG2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ef4444" stop-opacity="0.22"/><stop offset="1" stop-color="#ef4444" stop-opacity="0"/></radialGradient></defs><ellipse cx="200" cy="180" rx="240" ry="180" fill="url(#dash-sceneG0)"/><ellipse cx="380" cy="300" rx="200" ry="150" fill="url(#dash-sceneG1)"/><ellipse cx="110" cy="330" rx="150" ry="100" fill="url(#dash-sceneG2)"/><g fill="none" stroke="#a5b4fc" stroke-opacity=".18" stroke-dasharray="4 8"><ellipse cx="250" cy="200" rx="235" ry="120" transform="rotate(-12 250 200)"/></g><g fill="#e0e7ff" fill-opacity=".45"><circle cx="300" cy="24" r="1.3"/><circle cx="255" cy="303" r="1"/><circle cx="113" cy="244" r="1.3"/><circle cx="429" cy="150" r="1.7"/><circle cx="423" cy="90" r="1"/><circle cx="274" cy="258" r="1.3"/><circle cx="46" cy="135" r="1.7"/><circle cx="192" cy="30" r="1.3"/><circle cx="448" cy="79" r="1.7"/><circle cx="189" cy="203" r="1.3"/><circle cx="153" cy="353" r="1.3"/><circle cx="241" cy="97" r="1.7"/><circle cx="163" cy="346" r="1.3"/><circle cx="76" cy="241" r="1"/><circle cx="233" cy="322" r="1.3"/><circle cx="30" cy="306" r="1"/><circle cx="128" cy="76" r="1"/><circle cx="489" cy="163" r="1.7"/><circle cx="195" cy="130" r="1.3"/><circle cx="349" cy="289" r="1.3"/><circle cx="231" cy="248" r="1"/><circle cx="342" cy="307" r="1.3"/></g></svg>
+              <div class="dash-mock">
+                <div class="dash-mock-head">
+                  <span class="dash-live"><span class="pulse-dot pulse-dot-red"></span>En vivo</span>
+                  <span class="dash-mock-title">Reportes de emergencia</span>
+                  <span class="dash-stream"><i></i><i></i><i></i>Kafka</span>
+                </div>
+                <div class="dash-kpis">
+                  <div style="--k: 96, 165, 250"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"/><path d="M14 2v6h6"/></svg>Reportes</small><strong>1,284</strong><em>+12%</em></div>
+                  <div style="--k: 52, 211, 153"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Atendidos</small><strong>96%</strong><em>+3%</em></div>
+                  <div style="--k: 251, 191, 36"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Respuesta</small><strong>4.2m</strong><em class="is-down">−18%</em></div>
+                </div>
+                <div class="dash-chart">
+                  <span style="--h: 40%"></span><span style="--h: 65%"></span><span style="--h: 50%"></span><span style="--h: 80%"></span><span style="--h: 55%"></span><span style="--h: 90%"></span><span style="--h: 70%"></span><span style="--h: 60%"></span><span style="--h: 85%"></span><span style="--h: 45%"></span><span style="--h: 75%"></span><span style="--h: 95%"></span>
+                  <svg class="dash-line" viewBox="0 0 120 100" preserveAspectRatio="none"><polyline points="5,63.2 15,40.2 25,54.0 35,26.4 45,49.4 55,17.2 65,35.6 75,44.8 85,21.8 95,58.6 105,31.0 115,12.6"/></svg>
+                  <span class="dash-tip">Pico · 18:00</span>
+                </div>
+                <div class="dash-rows">
+                  <div><span class="dash-tag dash-tag-red">Alta</span><span class="dash-row-text">Incendio · Zona Centro</span><small>hace 2 min</small></div>
+                  <div><span class="dash-tag dash-tag-amber">Media</span><span class="dash-row-text">Accidente vial · Av. Principal</span><small>hace 5 min</small></div>
+                  <div><span class="dash-tag dash-tag-green">Baja</span><span class="dash-row-text">Fuga de agua · Col. Norte</span><small>hace 9 min</small></div>
+                </div>
               </div>
-              <div class="dash-kpis">
-                <div><small>Reportes</small><strong>1,284</strong></div>
-                <div><small>Atendidos</small><strong>96%</strong></div>
-                <div><small>Respuesta</small><strong>4.2m</strong></div>
-              </div>
-              <div class="dash-chart">
-                <span style="--h: 40%"></span><span style="--h: 65%"></span><span style="--h: 50%"></span><span style="--h: 80%"></span><span style="--h: 55%"></span><span style="--h: 90%"></span><span style="--h: 70%"></span><span style="--h: 60%"></span><span style="--h: 85%"></span><span style="--h: 45%"></span><span style="--h: 75%"></span><span style="--h: 95%"></span>
-              </div>
-              <div class="dash-rows">
-                <div><span class="dash-tag dash-tag-red">Alta</span><span class="code-line" style="width: 60%"></span></div>
-                <div><span class="dash-tag dash-tag-amber">Media</span><span class="code-line" style="width: 45%"></span></div>
-                <div><span class="dash-tag dash-tag-green">Baja</span><span class="code-line" style="width: 52%"></span></div>
+              <div class="float-card dash-toast">
+                <span class="float-card-icon dash-toast-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                </span>
+                <span><strong>Nuevo reporte</strong><small>Prioridad alta · asignado</small></span>
               </div>
             </div>
           </article>
 
-          <article class="card spot project-card reveal" style="--tint: 249, 115, 22">
-            <div class="project-card-head">
+          <article class="card spot media-card project-card reveal" style="--tint: 249, 115, 22">
+            <figure class="service-media" aria-hidden="true">
+              <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="pfLengGlow" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#f97316" stop-opacity=".42"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="pfLengWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1f0c"/><stop offset="1" stop-color="#170b04"/></linearGradient>
+                  <filter id="pfLengBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+                  <pattern id="pfLengDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#fdba74" fill-opacity=".16"/></pattern>
+                </defs>
+                <rect width="640" height="360" fill="url(#pfLengDots)"/>
+                <ellipse cx="320" cy="151.2" rx="307.2" ry="180" fill="url(#pfLengGlow)"/>
+<g class="sm-float" style="--fd: 8s; --fdl: -3s"><rect x="70" y="64" width="100" height="62" rx="10" fill="url(#pfLengWin)" stroke="#fdba74" stroke-opacity=".45"/><rect x="80" y="74" width="34" height="26" rx="6" fill="#f97316" fill-opacity=".3"/><path d="M122 81h36" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="5" stroke-linecap="round"/><path d="M122 93h24" stroke="#94a3b8" stroke-opacity="0.4" stroke-width="5" stroke-linecap="round"/><path d="M80 112h70" stroke="#94a3b8" stroke-opacity="0.3" stroke-width="5" stroke-linecap="round"/><rect x="70" y="144" width="100" height="62" rx="10" fill="url(#pfLengWin)" stroke="#fdba74" stroke-opacity=".45"/><rect x="80" y="154" width="34" height="26" rx="6" fill="#f97316" fill-opacity=".3"/><path d="M122 161h36" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="5" stroke-linecap="round"/><path d="M122 173h24" stroke="#94a3b8" stroke-opacity="0.4" stroke-width="5" stroke-linecap="round"/><path d="M80 192h70" stroke="#94a3b8" stroke-opacity="0.3" stroke-width="5" stroke-linecap="round"/></g><g class="sm-float" style="--fd: 7s; --fdl: 0s"><rect x="196" y="34" width="248" height="214" rx="14" fill="#f97316" fill-opacity=".25" filter="url(#pfLengBlur)"/><rect x="196" y="34" width="248" height="214" rx="14" fill="url(#pfLengWin)" stroke="#fdba74" stroke-opacity=".55"/><rect x="210" y="48" width="220" height="118" rx="10" fill="#f97316" fill-opacity=".16"/><path d="M222 150h196" stroke="#fdba74" stroke-opacity=".25" stroke-width="2"/><g transform="translate(262 38) scale(5)" fill="none" stroke="#fdba74" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></g><path d="M212 190h120" stroke="#e2e8f0" stroke-opacity="0.75" stroke-width="7" stroke-linecap="round"/><path d="M212 212h80" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round"/><rect x="352" y="180" width="78" height="30" rx="15" fill="#22c55e" fill-opacity=".2" stroke="#4ade80" stroke-opacity=".6"/><text x="391" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#86efac">$</text></g><g class="sm-float" style="--fd: 6.5s; --fdl: -5s"><path d="M478 70h70l26 26-26 26h-70a10 10 0 0 1-10-10V80a10 10 0 0 1 10-10z" fill="url(#pfLengWin)" stroke="#fdba74" stroke-opacity=".7"/><circle cx="548" cy="96" r="5" fill="none" stroke="#fdba74" stroke-width="2"/><text x="506" y="103" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="500" fill="#fdba74">$</text><rect x="470" y="150" width="112" height="36" rx="18" fill="#0f1a10" stroke="#4ade80" stroke-opacity=".55"/><g transform="translate(482 158) scale(0.85)" fill="none" stroke="#86efac" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g><path d="M510 168h56" stroke="#bbf7d0" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round"/></g>
+              </svg>
+            </figure>
+            <div class="service-card-top">
               <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg></span>
               <a href="https://github.com/JoseAlbertoPT/ProyectoLengendany" target="_blank" rel="noopener" class="project-link" aria-label="Ver código de Lengendany en GitHub">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
@@ -721,8 +1081,21 @@
             </ul>
           </article>
 
-          <article class="card spot project-card reveal reveal-delay-1" style="--tint: 99, 102, 241">
-            <div class="project-card-head">
+          <article class="card spot media-card project-card reveal reveal-delay-1" style="--tint: 99, 102, 241">
+            <figure class="service-media" aria-hidden="true">
+              <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="pfSolarGlow" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#6366f1" stop-opacity=".42"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="pfSolarWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a45"/><stop offset="1" stop-color="#080a1e"/></linearGradient>
+                  <filter id="pfSolarBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+                  <pattern id="pfSolarDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#a5b4fc" fill-opacity=".16"/></pattern>
+                </defs>
+                <rect width="640" height="360" fill="url(#pfSolarDots)"/>
+                <ellipse cx="320" cy="151.2" rx="307.2" ry="180" fill="url(#pfSolarGlow)"/>
+<g fill="#e0e7ff" fill-opacity=".7"><circle cx="341" cy="85" r="1.3"/><circle cx="59" cy="45" r="1.7"/><circle cx="106" cy="195" r="1.7"/><circle cx="69" cy="267" r="1"/><circle cx="48" cy="52" r="1.3"/><circle cx="438" cy="43" r="1"/><circle cx="102" cy="290" r="1.3"/><circle cx="70" cy="297" r="1"/><circle cx="238" cy="39" r="1.7"/><circle cx="609" cy="211" r="1"/><circle cx="236" cy="31" r="1.7"/><circle cx="146" cy="156" r="1.3"/><circle cx="157" cy="284" r="1"/><circle cx="594" cy="165" r="1.7"/><circle cx="195" cy="60" r="1.7"/><circle cx="594" cy="104" r="1.3"/><circle cx="109" cy="288" r="1.7"/><circle cx="74" cy="296" r="1"/><circle cx="220" cy="262" r="1.7"/><circle cx="554" cy="226" r="1.3"/><circle cx="486" cy="240" r="1.3"/><circle cx="316" cy="135" r="1"/><circle cx="259" cy="49" r="1.7"/><circle cx="317" cy="276" r="1.3"/><circle cx="361" cy="237" r="1.3"/><circle cx="84" cy="68" r="1.7"/><circle cx="438" cy="92" r="1.3"/><circle cx="165" cy="258" r="1.3"/><circle cx="50" cy="47" r="1.7"/><circle cx="596" cy="168" r="1.3"/><circle cx="368" cy="262" r="1.7"/><circle cx="477" cy="43" r="1"/><circle cx="286" cy="250" r="1.7"/><circle cx="76" cy="39" r="1.7"/><circle cx="327" cy="236" r="1.3"/><circle cx="405" cy="185" r="1"/><circle cx="482" cy="189" r="1"/><circle cx="129" cy="260" r="1"/></g><g fill="none" stroke="#a5b4fc" stroke-opacity=".28" stroke-width="1.2"><ellipse cx="320" cy="150" rx="62" ry="21.1"/><ellipse cx="320" cy="150" rx="98" ry="33.3"/><ellipse cx="320" cy="150" rx="138" ry="46.9"/><ellipse cx="320" cy="150" rx="180" ry="61.2"/><ellipse cx="320" cy="150" rx="228" ry="77.5"/><ellipse cx="320" cy="150" rx="280" ry="95.2"/></g><radialGradient id="pfSolarSun" cx="40%" cy="38%" r="65%"><stop offset="0" stop-color="#fef3c7"/><stop offset=".45" stop-color="#fbbf24"/><stop offset="1" stop-color="#ea580c"/></radialGradient><circle cx="320" cy="150" r="52" fill="#f59e0b" fill-opacity=".55" filter="url(#pfSolarBlur)"/><circle cx="320" cy="150" r="34" fill="url(#pfSolarSun)"/><g class="sm-float" style="--fd: 6s; --fdl: 0s"><circle cx="261.7" cy="142.8" r="6" fill="#a8a29e"/><circle cx="259.6" cy="140.7" r="2.7" fill="#fff" fill-opacity=".25"/></g><g class="sm-float" style="--fd: 7s; --fdl: -1s"><circle cx="395.1" cy="128.6" r="9" fill="#fbbf24"/><circle cx="391.9" cy="125.4" r="4.0" fill="#fff" fill-opacity=".25"/></g><g class="sm-float" style="--fd: 8s; --fdl: -2s"><circle cx="433.0" cy="176.9" r="10" fill="#60a5fa"/><circle cx="429.5" cy="173.4" r="4.5" fill="#fff" fill-opacity=".25"/></g><g class="sm-float" style="--fd: 9s; --fdl: -3s"><circle cx="172.6" cy="185.1" r="8" fill="#f87171"/><circle cx="169.8" cy="182.3" r="3.6" fill="#fff" fill-opacity=".25"/></g><g class="sm-float" style="--fd: 10s; --fdl: -4s"><circle cx="261.0" cy="75.1" r="17" fill="#d6a46c"/><circle cx="255.0" cy="69.2" r="7.7" fill="#fff" fill-opacity=".25"/></g><g class="sm-float" style="--fd: 11s; --fdl: -5s"><circle cx="590.5" cy="174.6" r="14" fill="#fde68a"/><circle cx="585.6" cy="169.7" r="6.3" fill="#fff" fill-opacity=".25"/><ellipse cx="590.5" cy="174.6" rx="26.6" ry="7.7" fill="none" stroke="#fde68a" stroke-opacity=".8" stroke-width="2.5" transform="rotate(-18 590.5 174.6)"/></g>
+              </svg>
+            </figure>
+            <div class="service-card-top">
               <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
               <a href="https://github.com/JoseAlbertoPT/-Sistema-Solar-Interactivo-Unity" target="_blank" rel="noopener" class="project-link" aria-label="Ver código de Sistema Solar Interactivo en GitHub">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
@@ -737,8 +1110,21 @@
             </ul>
           </article>
 
-          <article class="card spot project-card reveal reveal-delay-2" style="--tint: 20, 184, 166">
-            <div class="project-card-head">
+          <article class="card spot media-card project-card reveal reveal-delay-2" style="--tint: 20, 184, 166">
+            <figure class="service-media" aria-hidden="true">
+              <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="pfCasGlow" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#14b8a6" stop-opacity=".42"/><stop offset="1" stop-color="#14b8a6" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="pfCasWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3a35"/><stop offset="1" stop-color="#051a17"/></linearGradient>
+                  <filter id="pfCasBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+                  <pattern id="pfCasDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#5eead4" fill-opacity=".16"/></pattern>
+                </defs>
+                <rect width="640" height="360" fill="url(#pfCasDots)"/>
+                <ellipse cx="320" cy="151.2" rx="307.2" ry="180" fill="url(#pfCasGlow)"/>
+<g class="sm-float" style="--fd: 6s; --fdl: -2s"><path d="M120 54c14 10 28 14 42 14v44c0 32-22 48-42 56-20-8-42-24-42-56V68c14 0 28-4 42-14z" fill="#14b8a6" fill-opacity=".35" filter="url(#pfCasBlur)"/><path d="M120 54c14 10 28 14 42 14v44c0 32-22 48-42 56-20-8-42-24-42-56V68c14 0 28-4 42-14z" fill="url(#pfCasWin)" stroke="#5eead4" stroke-opacity=".8" stroke-width="1.5"/><rect x="104" y="104" width="32" height="26" rx="5" fill="#5eead4" fill-opacity=".85"/><path d="M110 104v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#5eead4" stroke-width="4"/><circle cx="120" cy="116" r="3.5" fill="#06201c"/></g><g class="sm-float" style="--fd: 7s; --fdl: 0s"><rect x="232" y="34" width="176" height="208" rx="14" fill="#14b8a6" fill-opacity=".2" filter="url(#pfCasBlur)"/><rect x="232" y="34" width="176" height="48" rx="12" fill="url(#pfCasWin)" stroke="#e2e8f0" stroke-opacity=".7"/><rect x="246" y="48" width="20" height="20" rx="6" fill="#e2e8f0" fill-opacity=".85"/><text x="278" y="64" font-family="JetBrains Mono, monospace" font-size="15" font-weight="500" fill="#e2e8f0">Next.js</text><rect x="232" y="114" width="176" height="48" rx="12" fill="url(#pfCasWin)" stroke="#f43f5e" stroke-opacity=".7"/><rect x="246" y="128" width="20" height="20" rx="6" fill="#f43f5e" fill-opacity=".85"/><text x="278" y="144" font-family="JetBrains Mono, monospace" font-size="15" font-weight="500" fill="#e2e8f0">NestJS</text><rect x="232" y="194" width="176" height="48" rx="12" fill="url(#pfCasWin)" stroke="#5eead4" stroke-opacity=".7"/><rect x="246" y="208" width="20" height="20" rx="6" fill="#5eead4" fill-opacity=".85"/><text x="278" y="224" font-family="JetBrains Mono, monospace" font-size="15" font-weight="500" fill="#e2e8f0">Base de datos</text><g stroke="#5eead4" stroke-opacity=".55" stroke-width="2" stroke-dasharray="3 5"><path d="M320 82v32"/><path d="M320 162v32"/></g><g fill="#5eead4"><circle cx="320" cy="98" r="3.5"/><circle cx="320" cy="178" r="3.5"/></g></g><g class="sm-float" style="--fd: 8s; --fdl: -4s"><rect x="470" y="50" width="52" height="52" rx="12" fill="url(#pfCasWin)" stroke="#5eead4" stroke-opacity="0.7"/><path d="M484 76h24" stroke="#5eead4" stroke-opacity="0.7" stroke-width="6" stroke-linecap="round"/><rect x="532" y="50" width="52" height="52" rx="12" fill="url(#pfCasWin)" stroke="#5eead4" stroke-opacity="0.45"/><path d="M546 76h24" stroke="#5eead4" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round"/><rect x="470" y="112" width="52" height="52" rx="12" fill="url(#pfCasWin)" stroke="#5eead4" stroke-opacity="0.45"/><path d="M484 138h24" stroke="#5eead4" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round"/><rect x="532" y="112" width="52" height="52" rx="12" fill="url(#pfCasWin)" stroke="#5eead4" stroke-opacity="0.7"/><path d="M546 138h24" stroke="#5eead4" stroke-opacity="0.7" stroke-width="6" stroke-linecap="round"/><rect x="452" y="190" width="152" height="38" rx="10" fill="#06201c" stroke="#5eead4" stroke-opacity=".55"/><text x="466" y="214" font-family="JetBrains Mono, monospace" font-size="13.5" fill="#cbd5e1"><tspan fill="#5eead4">$</tspan> ./setup.sh</text></g>
+              </svg>
+            </figure>
+            <div class="service-card-top">
               <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/></svg></span>
               <a href="https://github.com/JoseAlbertoPT/Cas" target="_blank" rel="noopener" class="project-link" aria-label="Ver código de Cas en GitHub">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
@@ -754,8 +1140,21 @@
             </ul>
           </article>
 
-          <article class="card spot project-card reveal reveal-delay-3" style="--tint: 236, 72, 153">
-            <div class="project-card-head">
+          <article class="card spot media-card project-card reveal reveal-delay-3" style="--tint: 236, 72, 153">
+            <figure class="service-media" aria-hidden="true">
+              <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="pfServGlow" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#ec4899" stop-opacity=".42"/><stop offset="1" stop-color="#ec4899" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="pfServWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0f2a"/><stop offset="1" stop-color="#170612"/></linearGradient>
+                  <filter id="pfServBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+                  <pattern id="pfServDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#f9a8d4" fill-opacity=".16"/></pattern>
+                </defs>
+                <rect width="640" height="360" fill="url(#pfServDots)"/>
+                <ellipse cx="320" cy="151.2" rx="307.2" ry="180" fill="url(#pfServGlow)"/>
+<defs><linearGradient id="pfServBrand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#60a5fa"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#f0abfc"/></linearGradient></defs><g class="sm-float" style="--fd: 6s; --fdl: -3s"><circle cx="92" cy="178" r="34" fill="#a855f7" fill-opacity=".5" filter="url(#pfServBlur)"/><circle cx="92" cy="178" r="26" fill="url(#pfServBrand)"/><path d="M80 170h24a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H92l-7 5v-5h-5a4 4 0 0 1-4-4v-10a4 4 0 0 1 4-4z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><text x="92" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="30" font-weight="500" fill="#f9a8d4" fill-opacity=".8">&lt;/&gt;</text></g><g class="sm-float" style="--fd: 7s; --fdl: 0s"><rect x="140" y="32" width="310" height="212" rx="14" fill="#ec4899" fill-opacity=".25" filter="url(#pfServBlur)"/><rect x="140" y="32" width="310" height="212" rx="14" fill="url(#pfServWin)" stroke="#f9a8d4" stroke-opacity=".55"/><path d="M140 46a14 14 0 0 1 14-14h282a14 14 0 0 1 14 14v10H140z" fill="#f9a8d4" fill-opacity=".1"/><circle cx="158" cy="45" r="4" fill="#f87171"/><circle cx="172" cy="45" r="4" fill="#fbbf24"/><circle cx="186" cy="45" r="4" fill="#34d399"/><rect x="158" y="70" width="16" height="16" rx="5" fill="url(#pfServBrand)"/><path d="M182 78h44" stroke="#e2e8f0" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round"/><path d="M300 78h22" stroke="#94a3b8" stroke-opacity="0.4" stroke-width="5" stroke-linecap="round"/><path d="M330 78h22" stroke="#94a3b8" stroke-opacity="0.4" stroke-width="5" stroke-linecap="round"/><path d="M360 78h22" stroke="#94a3b8" stroke-opacity="0.4" stroke-width="5" stroke-linecap="round"/><rect x="394" y="70" width="40" height="16" rx="8" fill="url(#pfServBrand)"/><path d="M160 112h150" stroke="#e2e8f0" stroke-opacity="0.9" stroke-width="12" stroke-linecap="round"/><rect x="160" y="128" width="120" height="12" rx="6" fill="url(#pfServBrand)"/><path d="M160 156h170" stroke="#94a3b8" stroke-opacity="0.4" stroke-width="5" stroke-linecap="round"/><rect x="160" y="170" width="62" height="20" rx="10" fill="url(#pfServBrand)"/><rect x="160" y="202" width="86" height="30" rx="8" fill="#ffffff" fill-opacity=".05" stroke="#f9a8d4" stroke-opacity=".25"/><rect x="252" y="202" width="86" height="30" rx="8" fill="#ffffff" fill-opacity=".05" stroke="#f9a8d4" stroke-opacity=".25"/><rect x="344" y="202" width="86" height="30" rx="8" fill="#ffffff" fill-opacity=".05" stroke="#f9a8d4" stroke-opacity=".25"/><rect x="352" y="104" width="80" height="66" rx="10" fill="#0d0a1c" stroke="#a78bfa" stroke-opacity=".5"/><path d="M364 122h40" stroke="#a78bfa" stroke-opacity="0.8" stroke-width="5" stroke-linecap="round"/><path d="M372 136h48" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round"/><path d="M372 150h30" stroke="#f0abfc" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round"/></g><g class="sm-float" style="--fd: 8s; --fdl: -5s"><rect x="476" y="70" width="96" height="176" rx="18" fill="#ec4899" fill-opacity=".25" filter="url(#pfServBlur)"/><rect x="476" y="70" width="96" height="176" rx="18" fill="url(#pfServWin)" stroke="#f9a8d4" stroke-opacity=".55"/><rect x="508" y="80" width="32" height="6" rx="3" fill="#f9a8d4" fill-opacity=".3"/><path d="M490 106h56" stroke="#e2e8f0" stroke-opacity="0.9" stroke-width="8" stroke-linecap="round"/><rect x="490" y="118" width="44" height="8" rx="4" fill="url(#pfServBrand)"/><path d="M490 138h62" stroke="#94a3b8" stroke-opacity="0.4" stroke-width="4" stroke-linecap="round"/><rect x="490" y="148" width="38" height="14" rx="7" fill="url(#pfServBrand)"/><rect x="490" y="172" width="68" height="24" rx="6" fill="#ffffff" fill-opacity=".05" stroke="#f9a8d4" stroke-opacity=".25"/><rect x="490" y="202" width="68" height="24" rx="6" fill="#ffffff" fill-opacity=".05" stroke="#f9a8d4" stroke-opacity=".25"/></g>
+              </svg>
+            </figure>
+            <div class="service-card-top">
               <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span>
               <a href="https://github.com/JoseAlbertoPT/Servicios-web" target="_blank" rel="noopener" class="project-link" aria-label="Ver código de Servicios-web en GitHub">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
@@ -788,28 +1187,73 @@
           <p class="contact-subtitle">Elige el canal que prefieras y conversemos sobre lo que necesitas construir.</p>
 
           <div class="connect-grid">
-            <a class="connect-card" data-contact="whatsapp" href="https://wa.me/527774524946" target="_blank" rel="noopener" style="--tint: 34, 197, 94">
-              <span class="icon-box">
+            <a class="connect-card media-card" data-contact="whatsapp" href="https://wa.me/527774524946" target="_blank" rel="noopener" style="--tint: 34, 197, 94">
+              <figure class="service-media connect-media" aria-hidden="true">
+              <svg viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="ctWaGlow" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#22c55e" stop-opacity=".42"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="ctWaWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3a22"/><stop offset="1" stop-color="#06180e"/></linearGradient>
+                  <filter id="ctWaBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+                  <pattern id="ctWaDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#86efac" fill-opacity=".16"/></pattern>
+                </defs>
+                <rect width="480" height="240" fill="url(#ctWaDots)"/>
+                <ellipse cx="240" cy="100.8" rx="230.4" ry="120" fill="url(#ctWaGlow)"/>
+<g class="sm-float" style="--fd: 7s; --fdl: 0s"><path d="M64 28h170a14 14 0 0 1 14 14v18a14 14 0 0 1-14 14H64l-12 8V42a14 14 0 0 1 12-14z" fill="url(#ctWaWin)" stroke="#86efac" stroke-opacity=".45"/><path d="M72 46h120" stroke="#e2e8f0" stroke-opacity="0.65" stroke-width="6" stroke-linecap="round"/><path d="M72 60h80" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round"/></g><g class="sm-float" style="--fd: 8s; --fdl: -3s"><path d="M234 88h196l-12 10v16a14 14 0 0 1-14 14H234a14 14 0 0 1-14-14v-12a14 14 0 0 1 14-14z" fill="#22c55e" fill-opacity=".32" stroke="#86efac" stroke-opacity=".6"/><path d="M238 104h130" stroke="#f0fdf4" stroke-opacity="0.8" stroke-width="6" stroke-linecap="round"/><path d="M238 117h90" stroke="#dcfce7" stroke-opacity="0.55" stroke-width="5" stroke-linecap="round"/><g transform="translate(376 106) scale(0.9)" fill="none" stroke="#7dd3fc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12l4 4 8-9"/><path d="M10 15l1 1 8-9"/></g></g><g class="sm-float" style="--fd: 6s; --fdl: -1s"><rect x="56" y="144" width="88" height="36" rx="18" fill="url(#ctWaWin)" stroke="#86efac" stroke-opacity=".45"/><circle class="sm-blink" style="animation-delay: 0s" cx="82" cy="162" r="5" fill="#86efac"/><circle class="sm-blink" style="animation-delay: 0.25s" cx="100" cy="162" r="5" fill="#86efac"/><circle class="sm-blink" style="animation-delay: 0.5s" cx="118" cy="162" r="5" fill="#86efac"/></g><g class="sm-float" style="--fd: 6.5s; --fdl: -4s"><rect x="366" y="18" width="58" height="58" rx="16" fill="#22c55e" fill-opacity=".4" filter="url(#ctWaBlur)"/><rect x="366" y="18" width="58" height="58" rx="16" fill="url(#ctWaWin)" stroke="#86efac" stroke-opacity=".7"/><g transform="translate(381 33) scale(1.2)" fill="none" stroke="#86efac" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></g></g>
+              </svg>
+            </figure>
+              <span class="service-card-top">
+                <span class="icon-box">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.33 4.97L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.2 8.2 0 0 1-1.26-4.35c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.55-3.7 8.21-8.24 8.21Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.36-.77-1.86-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.4 1.02 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
               </span>
+                <svg class="connect-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
               <span class="connect-card-text"><strong>WhatsApp</strong><small>(+52) 777 452 4946</small></span>
-              <svg class="connect-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
             </a>
 
-            <a class="connect-card" data-contact="email" href="mailto:albertprztrrs@gmail.com" style="--tint: 99, 102, 241">
-              <span class="icon-box">
+            <a class="connect-card media-card" data-contact="email" href="mailto:albertprztrrs@gmail.com" style="--tint: 99, 102, 241">
+              <figure class="service-media connect-media" aria-hidden="true">
+              <svg viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="ctMailGlow" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#6366f1" stop-opacity=".42"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="ctMailWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a45"/><stop offset="1" stop-color="#080a1e"/></linearGradient>
+                  <filter id="ctMailBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+                  <pattern id="ctMailDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#a5b4fc" fill-opacity=".16"/></pattern>
+                </defs>
+                <rect width="480" height="240" fill="url(#ctMailDots)"/>
+                <ellipse cx="240" cy="100.8" rx="230.4" ry="120" fill="url(#ctMailGlow)"/>
+<rect x="150" y="62" width="180" height="118" rx="12" fill="#6366f1" fill-opacity=".35" filter="url(#ctMailBlur)"/><rect x="150" y="62" width="180" height="118" rx="12" fill="#0d0f2a" stroke="#a5b4fc" stroke-opacity=".6"/><g class="sm-float" style="--fd: 5s; --fdl: 0s"><rect x="170" y="28" width="140" height="104" rx="8" fill="#e0e7ff" fill-opacity=".92"/><path d="M188 50h70" stroke="#6366f1" stroke-opacity="0.9" stroke-width="6" stroke-linecap="round"/><path d="M188 68h104" stroke="#94a3b8" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round"/><path d="M188 82h90" stroke="#94a3b8" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round"/><path d="M188 96h100" stroke="#94a3b8" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round"/></g><path d="M150 84l90 56 90-56v84a12 12 0 0 1-12 12H162a12 12 0 0 1-12-12z" fill="url(#ctMailWin)" stroke="#a5b4fc" stroke-opacity=".6"/><path d="M150 180l70-50M330 180l-70-50" stroke="#a5b4fc" stroke-opacity=".3" stroke-width="1.5"/><circle cx="330" cy="64" r="15" fill="#ef4444" stroke="#0d0f2a" stroke-width="3"/><text x="330" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="500" fill="#fff">1</text><g class="sm-float" style="--fd: 6s; --fdl: -2s"><g transform="translate(56 54) scale(2.2)" fill="none" stroke="#a5b4fc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></g></g><g class="sm-float" style="--fd: 7s; --fdl: -4s"><g transform="translate(384 118) scale(1.6)" fill="none" stroke="#c4b5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></g></g><g fill="none" stroke="#a5b4fc" stroke-opacity=".3" stroke-dasharray="3 6" stroke-width="1.5"><path d="M110 96c20 20 30 10 40 14"/><path d="M380 140c-20 10-30 0-46 6"/></g>
+              </svg>
+            </figure>
+              <span class="service-card-top">
+                <span class="icon-box">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
               </span>
+                <svg class="connect-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
               <span class="connect-card-text"><strong>Correo</strong><small>albertprztrrs@gmail.com</small></span>
-              <svg class="connect-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
             </a>
 
-            <a class="connect-card" href="https://github.com/JoseAlbertoPT" target="_blank" rel="noopener" style="--tint: 148, 163, 184">
-              <span class="icon-box">
+            <a class="connect-card media-card" href="https://github.com/JoseAlbertoPT" target="_blank" rel="noopener" style="--tint: 148, 163, 184">
+              <figure class="service-media connect-media" aria-hidden="true">
+              <svg viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="ctGhGlow" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#94a3b8" stop-opacity=".42"/><stop offset="1" stop-color="#94a3b8" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="ctGhWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2535"/><stop offset="1" stop-color="#0b0e16"/></linearGradient>
+                  <filter id="ctGhBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+                  <pattern id="ctGhDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#e2e8f0" fill-opacity=".16"/></pattern>
+                </defs>
+                <rect width="480" height="240" fill="url(#ctGhDots)"/>
+                <ellipse cx="240" cy="100.8" rx="230.4" ry="120" fill="url(#ctGhGlow)"/>
+<g class="sm-float" style="--fd: 7s; --fdl: 0s"><rect x="38" y="22" width="404" height="160" rx="14" fill="#0b0e16" fill-opacity=".7" stroke="#e2e8f0" stroke-opacity=".25"/><rect x="51" y="36" width="16" height="16" rx="4" fill="#14532d"/><rect x="51" y="57" width="16" height="16" rx="4" fill="#166534"/><rect x="51" y="78" width="16" height="16" rx="4" fill="#4ade80"/><rect x="51" y="99" width="16" height="16" rx="4" fill="#14532d"/><rect x="51" y="120" width="16" height="16" rx="4" fill="#14532d"/><rect x="72" y="36" width="16" height="16" rx="4" fill="#166534"/><rect x="72" y="57" width="16" height="16" rx="4" fill="#1e293b"/><rect x="72" y="78" width="16" height="16" rx="4" fill="#14532d"/><rect x="72" y="99" width="16" height="16" rx="4" fill="#166534"/><rect x="72" y="120" width="16" height="16" rx="4" fill="#22c55e"/><rect x="93" y="36" width="16" height="16" rx="4" fill="#1e293b"/><rect x="93" y="57" width="16" height="16" rx="4" fill="#14532d"/><rect x="93" y="78" width="16" height="16" rx="4" fill="#1e293b"/><rect x="93" y="99" width="16" height="16" rx="4" fill="#22c55e"/><rect x="93" y="120" width="16" height="16" rx="4" fill="#166534"/><rect x="114" y="36" width="16" height="16" rx="4" fill="#1e293b"/><rect x="114" y="57" width="16" height="16" rx="4" fill="#4ade80"/><rect x="114" y="78" width="16" height="16" rx="4" fill="#4ade80"/><rect x="114" y="99" width="16" height="16" rx="4" fill="#166534"/><rect x="114" y="120" width="16" height="16" rx="4" fill="#166534"/><rect x="135" y="36" width="16" height="16" rx="4" fill="#1e293b"/><rect x="135" y="57" width="16" height="16" rx="4" fill="#1e293b"/><rect x="135" y="78" width="16" height="16" rx="4" fill="#14532d"/><rect x="135" y="99" width="16" height="16" rx="4" fill="#1e293b"/><rect x="135" y="120" width="16" height="16" rx="4" fill="#1e293b"/><rect x="156" y="36" width="16" height="16" rx="4" fill="#1e293b"/><rect x="156" y="57" width="16" height="16" rx="4" fill="#1e293b"/><rect x="156" y="78" width="16" height="16" rx="4" fill="#14532d"/><rect x="156" y="99" width="16" height="16" rx="4" fill="#14532d"/><rect x="156" y="120" width="16" height="16" rx="4" fill="#22c55e"/><rect x="177" y="36" width="16" height="16" rx="4" fill="#14532d"/><rect x="177" y="57" width="16" height="16" rx="4" fill="#166534"/><rect x="177" y="78" width="16" height="16" rx="4" fill="#14532d"/><rect x="177" y="99" width="16" height="16" rx="4" fill="#166534"/><rect x="177" y="120" width="16" height="16" rx="4" fill="#14532d"/><rect x="198" y="36" width="16" height="16" rx="4" fill="#14532d"/><rect x="198" y="57" width="16" height="16" rx="4" fill="#4ade80"/><rect x="198" y="78" width="16" height="16" rx="4" fill="#4ade80"/><rect x="198" y="99" width="16" height="16" rx="4" fill="#22c55e"/><rect x="198" y="120" width="16" height="16" rx="4" fill="#166534"/><rect x="219" y="36" width="16" height="16" rx="4" fill="#14532d"/><rect x="219" y="57" width="16" height="16" rx="4" fill="#1e293b"/><rect x="219" y="78" width="16" height="16" rx="4" fill="#14532d"/><rect x="219" y="99" width="16" height="16" rx="4" fill="#1e293b"/><rect x="219" y="120" width="16" height="16" rx="4" fill="#22c55e"/><rect x="240" y="36" width="16" height="16" rx="4" fill="#14532d"/><rect x="240" y="57" width="16" height="16" rx="4" fill="#22c55e"/><rect x="240" y="78" width="16" height="16" rx="4" fill="#14532d"/><rect x="240" y="99" width="16" height="16" rx="4" fill="#4ade80"/><rect x="240" y="120" width="16" height="16" rx="4" fill="#22c55e"/><rect x="261" y="36" width="16" height="16" rx="4" fill="#1e293b"/><rect x="261" y="57" width="16" height="16" rx="4" fill="#1e293b"/><rect x="261" y="78" width="16" height="16" rx="4" fill="#4ade80"/><rect x="261" y="99" width="16" height="16" rx="4" fill="#14532d"/><rect x="261" y="120" width="16" height="16" rx="4" fill="#4ade80"/><rect x="282" y="36" width="16" height="16" rx="4" fill="#14532d"/><rect x="282" y="57" width="16" height="16" rx="4" fill="#1e293b"/><rect x="282" y="78" width="16" height="16" rx="4" fill="#166534"/><rect x="282" y="99" width="16" height="16" rx="4" fill="#22c55e"/><rect x="282" y="120" width="16" height="16" rx="4" fill="#1e293b"/><rect x="303" y="36" width="16" height="16" rx="4" fill="#1e293b"/><rect x="303" y="57" width="16" height="16" rx="4" fill="#14532d"/><rect x="303" y="78" width="16" height="16" rx="4" fill="#4ade80"/><rect x="303" y="99" width="16" height="16" rx="4" fill="#22c55e"/><rect x="303" y="120" width="16" height="16" rx="4" fill="#1e293b"/><rect x="324" y="36" width="16" height="16" rx="4" fill="#1e293b"/><rect x="324" y="57" width="16" height="16" rx="4" fill="#1e293b"/><rect x="324" y="78" width="16" height="16" rx="4" fill="#1e293b"/><rect x="324" y="99" width="16" height="16" rx="4" fill="#22c55e"/><rect x="324" y="120" width="16" height="16" rx="4" fill="#1e293b"/><rect x="345" y="36" width="16" height="16" rx="4" fill="#166534"/><rect x="345" y="57" width="16" height="16" rx="4" fill="#14532d"/><rect x="345" y="78" width="16" height="16" rx="4" fill="#1e293b"/><rect x="345" y="99" width="16" height="16" rx="4" fill="#22c55e"/><rect x="345" y="120" width="16" height="16" rx="4" fill="#1e293b"/><rect x="366" y="36" width="16" height="16" rx="4" fill="#166534"/><rect x="366" y="57" width="16" height="16" rx="4" fill="#1e293b"/><rect x="366" y="78" width="16" height="16" rx="4" fill="#14532d"/><rect x="366" y="99" width="16" height="16" rx="4" fill="#1e293b"/><rect x="366" y="120" width="16" height="16" rx="4" fill="#1e293b"/><rect x="387" y="36" width="16" height="16" rx="4" fill="#4ade80"/><rect x="387" y="57" width="16" height="16" rx="4" fill="#22c55e"/><rect x="387" y="78" width="16" height="16" rx="4" fill="#14532d"/><rect x="387" y="99" width="16" height="16" rx="4" fill="#22c55e"/><rect x="387" y="120" width="16" height="16" rx="4" fill="#1e293b"/><rect x="408" y="36" width="16" height="16" rx="4" fill="#14532d"/><rect x="408" y="57" width="16" height="16" rx="4" fill="#22c55e"/><rect x="408" y="78" width="16" height="16" rx="4" fill="#166534"/><rect x="408" y="99" width="16" height="16" rx="4" fill="#1e293b"/><rect x="408" y="120" width="16" height="16" rx="4" fill="#4ade80"/><text x="51" y="168" font-family="JetBrains Mono, monospace" font-size="12" fill="#94a3b8" fill-opacity=".8">commits</text><rect x="350" y="157" width="13" height="13" rx="3" fill="#1e293b"/><rect x="368" y="157" width="13" height="13" rx="3" fill="#14532d"/><rect x="386" y="157" width="13" height="13" rx="3" fill="#166534"/><rect x="404" y="157" width="13" height="13" rx="3" fill="#22c55e"/><rect x="422" y="157" width="13" height="13" rx="3" fill="#4ade80"/></g>
+              </svg>
+            </figure>
+              <span class="service-card-top">
+                <span class="icon-box">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
               </span>
+                <svg class="connect-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
               <span class="connect-card-text"><strong>GitHub</strong><small>Código y proyectos</small></span>
-              <svg class="connect-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
             </a>
           </div>
         </div>
@@ -936,7 +1380,7 @@
 
       <div class="chatbot-scroll" id="chatbotScroll">
         <div class="chatbot-welcome">
-          <p class="chatbot-welcome-title">¡Hola! <span aria-hidden="true">👋</span></p>
+          <p class="chatbot-welcome-title">¡Hola! <span aria-hidden="true"></span></p>
           <p class="chatbot-welcome-text">Soy el asistente virtual de Alberto. Elige un tema o escríbeme tu consulta.</p>
         </div>
 
@@ -1022,6 +1466,6 @@
     </button>
   </div>
 
-  <script src="js/main.js?v=16"></script>
+  <script src="js/main.js?v=21"></script>
 </body>
 </html>
