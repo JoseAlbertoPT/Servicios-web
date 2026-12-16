@@ -3027,6 +3027,854 @@ ol {
 }
 
 /* =========================================================
+   Rediseño v14: fondo animado del hero, imágenes de servicios
+   y acabados visuales (morado/azul)
+   ========================================================= */
+:root {
+  --color-bg: #07070d;
+  --glass: linear-gradient(180deg, rgba(139, 92, 246, 0.055), rgba(59, 130, 246, 0.015) 60%, rgba(255, 255, 255, 0.01));
+  --glow-violet: rgba(139, 92, 246, 0.45);
+}
+
+/* ---- Hero: fondo animado solo con CSS (transform/opacity) ---- */
+.hero {
+  isolation: isolate;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, #000 0%, #000 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 70%, transparent 100%);
+}
+
+/* Velo para que el texto siempre se lea */
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(7, 7, 13, 0.88) 0%, rgba(7, 7, 13, 0.55) 42%, rgba(7, 7, 13, 0.15) 75%, rgba(7, 7, 13, 0.35) 100%),
+    radial-gradient(ellipse 70% 60% at 30% 45%, rgba(7, 7, 13, 0.55), transparent 70%);
+}
+
+.hero-bg-aurora span {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  animation: aurora 18s ease-in-out infinite alternate;
+}
+
+.hero-bg-aurora span:nth-child(1) {
+  top: -20%;
+  left: 35%;
+  width: 70vw;
+  height: 70vw;
+  max-width: 900px;
+  max-height: 900px;
+  background: radial-gradient(closest-side, rgba(139, 92, 246, 0.32), transparent);
+}
+
+.hero-bg-aurora span:nth-child(2) {
+  top: 20%;
+  left: -10%;
+  width: 55vw;
+  height: 55vw;
+  max-width: 720px;
+  max-height: 720px;
+  background: radial-gradient(closest-side, rgba(59, 130, 246, 0.26), transparent);
+  animation-duration: 22s;
+  animation-delay: -6s;
+}
+
+.hero-bg-aurora span:nth-child(3) {
+  top: 35%;
+  right: -12%;
+  width: 45vw;
+  height: 45vw;
+  max-width: 600px;
+  max-height: 600px;
+  background: radial-gradient(closest-side, rgba(217, 70, 239, 0.16), transparent);
+  animation-duration: 16s;
+  animation-delay: -10s;
+}
+
+@keyframes aurora {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, 6%, 0) scale(1.08); }
+  100% { transform: translate3d(-5%, -3%, 0) scale(0.95); }
+}
+
+/* Piso en perspectiva que avanza en bucle de 8 s */
+.hero-bg-floor {
+  position: absolute;
+  left: -25%;
+  right: -25%;
+  bottom: -10%;
+  height: 60%;
+  overflow: hidden;
+  transform: perspective(520px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 55%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 55%);
+}
+
+.hero-bg-floor-grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -64px;
+  bottom: 0;
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(96, 165, 250, 0.2) 1px, transparent 1px);
+  background-size: 64px 64px;
+  will-change: transform;
+  animation: floor-move 8s linear infinite;
+}
+
+@keyframes floor-move {
+  to { transform: translate3d(0, 64px, 0); }
+}
+
+/* Ventanas, símbolos y chips flotando */
+.hero-bg-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.hb-item {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  opacity: 0.55;
+  will-change: transform;
+  animation: hb-float var(--d, 8s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes hb-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg) scale(var(--s, 1)); }
+  50% { transform: translate3d(10px, -22px, 0) rotate(2deg) scale(var(--s, 1)); }
+}
+
+.hb-win {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 190px;
+  padding: 10px 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(167, 139, 250, 0.24);
+  background: linear-gradient(180deg, rgba(36, 30, 72, 0.6), rgba(14, 16, 30, 0.45));
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.9), 0 0 40px -18px var(--glow-violet), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.hb-bar {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 4px;
+}
+
+.hb-bar i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.hb-win b,
+.hb-pill b {
+  display: block;
+  width: var(--w);
+  height: 6px;
+  border-radius: 6px;
+  background: rgba(203, 213, 225, 0.22);
+}
+
+.hb-win b.hb-accent { background: rgba(96, 165, 250, 0.7); }
+.hb-win b.hb-accent-2 { background: rgba(167, 139, 250, 0.75); }
+
+.hb-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 56px;
+}
+
+.hb-chart u {
+  flex: 1;
+  height: var(--h);
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, #a78bfa, #3b82f6);
+  opacity: 0.8;
+}
+
+.hb-glyph {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 500;
+  color: #a78bfa;
+  text-shadow: 0 0 24px rgba(139, 92, 246, 0.8);
+}
+
+.hb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  background: rgba(20, 24, 44, 0.55);
+}
+
+.hb-pill i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+}
+
+/* Se pausa cuando el hero no está en pantalla (ver main.js) */
+.hero-bg.is-paused *,
+.hero-bg.is-paused *::before {
+  animation-play-state: paused;
+}
+
+/* ---- Imágenes de las tarjetas de servicios ---- */
+.service-media {
+  position: relative;
+  margin: -28px -28px 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0c0b18;
+  border-bottom: 1px solid rgba(var(--tint), 0.18);
+}
+
+.service-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.service-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 45%, rgba(10, 10, 18, 0.92) 100%),
+    linear-gradient(135deg, rgba(var(--tint), 0.12), transparent 60%);
+}
+
+.service-card:hover .service-media img {
+  transform: scale(1.05);
+}
+
+.service-card .service-card-top {
+  position: relative;
+  z-index: 1;
+  align-items: flex-end;
+  margin-top: -23px;
+}
+
+.service-card .icon-box {
+  background: linear-gradient(rgba(var(--tint), 0.2), rgba(var(--tint), 0.2)), #0e0d1a;
+}
+
+/* ---- Acabados generales ---- */
+.site-bg-glow-2 {
+  background: radial-gradient(closest-side, rgba(139, 92, 246, 0.55), transparent);
+}
+
+.card.spot,
+.card.stat,
+.card.journey-col {
+  background: var(--glass);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+
+.eyebrow {
+  padding: 6px 12px 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  background: rgba(139, 92, 246, 0.08);
+}
+
+.eyebrow::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.section-head {
+  position: relative;
+}
+
+.section-title {
+  text-wrap: balance;
+}
+
+/* Línea de luz entre secciones */
+.section + .section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(720px, 80%);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.35), rgba(59, 130, 246, 0.35), transparent);
+}
+
+.nav-links a.is-active {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(139, 92, 246, 0.16));
+  box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.25);
+}
+
+.site-header.is-scrolled .nav {
+  background: rgba(10, 9, 20, 0.72);
+  border-color: rgba(139, 92, 246, 0.16);
+}
+
+.tags li {
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.tags li:hover {
+  color: #e9e5ff;
+  border-color: rgba(167, 139, 250, 0.35);
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.marquee {
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.04), rgba(139, 92, 246, 0.06), rgba(59, 130, 246, 0.04));
+  border-color: rgba(139, 92, 246, 0.14);
+}
+
+.code-window {
+  border-color: rgba(167, 139, 250, 0.22);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9), 0 0 60px -24px var(--glow-violet), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.site-footer {
+  position: relative;
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.4), rgba(59, 130, 246, 0.4), transparent);
+}
+
+/* Fondo del hero: versión ligera en pantallas pequeñas y sin movimiento si se pide */
+@media (max-width: 960px) {
+  .hb-2,
+  .hb-4,
+  .hb-5,
+  .hb-7 {
+    display: none;
+  }
+
+  .hero-bg::after {
+    background: linear-gradient(180deg, rgba(7, 7, 13, 0.55), rgba(7, 7, 13, 0.75));
+  }
+}
+
+@media (max-width: 640px) {
+  .hb-3,
+  .hb-8 {
+    display: none;
+  }
+
+  .hb-item {
+    opacity: 0.35;
+  }
+
+  .service-media {
+    margin: -22px -22px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg *,
+  .hero-bg *::before {
+    animation: none !important;
+  }
+
+  .hb-item {
+    transform: scale(var(--s, 1));
+  }
+}
+
+/* ---- Rediseño v15: portafolio, casos, habilidades y contacto ---- */
+
+/* Elevación al pasar el cursor sin romper el retraso de la animación de entrada:
+   "translate" es independiente de "transform" (que usa .reveal) */
+.reveal-delay-1 { --rd: 0.08s; }
+.reveal-delay-2 { --rd: 0.16s; }
+.reveal-delay-3 { --rd: 0.24s; }
+.reveal-delay-4 { --rd: 0.32s; }
+
+.card.reveal {
+  transition-property: opacity, transform, border-color, translate, box-shadow;
+  transition-duration: 0.8s, 0.8s, 0.3s, 0.4s, 0.4s;
+  transition-timing-function: var(--ease-out);
+  transition-delay: var(--rd, 0s), var(--rd, 0s), 0s, 0s, 0s;
+}
+
+.project-card:hover,
+.case-card:hover,
+.skill-card:hover,
+.service-card:hover {
+  translate: 0 -4px;
+  box-shadow: inset 0 1px 0 rgba(var(--tint), 0.5), 0 24px 50px -24px rgba(var(--tint), 0.55);
+}
+
+/* Divisor entre secciones: centrado en el espacio, no pegado al contenido anterior */
+.section + .section::before {
+  top: 52px;
+}
+
+/* Portafolio */
+.card.project-card,
+.card.project-featured,
+.card.case-card,
+.card.skill-card {
+  background:
+    radial-gradient(120% 70% at 0% 0%, rgba(var(--tint), 0.11), transparent 55%),
+    var(--glass);
+  box-shadow: inset 0 1px 0 rgba(var(--tint), 0.28);
+}
+
+.project-card h3 {
+  text-wrap: balance;
+}
+
+.project-card .icon-box,
+.skill-card .icon-box {
+  box-shadow: inset 0 0 0 1px rgba(var(--tint), 0.35), 0 0 26px -6px rgba(var(--tint), 0.7);
+}
+
+.project-card .tags,
+.case-card .tags {
+  border-top: 1px solid var(--color-border);
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.project-card p,
+.case-card p {
+  margin-bottom: 18px;
+}
+
+.card.project-featured {
+  background:
+    radial-gradient(60% 90% at 0% 50%, rgba(var(--tint), 0.14), transparent 65%),
+    radial-gradient(50% 80% at 100% 100%, rgba(139, 92, 246, 0.12), transparent 70%),
+    var(--glass);
+}
+
+.dash-mock {
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.9), 0 0 60px -20px rgba(16, 185, 129, 0.35), 0 0 0 1px rgba(16, 185, 129, 0.12);
+}
+
+/* Casos de éxito: icono con anillos y brillo de su color */
+.case-art {
+  height: 170px;
+  overflow: hidden;
+  background:
+    radial-gradient(45% 70% at 50% 55%, rgba(var(--tint), 0.38), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 28px);
+  border-bottom-color: rgba(var(--tint), 0.22);
+}
+
+.case-art::before,
+.case-art::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 110px;
+  height: 110px;
+  margin: -55px 0 0 -55px;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--tint), 0.35);
+  animation: case-ring 4s ease-out infinite;
+}
+
+.case-art::after {
+  animation-delay: -2s;
+}
+
+@keyframes case-ring {
+  0% { transform: scale(0.6); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+.case-art .icon-box-lg {
+  position: relative;
+  z-index: 1;
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(rgba(var(--tint), 0.22), rgba(var(--tint), 0.22)), #0e0d1a;
+  box-shadow: inset 0 0 0 1px rgba(var(--tint), 0.45), 0 0 40px -4px rgba(var(--tint), 0.75);
+}
+
+.case-card .card-label,
+.project-featured .card-label {
+  color: rgb(var(--tint));
+}
+
+/* Habilidades */
+.skill-head {
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(var(--tint), 0.18);
+}
+
+.skill-card .tags {
+  gap: 9px;
+}
+
+.skill-card .tags li {
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  border-color: rgba(var(--tint), 0.22);
+  background: rgba(var(--tint), 0.07);
+  color: #e2e8f0;
+}
+
+.skill-card .tags li:hover {
+  border-color: rgba(var(--tint), 0.5);
+  background: rgba(var(--tint), 0.15);
+  color: #fff;
+}
+
+.lang-grid li {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Contacto */
+.contact-panel {
+  border-color: rgba(139, 92, 246, 0.28);
+  box-shadow: 0 40px 100px -40px rgba(139, 92, 246, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.contact-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 60% 70% at 50% 40%, #000, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 40%, #000, transparent 75%);
+}
+
+.contact-subtitle {
+  text-wrap: balance;
+}
+
+.connect-card {
+  padding: 18px;
+  border-color: rgba(var(--tint), 0.2);
+  background: linear-gradient(135deg, rgba(var(--tint), 0.08), rgba(10, 12, 18, 0.65) 60%);
+}
+
+.connect-card .icon-box {
+  box-shadow: inset 0 0 0 1px rgba(var(--tint), 0.35), 0 0 24px -6px rgba(var(--tint), 0.8);
+}
+
+@media (max-width: 640px) {
+  .section + .section::before {
+    top: 40px;
+  }
+
+  .case-art {
+    height: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-art::before,
+  .case-art::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* ---- Rediseño v16: chatbot ---- */
+.chatbot {
+  --cb-surface: #0c0b16;
+  --cb-line: rgba(167, 139, 250, 0.14);
+  --cb-gradient: linear-gradient(135deg, #3b82f6, #8b5cf6 60%, #a855f7);
+}
+
+.chatbot-panel {
+  border-color: rgba(139, 92, 246, 0.3);
+  background:
+    radial-gradient(120% 45% at 0% 0%, rgba(59, 130, 246, 0.14), transparent 60%),
+    radial-gradient(90% 40% at 100% 0%, rgba(139, 92, 246, 0.18), transparent 60%),
+    radial-gradient(80% 40% at 50% 100%, rgba(139, 92, 246, 0.08), transparent 70%),
+    var(--cb-surface);
+  box-shadow:
+    0 30px 80px -20px rgba(0, 0, 0, 0.85),
+    0 0 60px -20px rgba(139, 92, 246, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Encabezado con degradado y línea de luz */
+.chatbot-header {
+  position: relative;
+  padding: 16px 14px 16px 18px;
+  border-bottom: none;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(139, 92, 246, 0.2));
+}
+
+.chatbot-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.55), rgba(96, 165, 250, 0.55), transparent);
+}
+
+.chatbot-avatar {
+  background: var(--cb-gradient);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15), 0 10px 24px -8px rgba(139, 92, 246, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.chatbot-avatar-status {
+  border-color: #141128;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.chatbot-status {
+  color: #a5b4fc;
+}
+
+.chatbot-icon-btn {
+  border: 1px solid transparent;
+}
+
+.chatbot-icon-btn:hover {
+  border-color: rgba(167, 139, 250, 0.25);
+  background: rgba(139, 92, 246, 0.14);
+}
+
+/* Bienvenida */
+.chatbot-welcome {
+  padding: 18px 18px 2px;
+}
+
+.chatbot-welcome-title {
+  font-size: 1.35rem;
+}
+
+/* Temas: "Cotizar" a todo lo ancho y el resto en cuadrícula de 2 columnas */
+.chatbot-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 14px 14px 18px;
+}
+
+.chatbot-options-title,
+.chatbot-option-featured {
+  grid-column: 1 / -1;
+}
+
+.chatbot-options-title {
+  margin: 0 4px 2px;
+  color: #a78bfa;
+  opacity: 1;
+}
+
+.chatbot-option {
+  border-color: var(--cb-line);
+  background: rgba(255, 255, 255, 0.025);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chatbot-option:not(.chatbot-option-featured) {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  align-content: start;
+  gap: 6px 9px;
+  padding: 10px 11px;
+}
+
+/* El título queda junto al icono y la descripción debajo, a todo lo ancho */
+.chatbot-option:not(.chatbot-option-featured) .chatbot-option-text {
+  display: contents;
+}
+
+.chatbot-option:not(.chatbot-option-featured) .chatbot-option-text small {
+  grid-column: 1 / -1;
+}
+
+.chatbot-option:not(.chatbot-option-featured) .chatbot-option-chevron {
+  display: none;
+}
+
+.chatbot-option:not(.chatbot-option-featured) .chatbot-option-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.chatbot-option:not(.chatbot-option-featured) .chatbot-option-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+@media (min-width: 521px) {
+  .chatbot-panel {
+    height: min(680px, calc(100vh - 120px));
+  }
+}
+
+.chatbot-option:not(.chatbot-option-featured) .chatbot-option-text small {
+  line-height: 1.35;
+}
+
+.chatbot-option:hover,
+.chatbot-option:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(var(--tint), 0.5);
+  background: rgba(var(--tint), 0.09);
+  box-shadow: 0 12px 24px -14px rgba(var(--tint), 0.7);
+}
+
+.chatbot-option-icon {
+  box-shadow: inset 0 0 0 1px rgba(var(--tint), 0.3), 0 0 18px -6px rgba(var(--tint), 0.8);
+}
+
+.chatbot-option-featured {
+  position: relative;
+  overflow: hidden;
+  padding: 12px 14px 12px 12px;
+  border-color: rgba(34, 197, 94, 0.4);
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.16), rgba(16, 185, 129, 0.04) 70%);
+}
+
+/* Brillo que cruza la opción destacada */
+.chatbot-option-featured::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  transform: skewX(-20deg);
+  animation: cb-shine 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes cb-shine {
+  0%, 60% { left: -40%; }
+  100% { left: 130%; }
+}
+
+.chatbot-option-featured .chatbot-option-chevron {
+  color: #4ade80;
+}
+
+/* Mensajes */
+.chatbot-msg-bot {
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.1), rgba(255, 255, 255, 0.04));
+  border-color: rgba(167, 139, 250, 0.18);
+}
+
+.chatbot-msg-user {
+  box-shadow: 0 10px 22px -12px rgba(139, 92, 246, 0.9);
+}
+
+.chatbot-followup-chip {
+  border-color: rgba(139, 92, 246, 0.35);
+  background: rgba(139, 92, 246, 0.1);
+  color: #ddd6fe;
+}
+
+.chatbot-followup-chip:hover,
+.chatbot-followup-chip:focus-visible {
+  border-color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.28);
+}
+
+.chatbot-chip-muted {
+  border-color: var(--cb-line);
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+/* Pie */
+.chatbot-footer {
+  position: relative;
+  border-top: none;
+  background: rgba(8, 7, 16, 0.7);
+}
+
+.chatbot-footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.35), transparent);
+}
+
+.chatbot-input-form {
+  border-color: rgba(167, 139, 250, 0.2);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.chatbot-input-form:focus-within {
+  border-color: rgba(139, 92, 246, 0.65);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.16);
+}
+
+.chatbot-send:not(:disabled) {
+  box-shadow: 0 6px 16px -6px rgba(139, 92, 246, 0.9);
+}
+
+.chatbot-whatsapp-cta {
+  padding: 10px 12px;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.14), rgba(34, 197, 94, 0.05));
+}
+
+/* Botón flotante */
+.chatbot-toggle {
+  background: var(--cb-gradient);
+  box-shadow: 0 0 0 6px rgba(139, 92, 246, 0.14), 0 14px 32px -8px rgba(139, 92, 246, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chatbot-option-featured::after {
+    display: none;
+  }
+}
+
+/* =========================================================
    Responsive
    ========================================================= */
 @media (max-width: 1080px) {

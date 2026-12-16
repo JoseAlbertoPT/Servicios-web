@@ -27,6 +27,8 @@ Servicios-web/
 │   └── styles.css  # Estilos
 ├── js/
 │   └── main.js     # Menú, animaciones, modal de contacto y chatbot
+├── assets/
+│   └── img/        # Imágenes de las tarjetas de servicios (WebP, 480 y 800 px)
 └── package.json
 ```
 
@@ -49,7 +51,7 @@ y visitar `http://localhost:8000` (o el puerto que indique el servidor).
 - **Datos de contacto**: en `js/main.js`, las constantes `CONTACT_WHATSAPP` y `CONTACT_EMAIL` (modal de contacto) y `WHATSAPP_NUMBER` (chatbot).
 - **Chatbot**: en `js/main.js`, `PRICE_FROM` define un precio de referencia (en `null` no se muestra) y `LEAD_STEPS` las preguntas y opciones de la cotización.
 - **Contenido**: textos, servicios, proyectos y casos de éxito se editan directamente en `index.html`.
-- **Caché**: al cambiar CSS o JS, sube el número de versión en `index.html` (`styles.css?v=13`, `main.js?v=13`) para que los navegadores carguen la versión nueva.
+- **Caché**: al cambiar CSS o JS, sube el número de versión en `index.html` (`styles.css?v=16`, `main.js?v=16`) para que los navegadores carguen la versión nueva.
 
 ## Despliegue
 

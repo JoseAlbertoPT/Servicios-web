@@ -2,6 +2,15 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// ---- Fondo animado del hero: se pausa fuera de pantalla para ahorrar CPU/batería ----
+const heroBg = document.querySelector(".hero-bg");
+
+if (heroBg && "IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    heroBg.classList.toggle("is-paused", !entry.isIntersecting);
+  }).observe(heroBg);
+}
+
 // ---- Aparición al hacer scroll ----
 const revealEls = document.querySelectorAll(".reveal");
 
@@ -329,7 +338,9 @@ if (chatbot) {
       key: "presupuesto",
       label: "Presupuesto",
       q: "<strong>2/3</strong> · ¿Tienes un presupuesto aproximado?",
-      options: ["Menos de $5,000 MXN", "$5,000 – $15,000 MXN", "Más de $15,000 MXN", "Aún no lo sé"],
+      options: ["Menos de $5,000 MXN", "Más de $5,000 MXN", "Aún no lo sé"],
+      // Opción para que el usuario escriba su propia cantidad en el campo de texto.
+      custom: { label: "Escribir otra cantidad", placeholder: "Ej. $8,000 MXN" },
     },
     {
       key: "fecha",
@@ -617,7 +628,10 @@ if (chatbot) {
         return `<button type="button" class="chatbot-followup-chip" data-lead-step="${stepIndex}" data-lead-value="${safe}">${safe}</button>`;
       })
       .join("");
-    return `${step.q}<div class="chatbot-followup">${chips}<button type="button" class="chatbot-followup-chip chatbot-chip-muted" data-action="cancelar-cotizacion">Cancelar</button></div>`;
+    const customChip = step.custom
+      ? `<button type="button" class="chatbot-followup-chip" data-action="lead-escribir" data-lead-step="${stepIndex}">${escapeHtml(step.custom.label)}</button>`
+      : "";
+    return `${step.q}<div class="chatbot-followup">${chips}${customChip}<button type="button" class="chatbot-followup-chip chatbot-chip-muted" data-action="cancelar-cotizacion">Cancelar</button></div>`;
   };
 
   const startQuote = (userText = "Quiero cotizar mi proyecto") => {
@@ -633,6 +647,7 @@ if (chatbot) {
 
   const cancelQuote = () => {
     if (!lead || isReplying()) return;
+    restoreInputPlaceholder();
     lead = null;
     storage.set(LEAD_KEY, "null");
     addMessage("Cancelar", "user");
@@ -662,6 +677,7 @@ if (chatbot) {
 
   const answerLead = (value) => {
     if (!lead || isReplying()) return;
+    restoreInputPlaceholder();
     const value300 = value.slice(0, 300);
     addMessage(escapeHtml(value300), "user");
     lead.data[LEAD_STEPS[lead.step].key] = value300;
@@ -675,7 +691,20 @@ if (chatbot) {
     answerWith(leadQuestionHtml(lead.step));
   };
 
+  // "Escribir otra cantidad": enfoca el campo de texto con un ejemplo; lo escrito se toma como respuesta.
+  const defaultPlaceholder = chatbotInput ? chatbotInput.placeholder : "";
+  function restoreInputPlaceholder() {
+    if (chatbotInput) chatbotInput.placeholder = defaultPlaceholder;
+  }
+  const writeCustomLead = (stepIndex) => {
+    if (!lead || stepIndex !== lead.step || !chatbotInput) return;
+    const custom = LEAD_STEPS[stepIndex].custom;
+    chatbotInput.placeholder = (custom && custom.placeholder) || "Escribe tu respuesta...";
+    chatbotInput.focus({ preventScroll: true });
+  };
+
   const resetConversation = () => {
+    restoreInputPlaceholder();
     clearTimeout(replyTimer);
     replyTimer = null;
     typingRow = null;
@@ -756,6 +785,7 @@ if (chatbot) {
     if (action) {
       if (action.dataset.action === "cotizar" && !lead) startQuote();
       if (action.dataset.action === "cancelar-cotizacion") cancelQuote();
+      if (action.dataset.action === "lead-escribir") writeCustomLead(Number(action.dataset.leadStep));
       return;
     }
 

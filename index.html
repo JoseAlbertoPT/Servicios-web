@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=13" />
+  <link rel="stylesheet" href="css/styles.css?v=16" />
 </head>
 <body>
 
@@ -45,6 +45,32 @@
   <main>
     <!-- HERO -->
     <section id="top" class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-bg-aurora"><span></span><span></span><span></span></div>
+        <div class="hero-bg-floor"><div class="hero-bg-floor-grid"></div></div>
+        <div class="hero-bg-layer">
+          <div class="hb-item hb-win hb-1" style="--x: 6%; --y: 14%; --s: 1; --d: 9s; --delay: -2s">
+            <span class="hb-bar"><i></i><i></i><i></i></span>
+            <b style="--w: 62%"></b><b class="hb-accent" style="--w: 38%"></b><b style="--w: 80%"></b><b class="hb-accent-2" style="--w: 50%"></b>
+          </div>
+          <div class="hb-item hb-win hb-2" style="--x: 90%; --y: 30%; --s: 0.85; --d: 11s; --delay: -5s">
+            <span class="hb-bar"><i></i><i></i><i></i></span>
+            <span class="hb-chart"><u style="--h: 40%"></u><u style="--h: 70%"></u><u style="--h: 55%"></u><u style="--h: 90%"></u><u style="--h: 65%"></u></span>
+          </div>
+          <div class="hb-item hb-win hb-3" style="--x: 86%; --y: 62%; --s: 0.9; --d: 10s; --delay: -1s">
+            <span class="hb-bar"><i></i><i></i><i></i></span>
+            <b class="hb-accent-2" style="--w: 30%"></b><b style="--w: 72%"></b><b style="--w: 54%"></b>
+          </div>
+          <div class="hb-item hb-win hb-4" style="--x: 44%; --y: 74%; --s: 0.75; --d: 12s; --delay: -7s">
+            <span class="hb-bar"><i></i><i></i><i></i></span>
+            <b style="--w: 70%"></b><b class="hb-accent" style="--w: 44%"></b>
+          </div>
+          <span class="hb-item hb-glyph hb-5" style="--x: 50%; --y: 20%; --s: 1; --d: 8s; --delay: -3s">&lt;/&gt;</span>
+          <span class="hb-item hb-glyph hb-6" style="--x: 3%; --y: 66%; --s: 0.9; --d: 9s; --delay: -6s">{ }</span>
+          <span class="hb-item hb-glyph hb-7" style="--x: 68%; --y: 42%; --s: 0.7; --d: 10s; --delay: -4s">=&gt;</span>
+          <span class="hb-item hb-pill hb-8" style="--x: 30%; --y: 90%; --s: 1; --d: 8s; --delay: -2s"><i></i><b style="--w: 64px"></b></span>
+        </div>
+      </div>
       <div class="container hero-grid">
         <div class="hero-content">
           <span class="hero-badge hero-anim" style="--anim-delay: 0s">
@@ -318,6 +344,9 @@
           </div>
 
           <article class="card spot service-card reveal reveal-delay-1" style="--tint: 59, 130, 246">
+            <figure class="service-media" aria-hidden="true">
+              <img src="assets/img/servicio-web.webp" srcset="assets/img/servicio-web-sm.webp 480w, assets/img/servicio-web.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 960px) 46vw, 370px" width="800" height="450" alt="" loading="lazy" decoding="async" />
+            </figure>
             <div class="service-card-top">
               <span class="icon-box">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
@@ -334,6 +363,9 @@
           </article>
 
           <article class="card spot service-card reveal reveal-delay-2" style="--tint: 139, 92, 246">
+            <figure class="service-media" aria-hidden="true">
+              <img src="assets/img/servicio-sistemas.webp" srcset="assets/img/servicio-sistemas-sm.webp 480w, assets/img/servicio-sistemas.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 960px) 46vw, 370px" width="800" height="450" alt="" loading="lazy" decoding="async" />
+            </figure>
             <div class="service-card-top">
               <span class="icon-box">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
@@ -350,6 +382,9 @@
           </article>
 
           <article class="card spot service-card reveal reveal-delay-3" style="--tint: 16, 185, 129">
+            <figure class="service-media" aria-hidden="true">
+              <img src="assets/img/servicio-soporte.webp" srcset="assets/img/servicio-soporte-sm.webp 480w, assets/img/servicio-soporte.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 960px) 46vw, 370px" width="800" height="450" alt="" loading="lazy" decoding="async" />
+            </figure>
             <div class="service-card-top">
               <span class="icon-box">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
@@ -371,7 +406,7 @@
     <!-- TRAYECTORIA -->
     <section id="trayectoria" class="section">
       <div class="container">
-        <header class="section-head reve al">
+        <header class="section-head reveal">
           <span class="eyebrow">03 · Trayectoria</span>
           <h2 class="section-title">Experiencia laboral y <span class="gradient-text">formación académica</span>.</h2>
         </header>
@@ -572,7 +607,7 @@
           <article class="card spot case-card reveal" style="--tint: 34, 197, 94">
             <div class="case-art" aria-hidden="true">
               <span class="icon-box icon-box-lg">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
               </span>
             </div>
             <span class="card-label">Presencia digital</span>
@@ -987,6 +1022,6 @@
     </button>
   </div>
 
-  <script src="js/main.js?v=13"></script>
+  <script src="js/main.js?v=16"></script>
 </body>
 </html>
